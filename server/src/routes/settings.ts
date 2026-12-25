@@ -8,10 +8,12 @@ import {
   updateAppSettings,
 } from '../db/repositories';
 import {
-  checkForGiteeUpdates,
+  checkForUpdates,
   getCurrentAppVersion,
   GITEE_REPO_URL,
+  GITHUB_REPO_URL,
 } from '../services/updater';
+import type { UpdateSourcePreference } from '@shared/types';
 
 export function createSettingsRouter(ctx: DatabaseContext): Router {
   const router = Router();
@@ -24,11 +26,16 @@ export function createSettingsRouter(ctx: DatabaseContext): Router {
       dbPath: ctx.dbPath,
       appVersion: getCurrentAppVersion(),
       repoUrl: GITEE_REPO_URL,
+      giteeRepoUrl: GITEE_REPO_URL,
+      githubRepoUrl: GITHUB_REPO_URL,
     });
   });
 
-  router.get('/check-update', async (_req, res) => {
-    const result = await checkForGiteeUpdates();
+  router.get('/check-update', async (req, res) => {
+    const rawSource = String(req.query.source || 'auto').toLowerCase();
+    const preferredSource: UpdateSourcePreference =
+      rawSource === 'gitee' || rawSource === 'github' ? rawSource : 'auto';
+    const result = await checkForUpdates({ preferredSource });
     res.json(result);
   });
 

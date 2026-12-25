@@ -320,14 +320,17 @@ export interface AppSettings {
   llmModel: string;
 }
 
+export type UpdateSource = 'gitee' | 'github';
+export type UpdateSourcePreference = 'auto' | UpdateSource;
+
 export interface UpdateAsset {
   name: string;
   downloadUrl: string;
 }
 
-export interface UpdateCheckResult {
+export interface SourceReleaseInfo {
+  source: UpdateSource;
   ok: boolean;
-  currentVersion: string;
   latestVersion?: string;
   hasUpdate: boolean;
   releaseTitle?: string;
@@ -335,7 +338,26 @@ export interface UpdateCheckResult {
   publishedAt?: string;
   releaseUrl: string;
   repoUrl: string;
+  directExeUrl?: string;
   assets?: UpdateAsset[];
+  error?: string;
+}
+
+export interface UpdateCheckResult {
+  ok: boolean;
+  currentVersion: string;
+  latestVersion?: string;
+  hasUpdate: boolean;
+  source?: UpdateSource;
+  versionsDiffer?: boolean;
+  releaseTitle?: string;
+  releaseNotes?: string;
+  publishedAt?: string;
+  releaseUrl: string;
+  repoUrl: string;
+  giteeRepoUrl: string;
+  githubRepoUrl: string;
+  sources: Partial<Record<UpdateSource, SourceReleaseInfo>>;
   checkedAt: string;
   error?: string;
 }

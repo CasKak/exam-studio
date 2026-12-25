@@ -227,9 +227,13 @@ export const api = {
       dbPath: string;
       appVersion?: string;
       repoUrl?: string;
+      giteeRepoUrl?: string;
+      githubRepoUrl?: string;
     }>('/api/settings'),
-  checkForUpdates: () =>
-    request<import('@shared/types').UpdateCheckResult>('/api/settings/check-update'),
+  checkForUpdates: (source: import('@shared/types').UpdateSourcePreference = 'auto') =>
+    request<import('@shared/types').UpdateCheckResult>(
+      `/api/settings/check-update?source=${encodeURIComponent(source)}`,
+    ),
   updateSettings: (patch: Partial<AppSettings>) =>
     request<{ settings: AppSettings }>('/api/settings', {
       method: 'PATCH',

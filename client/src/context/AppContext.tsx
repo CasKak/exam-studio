@@ -13,6 +13,8 @@ interface AppContextValue {
   dbPath: string;
   appVersion: string;
   repoUrl: string;
+  giteeRepoUrl: string;
+  githubRepoUrl: string;
   refreshSettings: () => Promise<void>;
   updateSettings: (patch: Partial<AppSettings>) => Promise<AppSettings>;
   toggleTheme: () => Promise<void>;
@@ -42,6 +44,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [dbPath, setDbPath] = useState('');
   const [appVersion, setAppVersion] = useState('');
   const [repoUrl, setRepoUrl] = useState('');
+  const [giteeRepoUrl, setGiteeRepoUrl] = useState('');
+  const [githubRepoUrl, setGithubRepoUrl] = useState('');
   const [loading, setLoading] = useState(true);
 
   const setActiveCourseId = useCallback((id: string) => {
@@ -68,6 +72,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setDbPath(res.dbPath);
     if (res.appVersion) setAppVersion(res.appVersion);
     if (res.repoUrl) setRepoUrl(res.repoUrl);
+    if (res.giteeRepoUrl) setGiteeRepoUrl(res.giteeRepoUrl);
+    if (res.githubRepoUrl) setGithubRepoUrl(res.githubRepoUrl);
     applyTheme(res.settings.theme);
   }, []);
 
@@ -107,6 +113,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         dbPath,
         appVersion,
         repoUrl,
+        giteeRepoUrl,
+        githubRepoUrl,
         refreshSettings,
         updateSettings,
         toggleTheme,

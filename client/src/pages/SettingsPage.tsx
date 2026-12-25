@@ -14,20 +14,31 @@ import {
   UploadSimple,
   WarningCircle,
 } from '@phosphor-icons/react';
-import type { AppSettings, UpdateCheckResult } from '@shared/types';
+import type { AppSettings, UpdateCheckResult, UpdateSourcePreference } from '@shared/types';
 import { api } from '../api/client';
 import { useApp } from '../context/AppContext';
 import { useToast } from '../components/Toast';
 import { MarkdownContent } from '../components/MarkdownContent';
 
 export const SettingsPage: React.FC = () => {
-  const { settings, dataDir, dbPath, appVersion, repoUrl, updateSettings, refreshCourses, refreshSettings } = useApp();
+  const {
+    settings,
+    dataDir,
+    dbPath,
+    appVersion,
+    giteeRepoUrl,
+    githubRepoUrl,
+    updateSettings,
+    refreshCourses,
+    refreshSettings,
+  } = useApp();
   const { notify } = useToast();
 
   const [form, setForm] = useState<AppSettings>(settings);
   const [saving, setSaving] = useState(false);
   const [restoring, setRestoring] = useState(false);
   const [testingLlm, setTestingLlm] = useState(false);
+  const [updateSource, setUpdateSource] = useState<UpdateSourcePreference>('auto');
   const [checkingUpdate, setCheckingUpdate] = useState(false);
   const [updateInfo, setUpdateInfo] = useState<UpdateCheckResult | null>(null);
 
@@ -81,12 +92,13 @@ export const SettingsPage: React.FC = () => {
   const handleCheckUpdate = async () => {
     setCheckingUpdate(true);
     try {
-      const res = await api.checkForUpdates();
+      const res = await api.checkForUpdates(updateSource);
       setUpdateInfo(res);
       if (!res.ok) {
         notify(res.error || '检查更新失败，请检查网络连接', 'error');
       } else if (res.hasUpdate) {
-        notify(`发现新版本 v${res.latestVersion}，可前往 Gitee 发行版覆盖安装升级`, 'info');
+        const srcLabel = res.source === 'github' ? 'GitHub' : 'Gitee';
+        notify(`检测到新版本 v${res.latestVersion}（来源：${srcLabel}），支持覆盖安装升级`, 'info');
       } else {
         notify(`当前已是最新版本 v${res.currentVersion}`, 'success');
       }
@@ -368,6 +380,16 @@ export const SettingsPage: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <select
+              aria-label="选择更新源"
+              value={updateSource}
+              onChange={(e) => setUpdateSource(e.target.value as UpdateSourcePreference)}
+              className="input-field py-1.5 text-xs w-auto"
+            >
+              <option value="auto">同时检查 Gitee + GitHub（推荐）</option>
+              <option value="gitee">仅检查 Gitee（国内）</option>
+              <option value="github">仅检查 GitHub</option>
+            </select>
             <button
               type="button"
               disabled={checkingUpdate}
@@ -377,19 +399,36 @@ export const SettingsPage: React.FC = () => {
               <ArrowsClockwise size={15} className={checkingUpdate ? 'animate-spin' : ''} />
               {checkingUpdate ? '正在检查...' : '立即检查更新'}
             </button>
-            {repoUrl && (
+          </div>
+        </div>
+
+        {(giteeRepoUrl || githubRepoUrl) && (
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <span style={{ color: 'var(--text-muted)' }}>官方发行版通道：</span>
+            {githubRepoUrl && (
               <a
-                href={`${repoUrl}/releases`}
+                href={`${githubRepoUrl}/releases`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-secondary no-underline py-1.5 text-xs"
+                className="btn-secondary no-underline py-1 px-2.5 text-xs"
               >
-                <ArrowSquareOut size={15} />
-                Gitee 发行版
+                <ArrowSquareOut size={14} />
+                GitHub 发行版（完整单文件）
+              </a>
+            )}
+            {giteeRepoUrl && (
+              <a
+                href={`${giteeRepoUrl}/releases`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary no-underline py-1 px-2.5 text-xs"
+              >
+                <ArrowSquareOut size={14} />
+                Gitee 发行版（国内分卷）
               </a>
             )}
           </div>
-        </div>
+        )}
 
         {updateInfo && (
           <div
@@ -427,29 +466,124 @@ export const SettingsPage: React.FC = () => {
             ) : updateInfo.hasUpdate ? (
               <>
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <Sparkle size={17} weight="fill" style={{ color: 'var(--accent)' }} />
                     <span className="text-sm font-bold">
-                      发现新版本 v{updateInfo.latestVersion}
+                      发现最新版本 v{updateInfo.latestVersion}
                       {updateInfo.releaseTitle ? ` · ${updateInfo.releaseTitle}` : ''}
                     </span>
+                    {updateInfo.source && (
+                      <span
+                        className="rounded px-1.5 py-0.5 text-[11px] font-medium"
+                        style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-secondary)' }}
+                      >
+                        最高版本来源：{updateInfo.source === 'github' ? 'GitHub' : 'Gitee'}
+                      </span>
+                    )}
                   </div>
-                  <a
-                    href={updateInfo.releaseUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-primary no-underline py-1.5 text-xs shrink-0"
-                  >
-                    <ArrowSquareOut size={14} />
-                    前往 Gitee 下载更新
-                  </a>
                 </div>
+
+                {updateInfo.versionsDiffer && (
+                  <div
+                    className="rounded-lg px-3 py-2 text-[11px]"
+                    style={{
+                      backgroundColor: 'var(--warning-soft)',
+                      color: 'var(--text-primary)',
+                    }}
+                  >
+                    提示：GitHub 与 Gitee 当前发布的版本号不一致，下方已按各仓库实际检测到的版本分别列出下载入口。
+                  </div>
+                )}
 
                 {updateInfo.publishedAt && (
                   <div style={{ color: 'var(--text-muted)' }}>
                     发布时间：{new Date(updateInfo.publishedAt).toLocaleString('zh-CN')}
                   </div>
                 )}
+
+                {/* Per-source actual version & download cards */}
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  {(['github', 'gitee'] as const).map((srcKey) => {
+                    const info = updateInfo.sources?.[srcKey];
+                    if (!info) return null;
+                    const label = srcKey === 'github' ? 'GitHub（完整单文件）' : 'Gitee（国内分卷）';
+                    return (
+                      <div
+                        key={srcKey}
+                        className="flex flex-col justify-between gap-2 rounded-lg border p-3"
+                        style={{
+                          backgroundColor: 'var(--bg-surface)',
+                          borderColor:
+                            info.ok && info.hasUpdate && info.latestVersion === updateInfo.latestVersion
+                              ? 'var(--accent)'
+                              : 'var(--border-default)',
+                        }}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-semibold">{label}</span>
+                          {!info.ok ? (
+                            <span className="text-[11px]" style={{ color: 'var(--warning)' }}>
+                              连接失败
+                            </span>
+                          ) : info.latestVersion ? (
+                            <span
+                              className="rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold"
+                              style={
+                                info.hasUpdate
+                                  ? { backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }
+                                  : { backgroundColor: 'var(--bg-subtle)', color: 'var(--text-secondary)' }
+                              }
+                            >
+                              v{info.latestVersion}
+                              {info.hasUpdate ? '（可升级）' : '（当前版本）'}
+                            </span>
+                          ) : (
+                            <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                              暂无发行版
+                            </span>
+                          )}
+                        </div>
+
+                        {!info.ok ? (
+                          <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                            {info.error || '暂时无法获取该源版本信息'}
+                          </div>
+                        ) : (
+                          <div className="flex flex-wrap items-center gap-2">
+                            {info.directExeUrl ? (
+                              <a
+                                href={info.directExeUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="btn-primary no-underline py-1 px-2.5 text-[11px]"
+                              >
+                                <DownloadSimple size={13} />
+                                直链下载 v{info.latestVersion} (.exe)
+                              </a>
+                            ) : null}
+                            <a
+                              href={info.releaseUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={
+                                info.directExeUrl
+                                  ? 'btn-secondary no-underline py-1 px-2.5 text-[11px]'
+                                  : info.hasUpdate
+                                    ? 'btn-primary no-underline py-1 px-2.5 text-[11px]'
+                                    : 'btn-secondary no-underline py-1 px-2.5 text-[11px]'
+                              }
+                            >
+                              <ArrowSquareOut size={13} />
+                              {info.latestVersion
+                                ? `打开发行版 (v${info.latestVersion})`
+                                : '打开发行版列表'}
+                            </a>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
 
                 {updateInfo.releaseNotes && (
                   <div
@@ -464,23 +598,42 @@ export const SettingsPage: React.FC = () => {
                 )}
               </>
             ) : (
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
+              <div className="space-y-2.5">
+                <div className="flex flex-wrap items-center gap-2">
                   <CheckCircle size={17} weight="fill" style={{ color: 'var(--success)' }} />
                   <span className="font-semibold">
                     当前已是最新版本（v{updateInfo.currentVersion}）
                   </span>
                 </div>
-                <a
-                  href={updateInfo.releaseUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-medium no-underline hover:underline"
-                  style={{ color: 'var(--accent)' }}
-                >
-                  查看当前版本说明
-                  <ArrowSquareOut size={13} />
-                </a>
+                <div className="flex flex-wrap items-center gap-3 text-[11px]">
+                  {(['github', 'gitee'] as const).map((srcKey) => {
+                    const info = updateInfo.sources?.[srcKey];
+                    if (!info) return null;
+                    const name = srcKey === 'github' ? 'GitHub' : 'Gitee';
+                    return (
+                      <span key={srcKey} className="inline-flex items-center gap-1.5">
+                        <span style={{ color: 'var(--text-muted)' }}>
+                          {name}：
+                          {!info.ok
+                            ? '连接失败'
+                            : info.latestVersion
+                              ? `v${info.latestVersion}`
+                              : '暂无发行版'}
+                        </span>
+                        <a
+                          href={info.releaseUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-0.5 font-medium no-underline hover:underline"
+                          style={{ color: 'var(--accent)' }}
+                        >
+                          查看
+                          <ArrowSquareOut size={12} />
+                        </a>
+                      </span>
+                    );
+                  })}
+                </div>
               </div>
             )}
           </div>
