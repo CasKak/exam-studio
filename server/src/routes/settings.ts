@@ -1,0 +1,89 @@
+import { Router } from 'express';
+import type { DatabaseContext } from '../db/connection';
+import {
+  exportFullBackup,
+  getAppSettings,
+  getPublicAppSettings,
+  restoreFullBackup,
+  updateAppSettings,
+} from '../db/repositories';
+
+export function createSettingsRouter(ctx: DatabaseContext): Router {
+  const router = Router();
+
+  router.get('/', (_req, res) => {
+    const settings = getPublicAppSettings(ctx.db);
+    res.json({
+      settings,
+      dataDir: ctx.dataDir,
+      dbPath: ctx.dbPath,
+    });
+  });
+
+  router.patch('/', (req, res) => {
+    const settings = updateAppSettings(ctx.db, req.body || {});
+    res.json({ settings });
+  });
+
+  router.post('/test-llm', async (req, res) => {
+    const stored = getAppSettings(ctx.db);
+    const llmBaseUrl = String(req.body?.llmBaseUrl || stored.llmBaseUrl || '').trim();
+    const llmApiKey = String(req.body?.llmApiKey || stored.llmApiKey || '').trim();
+    const llmModel = String(req.body?.llmModel || stored.llmModel || 'gpt-4o-mini').trim();
+    if (!llmBaseUrl || !llmApiKey) {
+      res.status(400).json({ ok: false, error: '请填写 API Base URL 与 API Key（或先保存密钥）。' });
+      return;
+    }
+    try {
+      const endpoint = `${llmBaseUrl.replace(/\/+$/, '')}/chat/completions`;
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${llmApiKey}`,
+        },
+        body: JSON.stringify({
+          model: llmModel,
+          max_tokens: 16,
+          messages: [{ role: 'user', content: '回复 OK 即可' }],
+        }),
+      });
+      if (!response.ok) {
+        const txt = await response.text().catch(() => '');
+        res.status(200).json({ ok: false, error: `HTTP ${response.status}: ${txt.slice(0, 160)}` });
+        return;
+      }
+      res.json({ ok: true, message: '大模型 API 连接测试成功。' });
+    } catch (err) {
+      res.status(200).json({ ok: false, error: (err as Error).message });
+    }
+  });
+
+  router.get('/backup', (_req, res) => {
+    const backup = exportFullBackup(ctx.db);
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader(
+      'Content-Disposition',
+      `attachment; filename="exam-studio-backup-${new Date().toISOString().slice(0, 10)}.json"`,
+    );
+    res.send(JSON.stringify(backup, null, 2));
+  });
+
+  router.post('/restore', (req, res) => {
+    const backup = req.body;
+    if (!backup || typeof backup !== 'object' || Array.isArray(backup)) {
+      res.status(400).json({ error: '无效的备份 JSON 数据。' });
+      return;
+    }
+    const allowEmpty =
+      req.query.allowEmpty === '1' ||
+      (backup as Record<string, unknown>).__allowEmpty === true;
+    const result = restoreFullBackup(ctx.db, backup, {
+      dbPath: ctx.dbPath,
+      allowEmpty,
+    });
+    res.json({ ok: true, ...result });
+  });
+
+  return router;
+}

@@ -1,0 +1,369 @@
+@import "tailwindcss";
+
+:root {
+  /* Reference PDF Academic Editorial Palette (from build.py) */
+  --bg-canvas: #F6F9FA;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F2F6F8;
+  --bg-table-head: #DBEAEE;
+  --bg-muted: #E3EDF2;
+
+  --text-primary: #18334A;
+  --text-secondary: #345166;
+  --text-muted: #536D7A;
+
+  --border-default: #C3D4E0;
+  --border-subtle: #DCE7EE;
+  --border-strong: #9EB5C4;
+
+  --accent: #006F6C;
+  --accent-solid: #006F6C;
+  --accent-hover: #005856;
+  --accent-soft: #E7F3F2;
+  --accent-border: #99CECB;
+
+  --editorial-gold: #9A4A20;
+
+  --success: #006F6C;
+  --success-soft: #EBF7F5;
+  --success-border: #A3D9D3;
+
+  --warning: #9A4A20;
+  --warning-soft: #FCF3EC;
+  --warning-border: #E8C5AD;
+
+  --danger: #B42318;
+  --danger-soft: #FEF3F2;
+  --danger-border: #FECDCA;
+
+  --shadow-xs: 0 1px 2px rgba(24, 51, 74, 0.04);
+  --shadow-sm: 0 2px 6px rgba(24, 51, 74, 0.06);
+  --shadow-md: 0 8px 24px rgba(24, 51, 74, 0.08);
+}
+
+html.dark {
+  --bg-canvas: #0C151D;
+  --bg-surface: #121E28;
+  --bg-subtle: #182734;
+  --bg-table-head: #1D3342;
+  --bg-muted: #243847;
+
+  --text-primary: #EBF2F7;
+  --text-secondary: #C6D6E2;
+  --text-muted: #8CA5B5;
+
+  --border-default: #283E4F;
+  --border-subtle: #203342;
+  --border-strong: #395569;
+
+  --accent: #32B8B2;
+  --accent-solid: #007E7A;
+  --accent-hover: #006A67;
+  --accent-soft: rgba(45, 196, 190, 0.14);
+  --accent-border: rgba(50, 184, 178, 0.38);
+
+  --editorial-gold: #E59866;
+
+  --success: #32B8B2;
+  --success-soft: rgba(45, 196, 190, 0.14);
+  --success-border: rgba(50, 184, 178, 0.38);
+
+  --warning: #E59866;
+  --warning-soft: rgba(229, 152, 102, 0.14);
+  --warning-border: rgba(229, 152, 102, 0.38);
+
+  --danger: #F87171;
+  --danger-soft: rgba(239, 68, 68, 0.16);
+  --danger-border: rgba(248, 113, 113, 0.4);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.36);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.52);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: "Cascadia Code", "JetBrains Mono", "Consolas", "Courier New", monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus ring for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+@keyframes editorial-jump-flash {
+  0% {
+    box-shadow: 0 0 0 3px var(--accent-border);
+    background-color: var(--accent-soft);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.editorial-jump-active {
+  animation: editorial-jump-flash 0.8s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Reusable semantic & editorial surfaces */
+@layer components {
+  .surface-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: 8px;
+    box-shadow: var(--shadow-xs);
+  }
+
+  .surface-subtle {
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+  }
+
+  /* PDF Page 1 style horizontal divided summary strip */
+  .editorial-stat-strip {
+    display: grid;
+    background-color: var(--bg-subtle);
+    border-top: 1px solid var(--border-default);
+    border-bottom: 1px solid var(--border-default);
+  }
+
+  /* PDF Page 2 & Page 56 style editorial table */
+  .editorial-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .editorial-table thead tr {
+    background-color: var(--bg-table-head);
+    color: var(--text-primary);
+    border-top: 1px solid var(--border-default);
+    border-bottom: 1px solid var(--border-default);
+  }
+
+  .editorial-table th {
+    padding: 9px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.01em;
+  }
+
+  .editorial-table tbody tr {
+    border-bottom: 1px solid var(--border-subtle);
+    transition: background-color 120ms ease;
+  }
+
+  .editorial-table tbody tr:nth-child(even) {
+    background-color: var(--bg-subtle);
+  }
+
+  .editorial-table tbody tr:hover {
+    background-color: var(--accent-soft);
+  }
+
+  .editorial-table td {
+    padding: 9px 14px;
+    vertical-align: top;
+  }
+
+  /* PDF Pages 19-55 style shaded question header block with left teal stripe */
+  .editorial-q-box {
+    background-color: var(--bg-subtle);
+    border-top: 1px solid var(--border-default);
+    border-bottom: 1px solid var(--border-default);
+    border-left: 3px solid var(--accent);
+    padding: 14px 16px;
+  }
+
+  /* PDF structured label-value row separated by hairline rules */
+  .editorial-kv-row {
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1fr);
+    gap: 12px;
+    padding: 10px 14px 10px 19px;
+    border-bottom: 1px solid var(--border-subtle);
+    align-items: start;
+  }
+
+  .editorial-kv-row:last-child {
+    border-bottom: none;
+  }
+
+  /* Performance & sticky-header scroll compensation for question anchors */
+  .editorial-q-item {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 240px;
+    scroll-margin-top: 84px;
+  }
+
+  .editorial-section-anchor {
+    scroll-margin-top: 84px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background-color: var(--accent-solid);
+    color: #FFFFFF;
+    font-weight: 600;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 13.5px;
+    white-space: nowrap;
+    transition: background-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.55;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    font-weight: 500;
+    border: 1px solid var(--border-default);
+    border-radius: 6px;
+    padding: 7px 13px;
+    font-size: 13.5px;
+    white-space: nowrap;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background-color: var(--bg-subtle);
+    border-color: var(--border-strong);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background-color: transparent;
+    color: var(--text-secondary);
+    font-weight: 500;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 13px;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  .btn-ghost:hover:not(:disabled) {
+    background-color: var(--bg-subtle);
+    color: var(--text-primary);
+  }
+
+  .input-field {
+    width: 100%;
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-default);
+    border-radius: 6px;
+    padding: 7px 11px;
+    font-size: 13.5px;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .input-field:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+    outline: none;
+  }
+}
+
+/* Mobile stacked kv rows on very narrow screens */
+@media (max-width: 480px) {
+  .editorial-kv-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 10px 12px;
+  }
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Print / Save-as-PDF clean layout */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #18334A !important;
+  }
+  .editorial-q-item {
+    content-visibility: visible !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
