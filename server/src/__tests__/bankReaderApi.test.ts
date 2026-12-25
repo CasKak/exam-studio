@@ -103,7 +103,12 @@ describe('Question Bank Reader API (Facets, Natural Sorting & Filters)', () => {
     }
     expect(chaptersInOrder[0]).toContain('第 1 章');
     expect(chaptersInOrder[1]).toContain('第 2 章');
-    expect(chaptersInOrder[9]).toContain('第 10 章');
+    expect(chaptersInOrder).toContain('第 16 章 软件项目管理');
+    const idxCh2 = chaptersInOrder.findIndex((c) => c.startsWith('第 2 章'));
+    const idxCh10 = chaptersInOrder.findIndex((c) => c.startsWith('第 10 章'));
+    const idxCh16 = chaptersInOrder.findIndex((c) => c.startsWith('第 16 章'));
+    expect(idxCh10).toBeGreaterThan(idxCh2);
+    expect(idxCh16).toBeGreaterThan(idxCh10);
     expect(chaptersInOrder[chaptersInOrder.length - 1]).toContain('往年');
 
     // Natural external_no sort

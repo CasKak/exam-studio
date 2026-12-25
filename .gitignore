@@ -10,6 +10,7 @@ data/
 
 # Internal audit & local temporary deliverables
 docs/最终交付/
+docs/目录/
 
 # Environment & logs
 .env
