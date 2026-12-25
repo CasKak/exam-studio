@@ -221,7 +221,15 @@ export const api = {
 
   // Settings
   getSettings: () =>
-    request<{ settings: AppSettings; dataDir: string; dbPath: string }>('/api/settings'),
+    request<{
+      settings: AppSettings;
+      dataDir: string;
+      dbPath: string;
+      appVersion?: string;
+      repoUrl?: string;
+    }>('/api/settings'),
+  checkForUpdates: () =>
+    request<import('@shared/types').UpdateCheckResult>('/api/settings/check-update'),
   updateSettings: (patch: Partial<AppSettings>) =>
     request<{ settings: AppSettings }>('/api/settings', {
       method: 'PATCH',

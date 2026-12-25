@@ -7,6 +7,11 @@ import {
   restoreFullBackup,
   updateAppSettings,
 } from '../db/repositories';
+import {
+  checkForGiteeUpdates,
+  getCurrentAppVersion,
+  GITEE_REPO_URL,
+} from '../services/updater';
 
 export function createSettingsRouter(ctx: DatabaseContext): Router {
   const router = Router();
@@ -17,7 +22,14 @@ export function createSettingsRouter(ctx: DatabaseContext): Router {
       settings,
       dataDir: ctx.dataDir,
       dbPath: ctx.dbPath,
+      appVersion: getCurrentAppVersion(),
+      repoUrl: GITEE_REPO_URL,
     });
+  });
+
+  router.get('/check-update', async (_req, res) => {
+    const result = await checkForGiteeUpdates();
+    res.json(result);
   });
 
   router.patch('/', (req, res) => {

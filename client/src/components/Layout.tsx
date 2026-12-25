@@ -24,7 +24,7 @@ const NAV_ITEMS = [
 ];
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { courses, activeCourse, activeCourseId, setActiveCourseId, settings, toggleTheme } = useApp();
+  const { courses, activeCourse, activeCourseId, setActiveCourseId, settings, appVersion, toggleTheme } = useApp();
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
@@ -121,7 +121,20 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 title="本地服务运行正常"
               />
             </div>
-            <div className="mt-1 text-[11px] opacity-85">讲义精读 · 组卷自动判卷</div>
+            <div className="mt-1 flex items-center justify-between text-[11px] opacity-85">
+              <span>讲义精读 · 自动判卷</span>
+              {appVersion && (
+                <button
+                  type="button"
+                  onClick={() => navigate('/settings#updates')}
+                  className="rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold transition-colors hover:bg-[var(--bg-subtle)]"
+                  style={{ color: 'var(--accent)' }}
+                  title="查看软件版本并检查更新"
+                >
+                  v{appVersion}
+                </button>
+              )}
+            </div>
           </div>
         </aside>
       )}

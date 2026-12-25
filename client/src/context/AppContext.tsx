@@ -11,6 +11,8 @@ interface AppContextValue {
   settings: AppSettings;
   dataDir: string;
   dbPath: string;
+  appVersion: string;
+  repoUrl: string;
   refreshSettings: () => Promise<void>;
   updateSettings: (patch: Partial<AppSettings>) => Promise<AppSettings>;
   toggleTheme: () => Promise<void>;
@@ -38,6 +40,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [settings, setSettings] = useState<AppSettings>(DEFAULT_APP_SETTINGS);
   const [dataDir, setDataDir] = useState('');
   const [dbPath, setDbPath] = useState('');
+  const [appVersion, setAppVersion] = useState('');
+  const [repoUrl, setRepoUrl] = useState('');
   const [loading, setLoading] = useState(true);
 
   const setActiveCourseId = useCallback((id: string) => {
@@ -62,6 +66,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setSettings(res.settings);
     setDataDir(res.dataDir);
     setDbPath(res.dbPath);
+    if (res.appVersion) setAppVersion(res.appVersion);
+    if (res.repoUrl) setRepoUrl(res.repoUrl);
     applyTheme(res.settings.theme);
   }, []);
 
@@ -99,6 +105,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         settings,
         dataDir,
         dbPath,
+        appVersion,
+        repoUrl,
         refreshSettings,
         updateSettings,
         toggleTheme,

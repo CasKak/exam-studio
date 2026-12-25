@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import {
+  ArrowsClockwise,
+  ArrowSquareOut,
   CheckCircle,
+  CloudArrowDown,
   Database,
   DownloadSimple,
   FloppyDisk,
@@ -9,20 +12,24 @@ import {
   Sparkle,
   Sun,
   UploadSimple,
+  WarningCircle,
 } from '@phosphor-icons/react';
-import type { AppSettings } from '@shared/types';
+import type { AppSettings, UpdateCheckResult } from '@shared/types';
 import { api } from '../api/client';
 import { useApp } from '../context/AppContext';
 import { useToast } from '../components/Toast';
+import { MarkdownContent } from '../components/MarkdownContent';
 
 export const SettingsPage: React.FC = () => {
-  const { settings, dataDir, dbPath, updateSettings, refreshCourses, refreshSettings } = useApp();
+  const { settings, dataDir, dbPath, appVersion, repoUrl, updateSettings, refreshCourses, refreshSettings } = useApp();
   const { notify } = useToast();
 
   const [form, setForm] = useState<AppSettings>(settings);
   const [saving, setSaving] = useState(false);
   const [restoring, setRestoring] = useState(false);
   const [testingLlm, setTestingLlm] = useState(false);
+  const [checkingUpdate, setCheckingUpdate] = useState(false);
+  const [updateInfo, setUpdateInfo] = useState<UpdateCheckResult | null>(null);
 
   useEffect(() => {
     setForm(settings);
@@ -68,6 +75,25 @@ export const SettingsPage: React.FC = () => {
       notify((err as Error).message, 'error');
     } finally {
       setTestingLlm(false);
+    }
+  };
+
+  const handleCheckUpdate = async () => {
+    setCheckingUpdate(true);
+    try {
+      const res = await api.checkForUpdates();
+      setUpdateInfo(res);
+      if (!res.ok) {
+        notify(res.error || '检查更新失败，请检查网络连接', 'error');
+      } else if (res.hasUpdate) {
+        notify(`发现新版本 v${res.latestVersion}，可前往 Gitee 发行版覆盖安装升级`, 'info');
+      } else {
+        notify(`当前已是最新版本 v${res.currentVersion}`, 'success');
+      }
+    } catch (err) {
+      notify(`检查更新失败：${(err as Error).message}`, 'error');
+    } finally {
+      setCheckingUpdate(false);
     }
   };
 
@@ -323,6 +349,142 @@ export const SettingsPage: React.FC = () => {
             />
           </label>
         </div>
+      </section>
+      {/* Software Version & Check for Updates */}
+      <section id="updates" className="surface-card space-y-4 p-5">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2">
+            <CloudArrowDown size={19} weight="duotone" style={{ color: 'var(--accent)' }} />
+            <div>
+              <h2 className="m-0 text-sm font-bold">软件版本与检查更新</h2>
+              <p className="mt-0.5 m-0 text-xs" style={{ color: 'var(--text-secondary)' }}>
+                当前运行版本：
+                <code className="ml-1 rounded px-1.5 py-0.5 font-mono font-semibold" style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--accent)' }}>
+                  v{appVersion || '1.0.2'}
+                </code>
+                <span className="ml-2">支持新版安装包直接覆盖安装，保留您的题库与做题记录。</span>
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              disabled={checkingUpdate}
+              onClick={handleCheckUpdate}
+              className="btn-primary py-1.5 text-xs"
+            >
+              <ArrowsClockwise size={15} className={checkingUpdate ? 'animate-spin' : ''} />
+              {checkingUpdate ? '正在检查...' : '立即检查更新'}
+            </button>
+            {repoUrl && (
+              <a
+                href={`${repoUrl}/releases`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary no-underline py-1.5 text-xs"
+              >
+                <ArrowSquareOut size={15} />
+                Gitee 发行版
+              </a>
+            )}
+          </div>
+        </div>
+
+        {updateInfo && (
+          <div
+            className="rounded-xl border p-4 text-xs space-y-3"
+            style={
+              !updateInfo.ok
+                ? {
+                    backgroundColor: 'var(--warning-soft)',
+                    borderColor: 'var(--warning)',
+                    color: 'var(--text-primary)',
+                  }
+                : updateInfo.hasUpdate
+                  ? {
+                      backgroundColor: 'var(--accent-soft)',
+                      borderColor: 'var(--accent)',
+                      color: 'var(--text-primary)',
+                    }
+                  : {
+                      backgroundColor: 'var(--bg-subtle)',
+                      borderColor: 'var(--border-default)',
+                      color: 'var(--text-primary)',
+                    }
+            }
+          >
+            {!updateInfo.ok ? (
+              <div className="flex items-start gap-2">
+                <WarningCircle size={17} weight="fill" style={{ color: 'var(--warning)', flexShrink: 0, marginTop: 1 }} />
+                <div>
+                  <div className="font-semibold">未能完成在线检查</div>
+                  <div className="mt-0.5" style={{ color: 'var(--text-secondary)' }}>
+                    {updateInfo.error}
+                  </div>
+                </div>
+              </div>
+            ) : updateInfo.hasUpdate ? (
+              <>
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex items-center gap-2">
+                    <Sparkle size={17} weight="fill" style={{ color: 'var(--accent)' }} />
+                    <span className="text-sm font-bold">
+                      发现新版本 v{updateInfo.latestVersion}
+                      {updateInfo.releaseTitle ? ` · ${updateInfo.releaseTitle}` : ''}
+                    </span>
+                  </div>
+                  <a
+                    href={updateInfo.releaseUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary no-underline py-1.5 text-xs shrink-0"
+                  >
+                    <ArrowSquareOut size={14} />
+                    前往 Gitee 下载更新
+                  </a>
+                </div>
+
+                {updateInfo.publishedAt && (
+                  <div style={{ color: 'var(--text-muted)' }}>
+                    发布时间：{new Date(updateInfo.publishedAt).toLocaleString('zh-CN')}
+                  </div>
+                )}
+
+                {updateInfo.releaseNotes && (
+                  <div
+                    className="rounded-lg border p-3 max-h-56 overflow-y-auto"
+                    style={{
+                      backgroundColor: 'var(--bg-surface)',
+                      borderColor: 'var(--border-default)',
+                    }}
+                  >
+                    <MarkdownContent text={updateInfo.releaseNotes} />
+                  </div>
+                )}
+              </>
+            ) : (
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <CheckCircle size={17} weight="fill" style={{ color: 'var(--success)' }} />
+                  <span className="font-semibold">
+                    当前已是最新版本（v{updateInfo.currentVersion}）
+                  </span>
+                </div>
+                <a
+                  href={updateInfo.releaseUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-medium no-underline hover:underline"
+                  style={{ color: 'var(--accent)' }}
+                >
+                  查看当前版本说明
+                  <ArrowSquareOut size={13} />
+                </a>
+              </div>
+            )}
+          </div>
+        )}
       </section>
     </div>
   );

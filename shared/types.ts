@@ -320,6 +320,26 @@ export interface AppSettings {
   llmModel: string;
 }
 
+export interface UpdateAsset {
+  name: string;
+  downloadUrl: string;
+}
+
+export interface UpdateCheckResult {
+  ok: boolean;
+  currentVersion: string;
+  latestVersion?: string;
+  hasUpdate: boolean;
+  releaseTitle?: string;
+  releaseNotes?: string;
+  publishedAt?: string;
+  releaseUrl: string;
+  repoUrl: string;
+  assets?: UpdateAsset[];
+  checkedAt: string;
+  error?: string;
+}
+
 export const QUESTION_TYPE_LABELS: Record<QuestionType, string> = {
   single_choice: '单选题',
   multiple_choice: '多选题',
