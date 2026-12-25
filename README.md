@@ -16,7 +16,7 @@ ExamStudio 是一款**离线可用、支持多课程隔离管理**的智能题�
 
 ## 下载安装（Windows 桌面版）
 
-前往本仓库的 **发行版（Releases）** 页面下载最新安装包 `ExamStudio-Setup-1.0.0.exe`，双击按向导安装即可离线使用，无需额外配置 Node.js 或数据库环境。
+前往本仓库的 [发行版（Releases）](https://gitee.com/CasKak/exam-studio/releases/tag/v1.0.0) 页面下载 `v1.0.0` 安装包分卷文件与一键合并脚本（共 4 个文件）到同一目录，双击 `merge-ExamStudio-Setup-1.0.0.bat` 自动合并并校验 SHA256，生成 `ExamStudio-Setup-1.0.0.exe` 后双击按向导安装即可离线使用，无需额外配置 Node.js 或数据库环境。
 
 ## 从源码运行与构建
 
