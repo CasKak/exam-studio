@@ -232,6 +232,49 @@ describe('Updater service (Semver, Dual-source checking & In-app auto download/m
     expect(fs.readdirSync(tmpDir)).toEqual([]);
   });
 
+  it('falls back to rate-limit-free GitHub web release page when GitHub API returns HTTP 403', async () => {
+    const expectedSha = 'F51FF9FAC66BF179B21703B352F4A89C6299B09A1F3F7FEC979004CA8AD4F56F';
+    const mockFetch = (async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url === GITHUB_LATEST_RELEASE_API) {
+        return new Response(JSON.stringify({ message: 'API rate limit exceeded' }), { status: 403 });
+      }
+      if (url === 'https://github.com/CasKak/exam-studio/releases/latest') {
+        const res = new Response(
+          `<html><head><title>Release ExamStudio v1.0.5 (Windows 桌面安装包) · CasKak/exam-studio · GitHub</title></head><body>ExamStudio-Setup-1.0.5.exe SHA256: ${expectedSha}</body></html>`,
+          { status: 200, headers: { 'Content-Type': 'text/html' } },
+        );
+        Object.defineProperty(res, 'url', {
+          value: 'https://github.com/CasKak/exam-studio/releases/tag/v1.0.5',
+        });
+        return res;
+      }
+      if (url === 'https://github.com/CasKak/exam-studio/releases/expanded_assets/v1.0.5') {
+        return new Response(
+          `<a href="/CasKak/exam-studio/releases/download/v1.0.5/ExamStudio-Setup-1.0.5.exe">ExamStudio-Setup-1.0.5.exe</a>`,
+          { status: 200, headers: { 'Content-Type': 'text/html' } },
+        );
+      }
+      throw new Error(`Unexpected URL: ${url}`);
+    }) as typeof fetch;
+
+    const res = await checkForUpdates({
+      preferredSource: 'github',
+      currentVersion: '1.0.4',
+      fetchImpl: mockFetch,
+    });
+
+    expect(res.ok).toBe(true);
+    expect(res.source).toBe('github');
+    expect(res.latestVersion).toBe('1.0.5');
+    expect(res.hasUpdate).toBe(true);
+    expect(res.sources.github?.canInAppDownload).toBe(true);
+    expect(res.sources.github?.directExeUrl).toBe(
+      'https://github.com/CasKak/exam-studio/releases/download/v1.0.5/ExamStudio-Setup-1.0.5.exe',
+    );
+    expect(res.sources.github?.expectedSha256).toBe(expectedSha);
+  });
+
   it('degrades gracefully when offline', async () => {
     const mockFetch = (async () => {
       throw new Error('ECONNREFUSED');

@@ -12,6 +12,7 @@ import { createImportRouter } from './routes/import';
 import { createSessionsRouter } from './routes/sessions';
 import { createWrongBookRouter } from './routes/wrongBook';
 import { createSettingsRouter } from './routes/settings';
+import { setDefaultUpdateFetchImpl } from './services/updater';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -22,6 +23,7 @@ export interface CreateAppOptions {
   skipAutoSeed?: boolean;
   allowCwdFallback?: boolean;
   onBeforeInstallUpdate?: (installerPath: string) => void;
+  updateFetchImpl?: typeof fetch;
 }
 
 export interface AppBundle {
@@ -68,6 +70,9 @@ function resolveClientDistDir(custom?: string, allowCwdFallback = false): string
 }
 
 export function createApp(options?: CreateAppOptions): AppBundle {
+  if (options?.updateFetchImpl) {
+    setDefaultUpdateFetchImpl(options.updateFetchImpl);
+  }
   const ctx = initDatabase({
     dataDir: options?.dataDir,
     seedDir: options?.seedDir,

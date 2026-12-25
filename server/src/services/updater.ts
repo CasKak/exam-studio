@@ -26,8 +26,14 @@ export const GITHUB_REPO_URL = `https://github.com/${REPO_OWNER}/${REPO_NAME}`;
 export const GITHUB_RELEASES_URL = `${GITHUB_REPO_URL}/releases`;
 export const GITHUB_LATEST_RELEASE_API = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/releases/latest`;
 
-const FALLBACK_VERSION = '1.0.4';
+const FALLBACK_VERSION = '1.0.5';
 const DEFAULT_UPDATE_DIR = path.join(os.tmpdir(), 'exam-studio-updates');
+
+let defaultFetchImpl: typeof fetch = (...args) => globalThis.fetch(...args);
+
+export function setDefaultUpdateFetchImpl(fn: typeof fetch): void {
+  defaultFetchImpl = fn;
+}
 
 let cachedVersion: string | null = null;
 
@@ -197,6 +203,125 @@ interface ReleaseApiResponse {
   assets?: ReleaseApiAsset[];
 }
 
+async function fetchGitHubReleaseViaWeb(
+  currentVersion: string,
+  options?: {
+    fetchImpl?: typeof fetch;
+    timeoutMs?: number;
+  },
+): Promise<SourceReleaseInfo | null> {
+  const fetchImpl = options?.fetchImpl || defaultFetchImpl;
+  const timeoutMs = options?.timeoutMs ?? 8000;
+  const headers = {
+    Accept: 'text/html,application/xhtml+xml',
+    'User-Agent': `ExamStudio/${currentVersion}`,
+  };
+
+  try {
+    const latestRes = await fetchImpl(`${GITHUB_RELEASES_URL}/latest`, {
+      method: 'GET',
+      redirect: 'follow',
+      headers,
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+
+    if (!latestRes.ok) return null;
+
+    const finalUrl = latestRes.url || '';
+    const tagMatch = finalUrl.match(/\/releases\/tag\/([^/?#]+)/);
+    if (!tagMatch) {
+      if (/\/releases\/?$/.test(finalUrl)) {
+        return {
+          source: 'github',
+          ok: true,
+          latestVersion: undefined,
+          hasUpdate: false,
+          releaseUrl: GITHUB_RELEASES_URL,
+          repoUrl: GITHUB_REPO_URL,
+        };
+      }
+      return null;
+    }
+
+    const rawTag = decodeURIComponent(tagMatch[1]);
+    const latestVersion = normalizeVersion(rawTag);
+    if (!latestVersion) return null;
+
+    const pageHtml = await latestRes.text();
+    const titleRaw = pageHtml.match(/<title>([^<]+)<\/title>/i)?.[1]?.trim() || rawTag;
+    const releaseTitle =
+      titleRaw
+        .replace(/^Release\s+/i, '')
+        .replace(/\s*·\s*[^·]+\s*·\s*GitHub\s*$/i, '')
+        .trim() || rawTag;
+
+    const assets: UpdateAsset[] = [];
+    try {
+      const expandedRes = await fetchImpl(
+        `${GITHUB_RELEASES_URL}/expanded_assets/${encodeURIComponent(rawTag)}`,
+        {
+          method: 'GET',
+          redirect: 'follow',
+          headers,
+          signal: AbortSignal.timeout(timeoutMs),
+        },
+      );
+      if (expandedRes.ok) {
+        const assetsHtml = await expandedRes.text();
+        const re = new RegExp(
+          `href="(\\/${REPO_OWNER}\\/${REPO_NAME}\\/releases\\/download\\/[^"]+)"`,
+          'gi',
+        );
+        const seen = new Set<string>();
+        for (const m of assetsHtml.matchAll(re)) {
+          const fullUrl = `https://github.com${m[1]}`;
+          if (seen.has(fullUrl)) continue;
+          seen.add(fullUrl);
+          const assetName = decodeURIComponent(path.posix.basename(m[1]));
+          if (assetName) {
+            assets.push({ name: assetName, downloadUrl: fullUrl });
+          }
+        }
+      }
+    } catch {
+      // Expanded assets lookup is best-effort
+    }
+
+    const plan = resolveInstallablePlan(assets);
+    const exeAsset = assets.find((a) => a.name.toLowerCase().endsWith('.exe'));
+
+    let expectedSha256: string | undefined;
+    if (plan?.fileName) {
+      const escapedName = plan.fileName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const m = pageHtml.match(new RegExp(`${escapedName}[\\s\\S]{0,240}?\\b([a-fA-F0-9]{64})\\b`, 'i'));
+      if (m) expectedSha256 = m[1].toUpperCase();
+    }
+    if (!expectedSha256) {
+      const m = pageHtml.match(/SHA256[\s\S]{0,80}?\b([a-fA-F0-9]{64})\b/i);
+      if (m) expectedSha256 = m[1].toUpperCase();
+    }
+
+    return {
+      source: 'github',
+      ok: true,
+      latestVersion,
+      hasUpdate: compareSemver(latestVersion, currentVersion) > 0,
+      releaseTitle,
+      releaseUrl: finalUrl || `${GITHUB_RELEASES_URL}/tag/${encodeURIComponent(rawTag)}`,
+      repoUrl: GITHUB_REPO_URL,
+      directExeUrl: exeAsset?.downloadUrl,
+      canInAppDownload: Boolean(plan),
+      downloadMode: plan?.mode,
+      partCount: plan?.assets.length,
+      installerFileName: plan?.fileName,
+      expectedSha256,
+      assets,
+    };
+  } catch {
+    return null;
+  }
+}
+
 async function fetchSourceRelease(
   source: UpdateSource,
   currentVersion: string,
@@ -211,7 +336,7 @@ async function fetchSourceRelease(
   const repoUrl = isGitHub ? GITHUB_REPO_URL : GITEE_REPO_URL;
   const releasesUrl = isGitHub ? GITHUB_RELEASES_URL : GITEE_RELEASES_URL;
   const sourceLabel = isGitHub ? 'GitHub' : 'Gitee';
-  const fetchImpl = options?.fetchImpl || fetch;
+  const fetchImpl = options?.fetchImpl || defaultFetchImpl;
   const timeoutMs = options?.timeoutMs ?? 6000;
 
   try {
@@ -236,13 +361,21 @@ async function fetchSourceRelease(
     }
 
     if (!response.ok) {
+      // GitHub API enforces 60 req/hr per IP (often 403/429 behind shared VPN/NAT): fall back to rate-limit-free web endpoint
+      if (isGitHub && (response.status === 403 || response.status === 429 || response.status >= 500)) {
+        const webFallback = await fetchGitHubReleaseViaWeb(currentVersion, { fetchImpl, timeoutMs });
+        if (webFallback) return webFallback;
+      }
       return {
         source,
         ok: false,
         hasUpdate: false,
         releaseUrl: releasesUrl,
         repoUrl,
-        error: `${sourceLabel} 返回异常状态（HTTP ${response.status}）`,
+        error:
+          isGitHub && (response.status === 403 || response.status === 429)
+            ? 'GitHub API 访问频率受限（HTTP 403）且网页通道暂不可达'
+            : `${sourceLabel} 返回异常状态（HTTP ${response.status}）`,
       };
     }
 
@@ -598,7 +731,7 @@ export async function startInAppUpdateDownload(options?: {
     return getUpdateDownloadStatus();
   }
 
-  const fetchImpl = options?.fetchImpl || fetch;
+  const fetchImpl = options?.fetchImpl || defaultFetchImpl;
   const currentVersion = normalizeVersion(options?.currentVersion || getCurrentAppVersion());
   const pref: UpdateSourcePreference = options?.source || 'auto';
 

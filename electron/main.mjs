@@ -1,4 +1,4 @@
-import { app, BrowserWindow, dialog, shell } from 'electron';
+import { app, BrowserWindow, dialog, net, shell } from 'electron';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -60,6 +60,7 @@ async function startEmbeddedServer() {
     seedDir,
     clientDistDir,
     openBrowser: false,
+    updateFetchImpl: (input, init) => net.fetch(input, init),
     onBeforeInstallUpdate: async () => {
       await shutdownServer();
       app.quit();

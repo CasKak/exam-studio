@@ -16,8 +16,8 @@ ExamStudio 是一款**离线可用、支持多课程隔离管理**的智能题�
 
 ## 下载安装（Windows 桌面版）
 
-- **GitHub（完整单文件安装包，推荐直下）**：前往 [GitHub Releases](https://github.com/CasKak/exam-studio/releases/tag/v1.0.4) 直接下载 `ExamStudio-Setup-1.0.4.exe`，双击安装即可离线使用。
-- **Gitee（国内高速，3 分卷 + 一键合并脚本）**：前往 [Gitee 发行版](https://gitee.com/CasKak/exam-studio/releases/tag/v1.0.4) 下载全部 4 个文件到同一目录，双击 `merge-ExamStudio-Setup-1.0.4.bat` 自动合并并校验 SHA256，生成 `ExamStudio-Setup-1.0.4.exe` 后双击安装即可离线使用。
+- **GitHub（完整单文件安装包，推荐直下）**：前往 [GitHub Releases](https://github.com/CasKak/exam-studio/releases/tag/v1.0.5) 直接下载 `ExamStudio-Setup-1.0.5.exe`，双击安装即可离线使用。
+- **Gitee（国内高速，3 分卷 + 一键合并脚本）**：前往 [Gitee 发行版](https://gitee.com/CasKak/exam-studio/releases/tag/v1.0.5) 下载全部 4 个文件到同一目录，双击 `merge-ExamStudio-Setup-1.0.5.bat` 自动合并并校验 SHA256，生成 `ExamStudio-Setup-1.0.5.exe` 后双击安装即可离线使用。
 
 > 已安装 `v1.0.4` 及以上版本的用户，后续可直接在软件「系统设置 → 软件版本与检查更新」中一键自动下载、合并、校验并拉起覆盖安装，原有题库、错题本与做题记录自动保留。
 
@@ -56,4 +56,4 @@ npm test
 npm run pack:win
 ```
 
-生成的 NSIS 安装包位于 `release/ExamStudio-Setup-1.0.4.exe`。更多打包架构说明请参见 [docs/PACKAGING.md](./docs/PACKAGING.md)。
+生成的 NSIS 安装包位于 `release/ExamStudio-Setup-1.0.5.exe`。更多打包架构说明请参见 [docs/PACKAGING.md](./docs/PACKAGING.md)。
