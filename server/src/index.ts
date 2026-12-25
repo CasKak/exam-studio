@@ -11,6 +11,7 @@ export interface StartServerOptions {
   seedDir?: string;
   clientDistDir?: string;
   openBrowser?: boolean;
+  onBeforeInstallUpdate?: (installerPath: string) => void;
 }
 
 export interface RunningServer {
@@ -49,6 +50,7 @@ export async function startServer(options?: StartServerOptions): Promise<Running
     dataDir: options?.dataDir,
     seedDir: options?.seedDir,
     clientDistDir: options?.clientDistDir,
+    onBeforeInstallUpdate: options?.onBeforeInstallUpdate,
   });
 
   const server = await new Promise<ReturnType<typeof app.listen>>((resolve, reject) => {

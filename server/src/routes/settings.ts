@@ -8,14 +8,25 @@ import {
   updateAppSettings,
 } from '../db/repositories';
 import {
+  cancelUpdateDownload,
   checkForUpdates,
   getCurrentAppVersion,
+  getUpdateDownloadStatus,
   GITEE_REPO_URL,
   GITHUB_REPO_URL,
+  launchDownloadedInstaller,
+  startInAppUpdateDownload,
 } from '../services/updater';
 import type { UpdateSourcePreference } from '@shared/types';
 
-export function createSettingsRouter(ctx: DatabaseContext): Router {
+export interface SettingsRouterOptions {
+  onBeforeInstallUpdate?: (installerPath: string) => void;
+}
+
+export function createSettingsRouter(
+  ctx: DatabaseContext,
+  options?: SettingsRouterOptions,
+): Router {
   const router = Router();
 
   router.get('/', (_req, res) => {
@@ -37,6 +48,29 @@ export function createSettingsRouter(ctx: DatabaseContext): Router {
       rawSource === 'gitee' || rawSource === 'github' ? rawSource : 'auto';
     const result = await checkForUpdates({ preferredSource });
     res.json(result);
+  });
+
+  router.post('/download-update', async (req, res) => {
+    const rawSource = String(req.body?.source || 'auto').toLowerCase();
+    const source: UpdateSourcePreference =
+      rawSource === 'gitee' || rawSource === 'github' ? rawSource : 'auto';
+    const status = await startInAppUpdateDownload({ source });
+    res.json({ status });
+  });
+
+  router.get('/update-download-status', (_req, res) => {
+    res.json({ status: getUpdateDownloadStatus() });
+  });
+
+  router.post('/cancel-update-download', (_req, res) => {
+    res.json({ status: cancelUpdateDownload() });
+  });
+
+  router.post('/install-update', (_req, res) => {
+    const result = launchDownloadedInstaller({
+      onBeforeQuit: options?.onBeforeInstallUpdate,
+    });
+    res.status(result.ok ? 200 : 400).json(result);
   });
 
   router.patch('/', (req, res) => {

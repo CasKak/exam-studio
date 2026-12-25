@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowsClockwise,
   ArrowSquareOut,
@@ -9,16 +9,32 @@ import {
   FloppyDisk,
   GearSix,
   Moon,
+  Play,
+  ShieldCheck,
   Sparkle,
   Sun,
   UploadSimple,
   WarningCircle,
+  X,
 } from '@phosphor-icons/react';
-import type { AppSettings, UpdateCheckResult, UpdateSourcePreference } from '@shared/types';
+import type {
+  AppSettings,
+  UpdateCheckResult,
+  UpdateDownloadStatus,
+  UpdateSource,
+  UpdateSourcePreference,
+} from '@shared/types';
 import { api } from '../api/client';
 import { useApp } from '../context/AppContext';
 import { useToast } from '../components/Toast';
 import { MarkdownContent } from '../components/MarkdownContent';
+
+function formatBytes(bytes: number): string {
+  if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
 
 export const SettingsPage: React.FC = () => {
   const {
@@ -41,6 +57,102 @@ export const SettingsPage: React.FC = () => {
   const [updateSource, setUpdateSource] = useState<UpdateSourcePreference>('auto');
   const [checkingUpdate, setCheckingUpdate] = useState(false);
   const [updateInfo, setUpdateInfo] = useState<UpdateCheckResult | null>(null);
+  const [downloadStatus, setDownloadStatus] = useState<UpdateDownloadStatus | null>(null);
+  const [autoInstallAfterDownload, setAutoInstallAfterDownload] = useState(true);
+  const [launchingInstall, setLaunchingInstall] = useState(false);
+  const autoLaunchTriggeredRef = useRef(false);
+
+  const isDownloadActive =
+    downloadStatus?.stage === 'downloading' ||
+    downloadStatus?.stage === 'merging' ||
+    downloadStatus?.stage === 'verifying';
+
+  const handleInstallNow = useCallback(async () => {
+    setLaunchingInstall(true);
+    try {
+      const res = await api.installDownloadedUpdate();
+      if (res.ok) {
+        notify(
+          res.willQuit
+            ? '已启动新版安装向导，当前程序即将自动关闭以完成覆盖升级...'
+            : '已启动新版安装向导，请按向导完成安装。',
+          'success',
+        );
+        const st = await api.getUpdateDownloadStatus().catch(() => null);
+        if (st?.status) setDownloadStatus(st.status);
+      } else {
+        notify(res.error || '启动安装程序失败', 'error');
+      }
+    } catch (err) {
+      notify(`启动安装程序失败：${(err as Error).message}`, 'error');
+    } finally {
+      setLaunchingInstall(false);
+    }
+  }, [notify]);
+
+  useEffect(() => {
+    api
+      .getUpdateDownloadStatus()
+      .then((res) => {
+        if (res.status && res.status.stage !== 'idle') {
+          setDownloadStatus(res.status);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    if (!isDownloadActive) return;
+    const timer = window.setInterval(() => {
+      api
+        .getUpdateDownloadStatus()
+        .then((res) => {
+          setDownloadStatus(res.status);
+          if (res.status.stage === 'ready') {
+            notify('新版安装包已下载并校验完成！', 'success');
+            if (autoInstallAfterDownload && !autoLaunchTriggeredRef.current) {
+              autoLaunchTriggeredRef.current = true;
+              handleInstallNow();
+            }
+          } else if (res.status.stage === 'error') {
+            notify(res.status.error || '下载更新失败', 'error');
+          }
+        })
+        .catch(() => {});
+    }, 600);
+    return () => window.clearInterval(timer);
+  }, [isDownloadActive, autoInstallAfterDownload, handleInstallNow, notify]);
+
+  const handleStartInAppDownload = async (source: UpdateSource | 'auto') => {
+    autoLaunchTriggeredRef.current = false;
+    try {
+      const res = await api.startUpdateDownload(source);
+      setDownloadStatus(res.status);
+      if (res.status.stage === 'error') {
+        notify(res.status.error || '无法开始下载更新', 'error');
+      } else if (res.status.stage === 'ready') {
+        notify('检测到本地已有校验通过的安装包！', 'success');
+        if (autoInstallAfterDownload) {
+          autoLaunchTriggeredRef.current = true;
+          await handleInstallNow();
+        }
+      } else {
+        notify('已开始在软件内自动下载更新...', 'info');
+      }
+    } catch (err) {
+      notify(`启动下载失败：${(err as Error).message}`, 'error');
+    }
+  };
+
+  const handleCancelDownload = async () => {
+    try {
+      const res = await api.cancelUpdateDownload();
+      setDownloadStatus(res.status);
+      notify('已取消下载更新', 'info');
+    } catch (err) {
+      notify((err as Error).message, 'error');
+    }
+  };
 
   useEffect(() => {
     setForm(settings);
@@ -501,6 +613,151 @@ export const SettingsPage: React.FC = () => {
                   </div>
                 )}
 
+                {/* One-click In-App Auto-Update Banner */}
+                <div
+                  className="flex flex-col gap-3 rounded-lg border p-3.5 sm:flex-row sm:items-center sm:justify-between"
+                  style={{
+                    backgroundColor: 'var(--bg-surface)',
+                    borderColor: 'var(--accent)',
+                  }}
+                >
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-1.5 text-xs font-bold">
+                      <DownloadSimple size={15} weight="bold" style={{ color: 'var(--accent)' }} />
+                      软件内一键自动更新（免打开网页、自动合并分卷并校验 SHA256）
+                    </div>
+                    <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                      <input
+                        type="checkbox"
+                        checked={autoInstallAfterDownload}
+                        onChange={(e) => setAutoInstallAfterDownload(e.target.checked)}
+                        className="h-3.5 w-3.5 accent-[var(--accent)]"
+                      />
+                      下载并校验通过后自动启动安装向导（软件将自动关闭以完成覆盖升级）
+                    </label>
+                  </div>
+
+                  <button
+                    type="button"
+                    disabled={isDownloadActive || launchingInstall}
+                    onClick={() => handleStartInAppDownload(updateInfo.source || 'auto')}
+                    className="btn-primary py-2 px-3.5 text-xs shrink-0"
+                  >
+                    <DownloadSimple size={15} weight="bold" />
+                    {isDownloadActive
+                      ? '正在自动更新中...'
+                      : `一键下载并安装 v${updateInfo.latestVersion}`}
+                  </button>
+                </div>
+
+                {/* Live Download / Merge / Verify Progress Card */}
+                {downloadStatus && downloadStatus.stage !== 'idle' && (
+                  <div
+                    className="rounded-lg border p-3.5 space-y-2.5"
+                    style={{
+                      backgroundColor: 'var(--bg-surface)',
+                      borderColor:
+                        downloadStatus.stage === 'error'
+                          ? 'var(--danger)'
+                          : downloadStatus.stage === 'ready' || downloadStatus.stage === 'installing'
+                            ? 'var(--success)'
+                            : 'var(--border-default)',
+                    }}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 font-semibold">
+                        {downloadStatus.stage === 'ready' || downloadStatus.stage === 'installing' ? (
+                          <ShieldCheck size={16} weight="fill" style={{ color: 'var(--success)' }} />
+                        ) : downloadStatus.stage === 'error' ? (
+                          <WarningCircle size={16} weight="fill" style={{ color: 'var(--danger)' }} />
+                        ) : (
+                          <ArrowsClockwise
+                            size={15}
+                            className={isDownloadActive ? 'animate-spin' : ''}
+                            style={{ color: 'var(--accent)' }}
+                          />
+                        )}
+                        <span>
+                          {downloadStatus.stage === 'error'
+                            ? '更新下载失败'
+                            : downloadStatus.message || '正在处理更新...'}
+                        </span>
+                      </div>
+
+                      {isDownloadActive && (
+                        <button
+                          type="button"
+                          onClick={handleCancelDownload}
+                          className="btn-ghost py-1 px-2 text-[11px]"
+                          style={{ color: 'var(--danger)' }}
+                        >
+                          <X size={13} />
+                          取消
+                        </button>
+                      )}
+                    </div>
+
+                    {(isDownloadActive || downloadStatus.stage === 'ready') && (
+                      <>
+                        <div
+                          className="h-2 w-full overflow-hidden rounded-full"
+                          style={{ backgroundColor: 'var(--bg-subtle)' }}
+                        >
+                          <div
+                            className="h-full rounded-full transition-all duration-300"
+                            style={{
+                              width: `${downloadStatus.percent ?? 15}%`,
+                              backgroundColor:
+                                downloadStatus.stage === 'ready' ? 'var(--success)' : 'var(--accent-solid)',
+                            }}
+                          />
+                        </div>
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                          <span>
+                            {downloadStatus.fileName}
+                            {downloadStatus.totalParts > 1
+                              ? ` · 分卷 ${downloadStatus.currentPart}/${downloadStatus.totalParts}`
+                              : ''}
+                          </span>
+                          <span>
+                            {formatBytes(downloadStatus.downloadedBytes)}
+                            {downloadStatus.totalBytes ? ` / ${formatBytes(downloadStatus.totalBytes)}` : ''}
+                            {downloadStatus.percent !== null ? ` (${downloadStatus.percent}%)` : ''}
+                            {downloadStatus.speedBytesPerSec > 0
+                              ? ` · ${formatBytes(downloadStatus.speedBytesPerSec)}/s`
+                              : ''}
+                          </span>
+                        </div>
+                      </>
+                    )}
+
+                    {downloadStatus.stage === 'error' && downloadStatus.error && (
+                      <div className="text-[11px]" style={{ color: 'var(--danger)' }}>
+                        {downloadStatus.error}
+                      </div>
+                    )}
+
+                    {downloadStatus.stage === 'ready' && (
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <span className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                          {downloadStatus.sha256Verified
+                            ? `SHA256 校验通过（${downloadStatus.actualSha256?.slice(0, 12)}...）`
+                            : '安装包已就绪'}
+                        </span>
+                        <button
+                          type="button"
+                          disabled={launchingInstall}
+                          onClick={handleInstallNow}
+                          className="btn-primary py-1.5 px-3 text-xs"
+                        >
+                          <Play size={14} weight="fill" />
+                          {launchingInstall ? '正在启动安装向导...' : '立即启动安装向导'}
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                )}
+
                 {/* Per-source actual version & download cards */}
                 <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                   {(['github', 'gitee'] as const).map((srcKey) => {
@@ -550,32 +807,26 @@ export const SettingsPage: React.FC = () => {
                           </div>
                         ) : (
                           <div className="flex flex-wrap items-center gap-2">
-                            {info.directExeUrl ? (
-                              <a
-                                href={info.directExeUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="btn-primary no-underline py-1 px-2.5 text-[11px]"
+                            {info.canInAppDownload && info.hasUpdate && (
+                              <button
+                                type="button"
+                                disabled={isDownloadActive || launchingInstall}
+                                onClick={() => handleStartInAppDownload(srcKey)}
+                                className="btn-primary py-1 px-2.5 text-[11px]"
                               >
                                 <DownloadSimple size={13} />
-                                直链下载 v{info.latestVersion} (.exe)
-                              </a>
-                            ) : null}
+                                {srcKey === 'gitee' ? '从 Gitee 自动下载合并' : '从 GitHub 自动下载'}
+                              </button>
+                            )}
                             <a
                               href={info.releaseUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className={
-                                info.directExeUrl
-                                  ? 'btn-secondary no-underline py-1 px-2.5 text-[11px]'
-                                  : info.hasUpdate
-                                    ? 'btn-primary no-underline py-1 px-2.5 text-[11px]'
-                                    : 'btn-secondary no-underline py-1 px-2.5 text-[11px]'
-                              }
+                              className="btn-secondary no-underline py-1 px-2.5 text-[11px]"
                             >
                               <ArrowSquareOut size={13} />
                               {info.latestVersion
-                                ? `打开发行版 (v${info.latestVersion})`
+                                ? `网页查看 (v${info.latestVersion})`
                                 : '打开发行版列表'}
                             </a>
                           </div>

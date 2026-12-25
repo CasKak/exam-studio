@@ -234,6 +234,22 @@ export const api = {
     request<import('@shared/types').UpdateCheckResult>(
       `/api/settings/check-update?source=${encodeURIComponent(source)}`,
     ),
+  startUpdateDownload: (source: import('@shared/types').UpdateSourcePreference = 'auto') =>
+    request<{ status: import('@shared/types').UpdateDownloadStatus }>('/api/settings/download-update', {
+      method: 'POST',
+      body: JSON.stringify({ source }),
+    }),
+  getUpdateDownloadStatus: () =>
+    request<{ status: import('@shared/types').UpdateDownloadStatus }>('/api/settings/update-download-status'),
+  cancelUpdateDownload: () =>
+    request<{ status: import('@shared/types').UpdateDownloadStatus }>('/api/settings/cancel-update-download', {
+      method: 'POST',
+    }),
+  installDownloadedUpdate: () =>
+    request<{ ok: boolean; installerPath?: string; willQuit?: boolean; error?: string }>(
+      '/api/settings/install-update',
+      { method: 'POST' },
+    ),
   updateSettings: (patch: Partial<AppSettings>) =>
     request<{ settings: AppSettings }>('/api/settings', {
       method: 'PATCH',

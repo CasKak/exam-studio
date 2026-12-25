@@ -1,10 +1,14 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import type {
   SourceReleaseInfo,
   UpdateAsset,
   UpdateCheckResult,
+  UpdateDownloadStatus,
   UpdateSource,
   UpdateSourcePreference,
 } from '@shared/types';
@@ -22,7 +26,8 @@ export const GITHUB_REPO_URL = `https://github.com/${REPO_OWNER}/${REPO_NAME}`;
 export const GITHUB_RELEASES_URL = `${GITHUB_REPO_URL}/releases`;
 export const GITHUB_LATEST_RELEASE_API = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/releases/latest`;
 
-const FALLBACK_VERSION = '1.0.3';
+const FALLBACK_VERSION = '1.0.4';
+const DEFAULT_UPDATE_DIR = path.join(os.tmpdir(), 'exam-studio-updates');
 
 let cachedVersion: string | null = null;
 
@@ -77,11 +82,104 @@ export function compareSemver(a: string, b: string): number {
     if (numA !== numB) return numA > numB ? 1 : -1;
   }
 
-  // Release version > prerelease version (e.g. 1.0.0 > 1.0.0-beta.1)
   if (!preA && preB) return 1;
   if (preA && !preB) return -1;
   if (preA && preB) return preA.localeCompare(preB);
   return 0;
+}
+
+export function isAllowedDownloadUrl(rawUrl: string): boolean {
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol !== 'https:') return false;
+    const host = parsed.hostname.toLowerCase();
+    return (
+      host === 'gitee.com' ||
+      host.endsWith('.gitee.com') ||
+      host === 'github.com' ||
+      host.endsWith('.github.com') ||
+      host.endsWith('.githubusercontent.com')
+    );
+  } catch {
+    return false;
+  }
+}
+
+export function extractExpectedSha256(releaseNotes?: string, installerFileName?: string): string | undefined {
+  if (!releaseNotes) return undefined;
+  const lines = releaseNotes.split(/\r?\n/);
+
+  // Prefer the line explicitly mentioning the target installer .exe (excluding .partN lines)
+  if (installerFileName) {
+    const lowerName = installerFileName.toLowerCase();
+    for (const line of lines) {
+      const lowerLine = line.toLowerCase();
+      if (lowerLine.includes(lowerName) && !lowerLine.includes(`${lowerName}.part`)) {
+        const m = line.match(/\b([a-fA-F0-9]{64})\b/);
+        if (m) return m[1].toUpperCase();
+      }
+    }
+  }
+
+  // Fallback: line mentioning SHA256 + 64-char hex (not mentioning .part)
+  for (const line of lines) {
+    if (/\.part\d+/i.test(line)) continue;
+    if (/sha256/i.test(line)) {
+      const m = line.match(/\b([a-fA-F0-9]{64})\b/);
+      if (m) return m[1].toUpperCase();
+    }
+  }
+
+  return undefined;
+}
+
+export interface ResolvedInstallablePlan {
+  mode: 'single_exe' | 'split_parts';
+  fileName: string;
+  assets: UpdateAsset[];
+}
+
+export function resolveInstallablePlan(assets?: UpdateAsset[]): ResolvedInstallablePlan | null {
+  if (!Array.isArray(assets) || assets.length === 0) return null;
+
+  // 1. Direct single .exe asset
+  const singleExe = assets.find(
+    (a) => a.name.toLowerCase().endsWith('.exe') && isAllowedDownloadUrl(a.downloadUrl),
+  );
+  if (singleExe) {
+    return {
+      mode: 'single_exe',
+      fileName: path.basename(singleExe.name),
+      assets: [singleExe],
+    };
+  }
+
+  // 2. Contiguous split parts: <base>.exe.part1 .. <base>.exe.partN
+  const partMap = new Map<string, Array<{ partNo: number; asset: UpdateAsset }>>();
+  for (const a of assets) {
+    const m = a.name.match(/^(.+\.exe)\.part(\d+)$/i);
+    if (!m || !isAllowedDownloadUrl(a.downloadUrl)) continue;
+    const baseName = path.basename(m[1]);
+    const partNo = Number.parseInt(m[2], 10);
+    if (!Number.isInteger(partNo) || partNo < 1) continue;
+    const list = partMap.get(baseName) || [];
+    list.push({ partNo, asset: a });
+    partMap.set(baseName, list);
+  }
+
+  for (const [baseName, list] of partMap.entries()) {
+    list.sort((x, y) => x.partNo - y.partNo);
+    const isContiguous = list.length >= 2 && list.every((item, idx) => item.partNo === idx + 1);
+    if (isContiguous) {
+      return {
+        mode: 'split_parts',
+        fileName: baseName,
+        assets: list.map((item) => item.asset),
+      };
+    }
+  }
+
+  return null;
 }
 
 interface ReleaseApiAsset {
@@ -178,7 +276,11 @@ async function fetchSourceRelease(
           }))
       : [];
 
+    const plan = resolveInstallablePlan(assets);
+    const releaseNotes = String(data.body || '').trim();
+    const expectedSha256 = extractExpectedSha256(releaseNotes, plan?.fileName);
     const exeAsset = assets.find((a) => a.name.toLowerCase().endsWith('.exe'));
+
     const releaseUrl =
       isGitHub && typeof data.html_url === 'string' && /^https?:\/\//i.test(data.html_url)
         ? data.html_url
@@ -190,7 +292,7 @@ async function fetchSourceRelease(
       latestVersion,
       hasUpdate: compareSemver(latestVersion, currentVersion) > 0,
       releaseTitle: String(data.name || rawTag).trim(),
-      releaseNotes: String(data.body || '').trim(),
+      releaseNotes,
       publishedAt:
         typeof data.published_at === 'string'
           ? data.published_at
@@ -200,6 +302,11 @@ async function fetchSourceRelease(
       releaseUrl,
       repoUrl,
       directExeUrl: exeAsset?.downloadUrl,
+      canInAppDownload: Boolean(plan),
+      downloadMode: plan?.mode,
+      partCount: plan?.assets.length,
+      installerFileName: plan?.fileName,
+      expectedSha256,
       assets,
     };
   } catch {
@@ -234,8 +341,9 @@ function selectPrimarySource(
       if (cmp > 0) {
         best = candidate;
       }
+    } else if (candidate.canInAppDownload && !best.canInAppDownload) {
+      best = candidate;
     } else if (candidate.source === 'github' && candidate.directExeUrl && !best.directExeUrl) {
-      // Same version on both sources: keep Gitee or GitHub (either works; prefer the one with richer notes/direct exe)
       if (!best.releaseNotes && candidate.releaseNotes) {
         best = candidate;
       }
@@ -257,8 +365,7 @@ export async function checkForUpdates(options?: {
   const pref: UpdateSourcePreference = options?.preferredSource || 'auto';
   const checkedAt = new Date().toISOString();
 
-  const sourcesToCheck: UpdateSource[] =
-    pref === 'auto' ? ['gitee', 'github'] : [pref];
+  const sourcesToCheck: UpdateSource[] = pref === 'auto' ? ['gitee', 'github'] : [pref];
 
   const results = await Promise.all(
     sourcesToCheck.map((src) =>
@@ -278,9 +385,7 @@ export async function checkForUpdates(options?: {
   const { primary, versionsDiffer } = selectPrimarySource(results);
 
   if (!primary) {
-    const errParts = results
-      .map((r) => r.error)
-      .filter((e): e is string => Boolean(e));
+    const errParts = results.map((r) => r.error).filter((e): e is string => Boolean(e));
     return {
       ok: false,
       currentVersion,
@@ -331,4 +436,599 @@ export async function checkForGiteeUpdates(options?: {
     fetchImpl: options?.fetchImpl,
     timeoutMs: options?.timeoutMs,
   });
+}
+
+// ============================================================
+// In-App Streaming Update Downloader, Auto-Merger & Installer
+// ============================================================
+
+let downloadStatus: UpdateDownloadStatus = createIdleStatus();
+let activeAbortController: AbortController | null = null;
+let activeJobPromise: Promise<UpdateDownloadStatus> | null = null;
+
+function createIdleStatus(): UpdateDownloadStatus {
+  return {
+    stage: 'idle',
+    totalParts: 0,
+    currentPart: 0,
+    downloadedBytes: 0,
+    totalBytes: null,
+    percent: null,
+    speedBytesPerSec: 0,
+  };
+}
+
+export function getUpdateDownloadStatus(): UpdateDownloadStatus {
+  return { ...downloadStatus };
+}
+
+export function resetUpdateDownloadStateForTest(): void {
+  activeAbortController?.abort();
+  activeAbortController = null;
+  activeJobPromise = null;
+  downloadStatus = createIdleStatus();
+}
+
+export function cancelUpdateDownload(): UpdateDownloadStatus {
+  if (
+    activeAbortController &&
+    (downloadStatus.stage === 'downloading' ||
+      downloadStatus.stage === 'merging' ||
+      downloadStatus.stage === 'verifying')
+  ) {
+    activeAbortController.abort();
+    downloadStatus = {
+      ...downloadStatus,
+      stage: 'cancelled',
+      speedBytesPerSec: 0,
+      message: '已取消下载更新。',
+      finishedAt: new Date().toISOString(),
+    };
+  }
+  return getUpdateDownloadStatus();
+}
+
+function safeUnlink(filePath: string): void {
+  try {
+    if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+  } catch {
+    // ignore cleanup failure
+  }
+}
+
+async function streamUrlToFile(
+  url: string,
+  destPath: string,
+  options: {
+    signal: AbortSignal;
+    fetchImpl: typeof fetch;
+    userAgent: string;
+    stallTimeoutMs: number;
+    onHeaders?: (contentLength: number | null) => void;
+    onChunk: (chunk: Uint8Array) => void;
+  },
+): Promise<{ bytesWritten: number; contentLength: number | null }> {
+  const response = await options.fetchImpl(url, {
+    method: 'GET',
+    redirect: 'follow',
+    headers: { 'User-Agent': options.userAgent },
+    signal: options.signal,
+  });
+
+  if (!response.ok) {
+    throw new Error(`下载文件失败（HTTP ${response.status}）`);
+  }
+  if (!response.body) {
+    throw new Error('下载响应体为空，无法读取安装包数据。');
+  }
+
+  const clHeader = response.headers.get('content-length');
+  const contentLength = clHeader && /^\d+$/.test(clHeader) ? Number.parseInt(clHeader, 10) : null;
+  options.onHeaders?.(contentLength);
+
+  const writer = fs.createWriteStream(destPath);
+  const reader = response.body.getReader();
+  let bytesWritten = 0;
+
+  try {
+    while (true) {
+      let timer: ReturnType<typeof setTimeout> | null = null;
+      const readPromise = reader.read();
+      const stallPromise = new Promise<never>((_resolve, reject) => {
+        timer = setTimeout(() => {
+          reject(new Error('下载超时（长时间无数据返回），请检查网络后重试。'));
+        }, options.stallTimeoutMs);
+      });
+
+      let result: ReadableStreamReadResult<Uint8Array>;
+      try {
+        result = await Promise.race([readPromise, stallPromise]);
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+
+      if (result.done) break;
+      const chunk = result.value;
+      if (!chunk || chunk.byteLength === 0) continue;
+
+      bytesWritten += chunk.byteLength;
+      options.onChunk(chunk);
+
+      if (!writer.write(chunk)) {
+        await new Promise<void>((resolve, reject) => {
+          writer.once('drain', resolve);
+          writer.once('error', reject);
+        });
+      }
+    }
+
+    await new Promise<void>((resolve, reject) => {
+      writer.end((err?: Error | null) => (err ? reject(err) : resolve()));
+    });
+
+    return { bytesWritten, contentLength };
+  } catch (err) {
+    try {
+      await reader.cancel();
+    } catch {
+      // ignore cancel errors
+    }
+    writer.destroy();
+    safeUnlink(destPath);
+    throw err;
+  }
+}
+
+export async function startInAppUpdateDownload(options?: {
+  source?: UpdateSourcePreference;
+  updateDir?: string;
+  fetchImpl?: typeof fetch;
+  giteeApiUrl?: string;
+  githubApiUrl?: string;
+  currentVersion?: string;
+  stallTimeoutMs?: number;
+  minExeBytes?: number;
+}): Promise<UpdateDownloadStatus> {
+  if (
+    activeJobPromise &&
+    (downloadStatus.stage === 'downloading' ||
+      downloadStatus.stage === 'merging' ||
+      downloadStatus.stage === 'verifying')
+  ) {
+    return getUpdateDownloadStatus();
+  }
+
+  const fetchImpl = options?.fetchImpl || fetch;
+  const currentVersion = normalizeVersion(options?.currentVersion || getCurrentAppVersion());
+  const pref: UpdateSourcePreference = options?.source || 'auto';
+
+  const check = await checkForUpdates({
+    preferredSource: pref,
+    currentVersion,
+    giteeApiUrl: options?.giteeApiUrl,
+    githubApiUrl: options?.githubApiUrl,
+    fetchImpl,
+  });
+
+  if (!check.ok) {
+    downloadStatus = {
+      ...createIdleStatus(),
+      stage: 'error',
+      error: check.error || '检查远端版本失败，无法开始下载。',
+      finishedAt: new Date().toISOString(),
+    };
+    return getUpdateDownloadStatus();
+  }
+
+  // Pick the target source: if explicit source requested, use it; else prefer the highest-version downloadable source
+  let targetInfo: SourceReleaseInfo | undefined;
+  if (pref === 'gitee' || pref === 'github') {
+    targetInfo = check.sources[pref];
+  } else {
+    const candidates = (['gitee', 'github'] as const)
+      .map((k) => check.sources[k])
+      .filter((s): s is SourceReleaseInfo => Boolean(s && s.ok && s.canInAppDownload && s.latestVersion));
+    candidates.sort((a, b) => {
+      const cmp = compareSemver(b.latestVersion!, a.latestVersion!);
+      if (cmp !== 0) return cmp;
+      // Same version: prefer Gitee (faster in China) or whichever has directExeUrl
+      return a.source === 'gitee' ? -1 : 1;
+    });
+    targetInfo = candidates[0];
+  }
+
+  if (!targetInfo || !targetInfo.ok) {
+    downloadStatus = {
+      ...createIdleStatus(),
+      stage: 'error',
+      error: targetInfo?.error || '所选更新源暂时不可用，请切换更新源或手动前往发行版下载。',
+      finishedAt: new Date().toISOString(),
+    };
+    return getUpdateDownloadStatus();
+  }
+
+  const plan = resolveInstallablePlan(targetInfo.assets);
+  if (!plan) {
+    downloadStatus = {
+      ...createIdleStatus(),
+      stage: 'error',
+      source: targetInfo.source,
+      version: targetInfo.latestVersion,
+      error: '该发行版未包含可自动下载的安装包附件，请手动前往发行版页面下载。',
+      finishedAt: new Date().toISOString(),
+    };
+    return getUpdateDownloadStatus();
+  }
+
+  const updateDir = options?.updateDir || DEFAULT_UPDATE_DIR;
+  fs.mkdirSync(updateDir, { recursive: true });
+
+  const safeFileName = path.basename(plan.fileName);
+  const finalExePath = path.join(updateDir, safeFileName);
+  const tmpExePath = `${finalExePath}.downloading`;
+  const expectedSha256 = targetInfo.expectedSha256;
+  const minExeBytes = options?.minExeBytes ?? 1024 * 1024;
+  const stallTimeoutMs = options?.stallTimeoutMs ?? 30000;
+
+  // If the exact file already exists locally and passes SHA256 verification, return ready immediately!
+  if (expectedSha256 && fs.existsSync(finalExePath)) {
+    try {
+      const existingHash = await computeFileSha256(finalExePath);
+      if (existingHash === expectedSha256) {
+        const size = fs.statSync(finalExePath).size;
+        downloadStatus = {
+          stage: 'ready',
+          source: targetInfo.source,
+          version: targetInfo.latestVersion,
+          fileName: safeFileName,
+          installerPath: finalExePath,
+          totalParts: plan.assets.length,
+          currentPart: plan.assets.length,
+          downloadedBytes: size,
+          totalBytes: size,
+          percent: 100,
+          speedBytesPerSec: 0,
+          expectedSha256,
+          actualSha256: existingHash,
+          sha256Verified: true,
+          message: '本地已存在校验通过的安装包，可直接启动安装。',
+          startedAt: new Date().toISOString(),
+          finishedAt: new Date().toISOString(),
+        };
+        return getUpdateDownloadStatus();
+      }
+    } catch {
+      // re-download if verification fails
+    }
+  }
+
+  const controller = new AbortController();
+  activeAbortController = controller;
+
+  const startedMs = Date.now();
+  downloadStatus = {
+    stage: 'downloading',
+    source: targetInfo.source,
+    version: targetInfo.latestVersion,
+    fileName: safeFileName,
+    totalParts: plan.assets.length,
+    currentPart: 1,
+    downloadedBytes: 0,
+    totalBytes: null,
+    percent: 0,
+    speedBytesPerSec: 0,
+    expectedSha256,
+    message:
+      plan.mode === 'split_parts'
+        ? `正在从 ${targetInfo.source === 'gitee' ? 'Gitee' : 'GitHub'} 下载分卷 1 / ${plan.assets.length}...`
+        : `正在从 ${targetInfo.source === 'gitee' ? 'Gitee' : 'GitHub'} 下载完整安装包...`,
+    startedAt: new Date(startedMs).toISOString(),
+  };
+
+  const runJob = async (): Promise<UpdateDownloadStatus> => {
+    const tempPartPaths: string[] = [];
+    try {
+      let cumulativeDownloaded = 0;
+      const knownPartSizes: Array<number | null> = plan.assets.map(() => null);
+      const updateProgress = () => {
+        const elapsedSec = Math.max(0.2, (Date.now() - startedMs) / 1000);
+        const speed = Math.round(cumulativeDownloaded / elapsedSec);
+        const allKnown = knownPartSizes.every((s) => s !== null && s > 0);
+        const totalBytes = allKnown
+          ? knownPartSizes.reduce<number>((sum, s) => sum + (s || 0), 0)
+          : null;
+        let percent: number | null = null;
+        if (totalBytes && totalBytes > 0) {
+          percent = Math.min(99, Math.round((cumulativeDownloaded / totalBytes) * 100));
+        } else if (plan.assets.length > 1) {
+          // Estimate progress across parts when Content-Length is omitted
+          const completedParts = Math.max(0, downloadStatus.currentPart - 1);
+          percent = Math.min(95, Math.round((completedParts / plan.assets.length) * 100));
+        }
+        downloadStatus = {
+          ...downloadStatus,
+          downloadedBytes: cumulativeDownloaded,
+          totalBytes,
+          percent,
+          speedBytesPerSec: speed,
+        };
+      };
+
+      const sourceLabel = targetInfo!.source === 'gitee' ? 'Gitee' : 'GitHub';
+      const userAgent = `ExamStudio/${currentVersion}`;
+
+      if (plan.mode === 'single_exe') {
+        const hash = crypto.createHash('sha256');
+        await streamUrlToFile(plan.assets[0].downloadUrl, tmpExePath, {
+          signal: controller.signal,
+          fetchImpl,
+          userAgent,
+          stallTimeoutMs,
+          onHeaders: (cl) => {
+            knownPartSizes[0] = cl;
+            updateProgress();
+          },
+          onChunk: (chunk) => {
+            hash.update(chunk);
+            cumulativeDownloaded += chunk.byteLength;
+            updateProgress();
+          },
+        });
+
+        downloadStatus = {
+          ...downloadStatus,
+          stage: 'verifying',
+          percent: 99,
+          speedBytesPerSec: 0,
+          message: '下载完成，正在校验安装包完整性...',
+        };
+
+        const actualSha256 = hash.digest('hex').toUpperCase();
+        await finalizeAndVerifyExe(tmpExePath, finalExePath, actualSha256, expectedSha256, minExeBytes);
+
+        const finalSize = fs.statSync(finalExePath).size;
+        downloadStatus = {
+          ...downloadStatus,
+          stage: 'ready',
+          installerPath: finalExePath,
+          downloadedBytes: finalSize,
+          totalBytes: finalSize,
+          percent: 100,
+          speedBytesPerSec: 0,
+          actualSha256,
+          sha256Verified: expectedSha256 ? actualSha256 === expectedSha256 : true,
+          message: expectedSha256
+            ? '安装包下载完成且 SHA256 校验通过，可以立即安装！'
+            : '安装包下载完成，可以立即安装！',
+          finishedAt: new Date().toISOString(),
+        };
+      } else {
+        // Download each split part sequentially
+        for (let i = 0; i < plan.assets.length; i++) {
+          if (controller.signal.aborted) throw new Error('ABORTED');
+          const asset = plan.assets[i];
+          const partPath = path.join(updateDir, `${safeFileName}.part${i + 1}.downloading`);
+          tempPartPaths.push(partPath);
+
+          downloadStatus = {
+            ...downloadStatus,
+            stage: 'downloading',
+            currentPart: i + 1,
+            message: `正在从 ${sourceLabel} 下载分卷 ${i + 1} / ${plan.assets.length}...`,
+          };
+
+          const { bytesWritten } = await streamUrlToFile(asset.downloadUrl, partPath, {
+            signal: controller.signal,
+            fetchImpl,
+            userAgent,
+            stallTimeoutMs,
+            onHeaders: (cl) => {
+              knownPartSizes[i] = cl;
+              updateProgress();
+            },
+            onChunk: (chunk) => {
+              cumulativeDownloaded += chunk.byteLength;
+              updateProgress();
+            },
+          });
+          knownPartSizes[i] = bytesWritten;
+          updateProgress();
+        }
+
+        // Merge parts sequentially into tmpExePath while computing SHA256
+        downloadStatus = {
+          ...downloadStatus,
+          stage: 'merging',
+          percent: 98,
+          speedBytesPerSec: 0,
+          message: `正在自动合并 ${plan.assets.length} 个分卷并计算 SHA256 校验值...`,
+        };
+
+        const hash = crypto.createHash('sha256');
+        const outStream = fs.createWriteStream(tmpExePath);
+        try {
+          for (const partPath of tempPartPaths) {
+            if (controller.signal.aborted) throw new Error('ABORTED');
+            await new Promise<void>((resolve, reject) => {
+              const rs = fs.createReadStream(partPath);
+              rs.on('data', (chunk: Buffer | string) => {
+                const buf = typeof chunk === 'string' ? Buffer.from(chunk) : chunk;
+                hash.update(buf);
+                if (!outStream.write(buf)) {
+                  rs.pause();
+                  outStream.once('drain', () => rs.resume());
+                }
+              });
+              rs.on('error', reject);
+              rs.on('end', resolve);
+            });
+          }
+          await new Promise<void>((resolve, reject) => {
+            outStream.end((err?: Error | null) => (err ? reject(err) : resolve()));
+          });
+        } catch (err) {
+          outStream.destroy();
+          safeUnlink(tmpExePath);
+          throw err;
+        } finally {
+          for (const p of tempPartPaths) safeUnlink(p);
+        }
+
+        downloadStatus = {
+          ...downloadStatus,
+          stage: 'verifying',
+          percent: 99,
+          message: '分卷合并完成，正在核对 SHA256 完整性...',
+        };
+
+        const actualSha256 = hash.digest('hex').toUpperCase();
+        await finalizeAndVerifyExe(tmpExePath, finalExePath, actualSha256, expectedSha256, minExeBytes);
+
+        const finalSize = fs.statSync(finalExePath).size;
+        downloadStatus = {
+          ...downloadStatus,
+          stage: 'ready',
+          installerPath: finalExePath,
+          downloadedBytes: finalSize,
+          totalBytes: finalSize,
+          percent: 100,
+          speedBytesPerSec: 0,
+          actualSha256,
+          sha256Verified: expectedSha256 ? actualSha256 === expectedSha256 : true,
+          message: expectedSha256
+            ? '全部分卷已自动合并且 SHA256 校验通过，可以立即安装！'
+            : '全部分卷已自动合并完成，可以立即安装！',
+          finishedAt: new Date().toISOString(),
+        };
+      }
+
+      return getUpdateDownloadStatus();
+    } catch (err) {
+      safeUnlink(tmpExePath);
+      for (const p of tempPartPaths) safeUnlink(p);
+
+      if (controller.signal.aborted || (err as Error)?.name === 'AbortError' || (err as Error)?.message === 'ABORTED') {
+        downloadStatus = {
+          ...downloadStatus,
+          stage: 'cancelled',
+          speedBytesPerSec: 0,
+          message: '已取消下载更新。',
+          finishedAt: new Date().toISOString(),
+        };
+      } else {
+        downloadStatus = {
+          ...downloadStatus,
+          stage: 'error',
+          speedBytesPerSec: 0,
+          error: (err as Error)?.message || '下载更新失败，请稍后重试。',
+          finishedAt: new Date().toISOString(),
+        };
+      }
+      return getUpdateDownloadStatus();
+    } finally {
+      if (activeAbortController === controller) {
+        activeAbortController = null;
+      }
+      activeJobPromise = null;
+    }
+  };
+
+  activeJobPromise = runJob();
+  return getUpdateDownloadStatus();
+}
+
+export function waitForActiveDownloadJob(): Promise<UpdateDownloadStatus> | null {
+  return activeJobPromise;
+}
+
+async function computeFileSha256(filePath: string): Promise<string> {
+  return new Promise<string>((resolve, reject) => {
+    const hash = crypto.createHash('sha256');
+    const rs = fs.createReadStream(filePath);
+    rs.on('data', (chunk) => hash.update(chunk));
+    rs.on('error', reject);
+    rs.on('end', () => resolve(hash.digest('hex').toUpperCase()));
+  });
+}
+
+async function finalizeAndVerifyExe(
+  tmpExePath: string,
+  finalExePath: string,
+  actualSha256: string,
+  expectedSha256: string | undefined,
+  minExeBytes: number,
+): Promise<void> {
+  const stat = fs.statSync(tmpExePath);
+  if (stat.size < minExeBytes) {
+    safeUnlink(tmpExePath);
+    throw new Error(`下载的安装包体积异常（仅 ${stat.size} 字节），可能被网络拦截或下载不完整。`);
+  }
+
+  // Verify Windows PE executable magic bytes ('MZ')
+  const fd = fs.openSync(tmpExePath, 'r');
+  try {
+    const header = Buffer.alloc(2);
+    fs.readSync(fd, header, 0, 2, 0);
+    if (header[0] !== 0x4d || header[1] !== 0x5a) {
+      safeUnlink(tmpExePath);
+      throw new Error('下载的文件不是有效的 Windows 安装程序（文件头校验失败），请切换更新源重试。');
+    }
+  } finally {
+    fs.closeSync(fd);
+  }
+
+  if (expectedSha256 && actualSha256 !== expectedSha256.toUpperCase()) {
+    safeUnlink(tmpExePath);
+    throw new Error(
+      `安装包 SHA256 校验不一致（期望 ${expectedSha256.slice(0, 12)}...，实际 ${actualSha256.slice(0, 12)}...），已自动清理损坏文件，请重新下载。`,
+    );
+  }
+
+  safeUnlink(finalExePath);
+  fs.renameSync(tmpExePath, finalExePath);
+}
+
+export function launchDownloadedInstaller(options?: {
+  onBeforeQuit?: (installerPath: string) => void;
+}): { ok: boolean; installerPath?: string; error?: string; willQuit?: boolean } {
+  if (downloadStatus.stage !== 'ready' || !downloadStatus.installerPath) {
+    return { ok: false, error: '当前没有已下载完成的安装包，请先点击下载更新。' };
+  }
+
+  const installerPath = path.resolve(downloadStatus.installerPath);
+  if (!installerPath.toLowerCase().endsWith('.exe') || !fs.existsSync(installerPath)) {
+    return { ok: false, error: '已下载的安装包文件不存在或已被清理，请重新下载。' };
+  }
+
+  try {
+    const child = spawn(installerPath, [], {
+      detached: true,
+      stdio: 'ignore',
+      windowsHide: false,
+    });
+    child.unref();
+
+    downloadStatus = {
+      ...downloadStatus,
+      stage: 'installing',
+      message: '已启动新版安装向导，当前程序即将自动关闭以完成覆盖升级...',
+    };
+
+    if (options?.onBeforeQuit) {
+      setTimeout(() => {
+        options.onBeforeQuit?.(installerPath);
+      }, 450);
+    }
+
+    return {
+      ok: true,
+      installerPath,
+      willQuit: Boolean(options?.onBeforeQuit),
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      error: `无法启动安装程序：${(err as Error).message}`,
+    };
+  }
 }

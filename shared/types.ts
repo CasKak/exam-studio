@@ -339,8 +339,44 @@ export interface SourceReleaseInfo {
   releaseUrl: string;
   repoUrl: string;
   directExeUrl?: string;
+  canInAppDownload?: boolean;
+  downloadMode?: 'single_exe' | 'split_parts';
+  partCount?: number;
+  installerFileName?: string;
+  expectedSha256?: string;
   assets?: UpdateAsset[];
   error?: string;
+}
+
+export type UpdateDownloadStage =
+  | 'idle'
+  | 'downloading'
+  | 'merging'
+  | 'verifying'
+  | 'ready'
+  | 'installing'
+  | 'error'
+  | 'cancelled';
+
+export interface UpdateDownloadStatus {
+  stage: UpdateDownloadStage;
+  source?: UpdateSource;
+  version?: string;
+  fileName?: string;
+  installerPath?: string;
+  totalParts: number;
+  currentPart: number;
+  downloadedBytes: number;
+  totalBytes: number | null;
+  percent: number | null;
+  speedBytesPerSec: number;
+  expectedSha256?: string;
+  actualSha256?: string;
+  sha256Verified?: boolean;
+  message?: string;
+  error?: string;
+  startedAt?: string;
+  finishedAt?: string;
 }
 
 export interface UpdateCheckResult {

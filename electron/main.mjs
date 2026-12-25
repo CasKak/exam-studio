@@ -60,6 +60,10 @@ async function startEmbeddedServer() {
     seedDir,
     clientDistDir,
     openBrowser: false,
+    onBeforeInstallUpdate: async () => {
+      await shutdownServer();
+      app.quit();
+    },
   });
   return serverHandle;
 }

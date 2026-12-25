@@ -21,6 +21,7 @@ export interface CreateAppOptions {
   clientDistDir?: string;
   skipAutoSeed?: boolean;
   allowCwdFallback?: boolean;
+  onBeforeInstallUpdate?: (installerPath: string) => void;
 }
 
 export interface AppBundle {
@@ -137,7 +138,10 @@ export function createApp(options?: CreateAppOptions): AppBundle {
   app.use('/api/import', createImportRouter(ctx));
   app.use('/api/sessions', createSessionsRouter(ctx));
   app.use('/api/wrong-book', createWrongBookRouter(ctx));
-  app.use('/api/settings', createSettingsRouter(ctx));
+  app.use(
+    '/api/settings',
+    createSettingsRouter(ctx, { onBeforeInstallUpdate: options?.onBeforeInstallUpdate }),
+  );
 
   // Serve diagram images & future uploaded assets from isolated dataDir
   app.use('/assets', express.static(ctx.assetsDir, { maxAge: '7d' }));

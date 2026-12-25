@@ -12,14 +12,14 @@ ExamStudio 是一款**离线可用、支持多课程隔离管理**的智能题�
   - 主观题（名词解释、简答、综合应用）内置核心得分点离线自动诊断，并可选配置兼容 OpenAI 接口的大模型二次复核。
 - **错题本与自动巩固**：答错或主观题未达标自动收录，支持错题笔记、一键生成巩固卷与连续答对自动移出。
 - **AI 辅助批量导题**：内置标准化 AI 整理提示词模板，支持 Markdown / JSON / Excel (`.xlsx`) 预览校对、去重检测与一键入库。
-- **本地数据安全、双源检查更新与灵活卸载**：采用 Node.js 原生 `node:sqlite` 本地持久化存储，支持全量备份与安全恢复（自动脱敏密钥）；内置 **Gitee + GitHub 双源独立版本检测**（自动比对最高版本，支持分别展示双源真实版本与下载入口）；Windows 安装包支持覆盖升级保留数据，卸载向导支持自主选择保留或彻底清除本地用户数据目录。
+- **本地数据安全、软件内一键自动更新与灵活卸载**：采用 Node.js 原生 `node:sqlite` 本地持久化存储，支持全量备份与安全恢复（自动脱敏密钥）；内置 **Gitee + GitHub 双源独立版本检测**与**软件内一键自动下载、自动合并分卷、SHA256 校验并拉起安装**（免打开网页手动合并）；Windows 安装包支持覆盖升级保留数据，卸载向导支持自主选择保留或彻底清除本地用户数据目录。
 
 ## 下载安装（Windows 桌面版）
 
-- **GitHub（完整单文件安装包，推荐直下）**：前往 [GitHub Releases](https://github.com/CasKak/exam-studio/releases/tag/v1.0.3) 直接下载 `ExamStudio-Setup-1.0.3.exe`，双击安装即可离线使用。
-- **Gitee（国内高速，3 分卷 + 一键合并脚本）**：前往 [Gitee 发行版](https://gitee.com/CasKak/exam-studio/releases/tag/v1.0.3) 下载全部 4 个文件到同一目录，双击 `merge-ExamStudio-Setup-1.0.3.bat` 自动合并并校验 SHA256，生成 `ExamStudio-Setup-1.0.3.exe` 后双击安装即可离线使用。
+- **GitHub（完整单文件安装包，推荐直下）**：前往 [GitHub Releases](https://github.com/CasKak/exam-studio/releases/tag/v1.0.4) 直接下载 `ExamStudio-Setup-1.0.4.exe`，双击安装即可离线使用。
+- **Gitee（国内高速，3 分卷 + 一键合并脚本）**：前往 [Gitee 发行版](https://gitee.com/CasKak/exam-studio/releases/tag/v1.0.4) 下载全部 4 个文件到同一目录，双击 `merge-ExamStudio-Setup-1.0.4.bat` 自动合并并校验 SHA256，生成 `ExamStudio-Setup-1.0.4.exe` 后双击安装即可离线使用。
 
-> 旧版用户直接运行新版安装包即可覆盖升级，原有题库、错题本与做题记录自动保留。
+> 已安装 `v1.0.4` 及以上版本的用户，后续可直接在软件「系统设置 → 软件版本与检查更新」中一键自动下载、合并、校验并拉起覆盖安装，原有题库、错题本与做题记录自动保留。
 
 ## 从源码运行与构建
 
@@ -56,4 +56,4 @@ npm test
 npm run pack:win
 ```
 
-生成的 NSIS 安装包位于 `release/ExamStudio-Setup-1.0.3.exe`。更多打包架构说明请参见 [docs/PACKAGING.md](./docs/PACKAGING.md)。
+生成的 NSIS 安装包位于 `release/ExamStudio-Setup-1.0.4.exe`。更多打包架构说明请参见 [docs/PACKAGING.md](./docs/PACKAGING.md)。
