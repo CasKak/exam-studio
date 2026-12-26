@@ -322,10 +322,29 @@ export interface AppSettings {
 
 export type UpdateSource = 'gitee' | 'github';
 export type UpdateSourcePreference = 'auto' | UpdateSource;
+export type UpdateStrategyMode = 'auto' | 'hot_bundle' | 'full_installer';
+export type RuntimeMode = 'desktop' | 'web';
+export type BundleSource = 'builtin' | 'hot_bundle' | 'workspace';
+
+export type HotUpdateIneligibleReason =
+  | 'not_desktop_shell'
+  | 'shell_upgrade_required'
+  | 'missing_bundle'
+  | 'missing_sha256'
+  | 'missing_min_shell_version';
 
 export interface UpdateAsset {
   name: string;
   downloadUrl: string;
+}
+
+export interface HotBundleMeta {
+  fileName: string;
+  downloadUrl: string;
+  manifestUrl?: string;
+  expectedSha256?: string;
+  sizeBytes?: number;
+  minShellVersion?: string;
 }
 
 export interface SourceReleaseInfo {
@@ -344,6 +363,9 @@ export interface SourceReleaseInfo {
   partCount?: number;
   installerFileName?: string;
   expectedSha256?: string;
+  hotBundle?: HotBundleMeta;
+  hotUpdateEligible?: boolean;
+  hotUpdateIneligibleReason?: HotUpdateIneligibleReason;
   assets?: UpdateAsset[];
   error?: string;
 }
@@ -353,17 +375,22 @@ export type UpdateDownloadStage =
   | 'downloading'
   | 'merging'
   | 'verifying'
+  | 'extracting'
   | 'ready'
   | 'installing'
+  | 'restarting'
   | 'error'
   | 'cancelled';
 
 export interface UpdateDownloadStatus {
   stage: UpdateDownloadStage;
+  updateType?: 'hot_bundle' | 'full_installer';
   source?: UpdateSource;
   version?: string;
+  minShellVersion?: string;
   fileName?: string;
   installerPath?: string;
+  bundleDir?: string;
   totalParts: number;
   currentPart: number;
   downloadedBytes: number;
@@ -382,8 +409,15 @@ export interface UpdateDownloadStatus {
 export interface UpdateCheckResult {
   ok: boolean;
   currentVersion: string;
+  shellVersion?: string;
+  runtimeMode?: RuntimeMode;
+  bundleSource?: BundleSource;
+  hotUpdateSupported?: boolean;
   latestVersion?: string;
   hasUpdate: boolean;
+  recommendedStrategy?: 'hot_bundle' | 'full_installer';
+  hotBundle?: HotBundleMeta;
+  hotUpdateIneligibleReason?: HotUpdateIneligibleReason;
   source?: UpdateSource;
   versionsDiffer?: boolean;
   releaseTitle?: string;

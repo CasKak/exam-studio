@@ -1,5 +1,7 @@
 import {
+  DIFFICULTY_LABELS,
   QUESTION_TYPE_LABELS,
+  type Difficulty,
   type Question,
   type QuestionOption,
   type QuestionSortBy,
@@ -260,4 +262,148 @@ export function findQuestionByJumpQuery(rawQuery: string, questions: Question[])
   }
 
   return null;
+}
+
+export interface ReaderFilterSnapshot {
+  courseId: string;
+  bankId: string;
+  chapter: string;
+  type: QuestionType | '';
+  diff: Difficulty | '';
+  tag: string;
+  wrongOnly: boolean;
+  hasImages: boolean;
+  search: string;
+  sortBy: QuestionSortBy;
+  page: number;
+}
+
+export interface ReadingBookmark {
+  questionId: string;
+  displayNo: string;
+  stemPreview: string;
+  indexInList: number;
+  totalInList: number;
+  filterKey: string;
+}
+
+const BOOKMARK_STORAGE_PREFIX = 'exam_studio_reader_bookmark_v1:';
+
+export function buildReaderFilterKey(snapshot: ReaderFilterSnapshot): string {
+  return JSON.stringify([
+    snapshot.courseId,
+    snapshot.bankId,
+    snapshot.chapter,
+    snapshot.type,
+    snapshot.diff,
+    snapshot.tag,
+    snapshot.wrongOnly ? 1 : 0,
+    snapshot.hasImages ? 1 : 0,
+    snapshot.search.trim().toLowerCase(),
+    snapshot.sortBy,
+    snapshot.page,
+  ]);
+}
+
+export function countActiveFilters(
+  snapshot: Pick<
+    ReaderFilterSnapshot,
+    'chapter' | 'type' | 'diff' | 'tag' | 'wrongOnly' | 'hasImages' | 'search'
+  >,
+): number {
+  let count = 0;
+  if (snapshot.chapter) count++;
+  if (snapshot.type) count++;
+  if (snapshot.diff) count++;
+  if (snapshot.tag) count++;
+  if (snapshot.wrongOnly) count++;
+  if (snapshot.hasImages) count++;
+  if (snapshot.search.trim()) count++;
+  return count;
+}
+
+export function summarizeReaderScope(params: {
+  bankName?: string;
+  chapter?: string;
+  type?: QuestionType | '';
+  diff?: Difficulty | '';
+  tag?: string;
+  wrongOnly?: boolean;
+  hasImages?: boolean;
+  search?: string;
+}): string {
+  const parts: string[] = [];
+  parts.push(params.bankName || '全部题库包');
+  if (params.chapter) parts.push(params.chapter);
+  if (params.type) parts.push(QUESTION_TYPE_LABELS[params.type]);
+  if (params.diff) parts.push(DIFFICULTY_LABELS[params.diff]);
+  if (params.tag) parts.push(`#${params.tag}`);
+  if (params.wrongOnly) parts.push('仅错题');
+  if (params.hasImages) parts.push('含图');
+  if (params.search && params.search.trim()) {
+    const kw = params.search.trim();
+    parts.push(`“${kw.length > 10 ? `${kw.slice(0, 10)}…` : kw}”`);
+  }
+  return parts.join(' · ');
+}
+
+export function buildReadingBookmark(
+  question: Question,
+  indexZeroBased: number,
+  totalInList: number,
+  pageOffset: number,
+  filterKey: string,
+): ReadingBookmark {
+  const cleanedStem = question.stem.replace(/\s+/g, ' ').trim();
+  const stemPreview = cleanedStem.length > 42 ? `${cleanedStem.slice(0, 42)}…` : cleanedStem;
+  return {
+    questionId: question.id,
+    displayNo: getQuestionDisplayNo(question, pageOffset + indexZeroBased),
+    stemPreview,
+    indexInList: pageOffset + indexZeroBased + 1,
+    totalInList,
+    filterKey,
+  };
+}
+
+export function readReadingBookmark(courseId: string): ReadingBookmark | null {
+  if (!courseId || typeof sessionStorage === 'undefined') return null;
+  try {
+    const raw = sessionStorage.getItem(`${BOOKMARK_STORAGE_PREFIX}${courseId}`);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<ReadingBookmark>;
+    if (
+      typeof parsed.questionId === 'string' &&
+      typeof parsed.displayNo === 'string' &&
+      typeof parsed.filterKey === 'string' &&
+      typeof parsed.indexInList === 'number' &&
+      typeof parsed.totalInList === 'number'
+    ) {
+      return {
+        questionId: parsed.questionId,
+        displayNo: parsed.displayNo,
+        stemPreview: typeof parsed.stemPreview === 'string' ? parsed.stemPreview : '',
+        indexInList: parsed.indexInList,
+        totalInList: parsed.totalInList,
+        filterKey: parsed.filterKey,
+      };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export function writeReadingBookmark(courseId: string, bookmark: ReadingBookmark | null): void {
+  if (!courseId || typeof sessionStorage === 'undefined') return;
+  try {
+    const key = `${BOOKMARK_STORAGE_PREFIX}${courseId}`;
+    if (!bookmark) {
+      sessionStorage.removeItem(key);
+    } else {
+      sessionStorage.setItem(key, JSON.stringify(bookmark));
+    }
+  } catch {
+    // ignore storage errors
+  }
 }

@@ -1,11 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowBendDownLeft,
+  ArrowLeft,
   ArrowUp,
+  BookOpenText,
   Compass,
   Eye,
   EyeSlash,
+  FunnelSimple,
+  ListBullets,
   Play,
+  Table,
   X,
 } from '@phosphor-icons/react';
 import type { Question } from '@shared/types';
@@ -21,14 +26,24 @@ interface QuestionNavigatorRailProps {
   sections: ReadingSection[];
   questions: Question[];
   activeQuestionId: string;
+  activeDisplayNo: string;
+  activeIndex: number;
+  totalQuestions: number;
   mode: ReaderMode;
   allRevealed: boolean;
   hasActiveFilters: boolean;
+  activeFilterCount: number;
+  hasBankFilter: boolean;
   creatingPractice: boolean;
+  isInReadingZone: boolean;
+  drawerOpen: boolean;
+  onDrawerOpenChange: (open: boolean) => void;
   onJumpByQuery: (query: string) => { found: boolean; message?: string };
   onJumpToId: (questionId: string) => void;
   onClearFiltersAndJump: (query: string) => void;
-  onScrollToToc: () => void;
+  onReturnToSelection: () => void;
+  onOpenFilterDrawer: () => void;
+  onModeChange: (nextMode: ReaderMode) => void;
   onToggleRevealAll: () => void;
   onStartFilteredPractice: () => void;
 }
@@ -37,21 +52,31 @@ export const QuestionNavigatorRail: React.FC<QuestionNavigatorRailProps> = ({
   sections,
   questions,
   activeQuestionId,
+  activeDisplayNo,
+  activeIndex,
+  totalQuestions,
   mode,
   allRevealed,
   hasActiveFilters,
+  activeFilterCount,
+  hasBankFilter,
   creatingPractice,
+  isInReadingZone,
+  drawerOpen,
+  onDrawerOpenChange,
   onJumpByQuery,
   onJumpToId,
   onClearFiltersAndJump,
-  onScrollToToc,
+  onReturnToSelection,
+  onOpenFilterDrawer,
+  onModeChange,
   onToggleRevealAll,
   onStartFilteredPractice,
 }) => {
   const [jumpInput, setJumpInput] = useState('');
   const [jumpFeedback, setJumpFeedback] = useState<{ text: string; query: string } | null>(null);
-  const [drawerOpen, setDrawerOpen] = useState(false);
   const overlayIdRef = useRef<symbol>(Symbol('nav-drawer'));
+  const badgeCount = activeFilterCount + (hasBankFilter ? 1 : 0);
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -61,7 +86,7 @@ export const QuestionNavigatorRail: React.FC<QuestionNavigatorRailProps> = ({
       if (e.key === 'Escape' && isTopOverlay(id)) {
         e.preventDefault();
         e.stopPropagation();
-        setDrawerOpen(false);
+        onDrawerOpenChange(false);
       }
     };
     window.addEventListener('keydown', onKey);
@@ -69,7 +94,7 @@ export const QuestionNavigatorRail: React.FC<QuestionNavigatorRailProps> = ({
       window.removeEventListener('keydown', onKey);
       popOverlay(id);
     };
-  }, [drawerOpen]);
+  }, [drawerOpen, onDrawerOpenChange]);
 
   const handleSubmitJump = (e: React.FormEvent) => {
     e.preventDefault();
@@ -78,7 +103,7 @@ export const QuestionNavigatorRail: React.FC<QuestionNavigatorRailProps> = ({
     const res = onJumpByQuery(q);
     if (res.found) {
       setJumpFeedback(null);
-      setDrawerOpen(false);
+      onDrawerOpenChange(false);
     } else {
       setJumpFeedback({ text: res.message || `未找到题号「${q}」`, query: q });
     }
@@ -88,29 +113,126 @@ export const QuestionNavigatorRail: React.FC<QuestionNavigatorRailProps> = ({
     <div className="flex min-h-0 flex-1 flex-col">
       {/* Header */}
       <div
-        className="flex shrink-0 items-center justify-between border-b px-3.5 py-3"
+        className="flex shrink-0 items-center justify-between border-b px-3.5 py-2.5"
         style={{ borderColor: 'var(--border-default)' }}
       >
         <div className="flex items-center gap-1.5">
           <Compass size={16} weight="duotone" style={{ color: 'var(--accent)' }} />
           <span className="text-xs font-bold" style={{ color: 'var(--text-primary)' }}>
-            题号导航与跳转
+            题号导航
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
-            共 {questions.length} 题
+          <span className="font-mono text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+            {activeIndex > 0 ? `${activeDisplayNo ? `${activeDisplayNo} · ` : ''}${activeIndex}/${totalQuestions}` : `共 ${questions.length} 题`}
           </span>
           {inDrawer && (
             <button
               type="button"
-              onClick={() => setDrawerOpen(false)}
+              onClick={() => onDrawerOpenChange(false)}
               className="btn-ghost p-1"
               aria-label="关闭题号导航"
             >
               <X size={16} />
             </button>
           )}
+        </div>
+      </div>
+
+      {/* Quick Reading Controls (vertical sidebar, zero overlap with reading area) */}
+      <div
+        className="shrink-0 space-y-2 border-b p-2.5"
+        style={{
+          borderColor: 'var(--border-subtle)',
+          backgroundColor: isInReadingZone ? 'var(--bg-subtle)' : undefined,
+        }}
+      >
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => {
+              onReturnToSelection();
+              if (inDrawer) onDrawerOpenChange(false);
+            }}
+            className="inline-flex flex-1 items-center justify-center gap-1 rounded-md border px-2 py-1.5 text-xs font-semibold transition-colors hover:brightness-95"
+            style={
+              isInReadingZone
+                ? {
+                    backgroundColor: 'var(--accent-soft)',
+                    borderColor: 'var(--accent-border)',
+                    color: 'var(--accent)',
+                  }
+                : {
+                    backgroundColor: 'var(--bg-surface)',
+                    borderColor: 'var(--border-default)',
+                    color: 'var(--text-secondary)',
+                  }
+            }
+            title="回到顶部完整选择页（记住当前题号，可一键续读）"
+          >
+            <ArrowLeft size={13} weight="bold" />
+            返回选择页
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              if (inDrawer) onDrawerOpenChange(false);
+              onOpenFilterDrawer();
+            }}
+            className="relative inline-flex shrink-0 items-center justify-center gap-1 rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors hover:bg-[var(--bg-surface)]"
+            style={{
+              backgroundColor: 'var(--bg-surface)',
+              borderColor: badgeCount > 0 ? 'var(--accent-border)' : 'var(--border-default)',
+              color: badgeCount > 0 ? 'var(--accent)' : 'var(--text-secondary)',
+            }}
+            title="原地切换题库包与筛选条件"
+          >
+            <FunnelSimple size={13} weight={badgeCount > 0 ? 'fill' : 'regular'} />
+            <span>筛选</span>
+            {badgeCount > 0 && (
+              <span
+                className="inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold tabular-nums text-white"
+                style={{ backgroundColor: 'var(--accent-solid)' }}
+              >
+                {badgeCount}
+              </span>
+            )}
+          </button>
+        </div>
+
+        {/* Compact Reading Mode Switcher */}
+        <div
+          className="grid grid-cols-3 rounded-md border p-0.5"
+          style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
+          role="tablist"
+          aria-label="侧栏快捷切换阅读视图"
+        >
+          {[
+            { id: 'study' as const, label: '精读', icon: BookOpenText },
+            { id: 'self_test' as const, label: '自测', icon: ListBullets },
+            { id: 'table' as const, label: '列表', icon: Table },
+          ].map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={mode === item.id}
+              onClick={() => {
+                onModeChange(item.id);
+                if (inDrawer) onDrawerOpenChange(false);
+              }}
+              className="inline-flex items-center justify-center gap-1 rounded py-1 text-[11px] font-semibold transition-colors"
+              style={
+                mode === item.id
+                  ? { backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }
+                  : { color: 'var(--text-muted)' }
+              }
+            >
+              <item.icon size={12} weight={mode === item.id ? 'bold' : 'regular'} />
+              {item.label}
+            </button>
+          ))}
         </div>
       </div>
 
@@ -146,7 +268,7 @@ export const QuestionNavigatorRail: React.FC<QuestionNavigatorRailProps> = ({
                 onClick={() => {
                   const target = jumpFeedback.query;
                   setJumpFeedback(null);
-                  setDrawerOpen(false);
+                  onDrawerOpenChange(false);
                   onClearFiltersAndJump(target);
                 }}
                 className="font-semibold underline"
@@ -187,7 +309,7 @@ export const QuestionNavigatorRail: React.FC<QuestionNavigatorRailProps> = ({
                       type="button"
                       onClick={() => {
                         onJumpToId(q.id);
-                        if (inDrawer) setDrawerOpen(false);
+                        if (inDrawer) onDrawerOpenChange(false);
                       }}
                       className="relative flex h-7 items-center justify-center rounded border px-0.5 font-mono text-[11px] font-medium tabular-nums transition-colors"
                       style={
@@ -250,14 +372,15 @@ export const QuestionNavigatorRail: React.FC<QuestionNavigatorRailProps> = ({
           <button
             type="button"
             onClick={() => {
-              onScrollToToc();
-              if (inDrawer) setDrawerOpen(false);
+              onReturnToSelection();
+              if (inDrawer) onDrawerOpenChange(false);
             }}
             className="inline-flex items-center gap-0.5 font-semibold hover:underline"
             style={{ color: 'var(--accent)' }}
+            title="回到顶部完整选择页（记住当前题号）"
           >
             <ArrowUp size={12} weight="bold" />
-            回目录
+            回选择页
           </button>
         </div>
 
@@ -278,7 +401,7 @@ export const QuestionNavigatorRail: React.FC<QuestionNavigatorRailProps> = ({
             disabled={creatingPractice}
             onClick={() => {
               onStartFilteredPractice();
-              if (inDrawer) setDrawerOpen(false);
+              if (inDrawer) onDrawerOpenChange(false);
             }}
             className="btn-primary w-full py-1.5 text-xs"
           >
@@ -302,17 +425,6 @@ export const QuestionNavigatorRail: React.FC<QuestionNavigatorRailProps> = ({
         </div>
       </aside>
 
-      {/* Mobile / Tablet Floating Jump Trigger */}
-      <button
-        type="button"
-        onClick={() => setDrawerOpen(true)}
-        className="no-print btn-primary fixed bottom-5 right-5 z-30 shadow-lg xl:hidden"
-        aria-label="打开题号导航与跳题"
-      >
-        <Compass size={17} weight="bold" />
-        目录 / 跳题
-      </button>
-
       {/* Mobile / Tablet Slide-over Drawer */}
       {drawerOpen && (
         <div
@@ -320,7 +432,7 @@ export const QuestionNavigatorRail: React.FC<QuestionNavigatorRailProps> = ({
           aria-modal="true"
           aria-label="题号导航与跳题"
           className="no-print fixed inset-0 z-50 flex justify-end bg-slate-950/50 xl:hidden"
-          onClick={() => setDrawerOpen(false)}
+          onClick={() => onDrawerOpenChange(false)}
         >
           <div
             className="flex h-full w-80 max-w-[88vw] flex-col overflow-hidden border-l shadow-2xl"

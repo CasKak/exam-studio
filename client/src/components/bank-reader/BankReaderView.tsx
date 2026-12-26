@@ -2,6 +2,8 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowCounterClockwise,
+  ArrowRight,
+  BookmarkSimple,
   BookOpenText,
   Eye,
   FunnelSimple,
@@ -32,15 +34,23 @@ import { Badge, DifficultyBadge, QuestionTypeBadge } from '../Badge';
 import { QuestionEditorialCard } from './QuestionEditorialCard';
 import { QuestionDirectoryPanel } from './QuestionDirectoryPanel';
 import { QuestionNavigatorRail } from './QuestionNavigatorRail';
+import { ReadingFloatingDock } from './ReadingFloatingDock';
+import { SelectionFilterDrawer } from './SelectionFilterDrawer';
 import {
   buildDirectoryRows,
+  buildReaderFilterKey,
+  buildReadingBookmark,
+  countActiveFilters,
   findQuestionByJumpQuery,
   formatEditorialAnswer,
   getQuestionDisplayNo,
   groupQuestionsForReading,
   isQuestionWrongMarked,
   ORDERED_QUESTION_TYPES,
+  readReadingBookmark,
+  writeReadingBookmark,
   type ReaderMode,
+  type ReadingBookmark,
 } from './readerUtils';
 
 const STORAGE_MODE_KEY = 'exam_studio_reader_mode';
@@ -133,14 +143,24 @@ export const BankReaderView: React.FC<BankReaderViewProps> = ({
 
   // Reading UX state
   const [directoryOpen, setDirectoryOpen] = useState(false);
+  const [filterDrawerOpen, setFilterDrawerOpen] = useState(false);
+  const [navDrawerOpen, setNavDrawerOpen] = useState(false);
+  const [isInReadingZone, setIsInReadingZone] = useState(false);
   const [hiddenInStudy, setHiddenInStudy] = useState<Set<string>>(() => new Set());
   const [revealedInSelfTest, setRevealedInSelfTest] = useState<Set<string>>(() => new Set());
   const [activeQuestionId, setActiveQuestionId] = useState('');
   const [highlightedId, setHighlightedId] = useState('');
+  const [lastReadBookmark, setLastReadBookmark] = useState<ReadingBookmark | null>(() =>
+    readReadingBookmark(courseId),
+  );
+  const [resumeDismissed, setResumeDismissed] = useState(false);
 
   const highlightTimerRef = useRef<number | null>(null);
   const pendingJumpIdRef = useRef<string | null>(null);
   const pendingJumpQueryRef = useRef<string | null>(searchParams.get('q'));
+  const pendingScrollToReadingStartRef = useRef(false);
+  const readingZoneSentinelRef = useRef<HTMLDivElement | null>(null);
+  const readingAreaRef = useRef<HTMLDivElement | null>(null);
   const prevCourseIdRef = useRef(courseId);
 
   // Sync external URL navigation (e.g. clicking "看本章题" on Dashboard)
@@ -184,6 +204,10 @@ export const BankReaderView: React.FC<BankReaderViewProps> = ({
       setHiddenInStudy(new Set());
       setRevealedInSelfTest(new Set());
       setActiveQuestionId('');
+      setLastReadBookmark(readReadingBookmark(courseId));
+      setResumeDismissed(false);
+      setFilterDrawerOpen(false);
+      setNavDrawerOpen(false);
     }
   }, [courseId]);
 
@@ -313,7 +337,7 @@ export const BankReaderView: React.FC<BankReaderViewProps> = ({
     }
     highlightTimerRef.current = window.setTimeout(() => {
       setHighlightedId('');
-    }, 850);
+    }, 1350);
 
     const jumpNow = () => {
       const el = document.getElementById(`question-${questionId}`);
@@ -349,8 +373,67 @@ export const BankReaderView: React.FC<BankReaderViewProps> = ({
       } else {
         notify(`当前列表中未找到题号「${qStr}」`, 'info');
       }
+      pendingScrollToReadingStartRef.current = false;
+      return;
+    }
+
+    if (pendingScrollToReadingStartRef.current) {
+      pendingScrollToReadingStartRef.current = false;
+      const el = readingAreaRef.current;
+      if (el) {
+        window.requestAnimationFrame(() => {
+          el.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' });
+        });
+      }
     }
   }, [loading, questions, scrollAndHighlight, notify]);
+
+  // Detect when the user scrolls past the top selection panel into the reading zone
+  useEffect(() => {
+    const sentinel = readingZoneSentinelRef.current;
+    if (!sentinel) return;
+
+    const checkPosition = () => {
+      const rect = sentinel.getBoundingClientRect();
+      setIsInReadingZone(rect.top < 64);
+    };
+
+    checkPosition();
+
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (!entry) return;
+          setIsInReadingZone(!entry.isIntersecting && entry.boundingClientRect.top < 64);
+        },
+        {
+          rootMargin: '-64px 0px 0px 0px',
+          threshold: 0,
+        },
+      );
+      observer.observe(sentinel);
+    }
+
+    let rafId = 0;
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        checkPosition();
+      });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [mode, loading, totalQuestions]);
 
   useEffect(() => {
     return () => {
@@ -552,20 +635,231 @@ export const BankReaderView: React.FC<BankReaderViewProps> = ({
     notify,
   ]);
 
-  const handleScrollToToc = useCallback(() => {
-    const el = document.getElementById('reader-toc');
-    if (el) {
-      el.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' });
-    } else {
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  const currentFilterKey = useMemo(
+    () =>
+      buildReaderFilterKey({
+        courseId,
+        bankId: filterBankId,
+        chapter: filterChapter,
+        type: filterType,
+        diff: filterDiff,
+        tag: filterTag,
+        wrongOnly,
+        hasImages,
+        search: debouncedSearch,
+        sortBy,
+        page,
+      }),
+    [
+      courseId,
+      filterBankId,
+      filterChapter,
+      filterType,
+      filterDiff,
+      filterTag,
+      wrongOnly,
+      hasImages,
+      debouncedSearch,
+      sortBy,
+      page,
+    ],
+  );
+
+  const activeQuestionInfo = useMemo(() => {
+    if (!activeQuestionId || questions.length === 0) return null;
+    const indexZeroBased = questions.findIndex((q) => q.id === activeQuestionId);
+    if (indexZeroBased < 0) return null;
+    const question = questions[indexZeroBased];
+    return {
+      question,
+      indexZeroBased,
+      displayNo: getQuestionDisplayNo(question, (page - 1) * pageSize + indexZeroBased),
+      indexInList: (page - 1) * pageSize + indexZeroBased + 1,
+    };
+  }, [activeQuestionId, questions, page, pageSize]);
+
+  // Continuously save reading bookmark while inside the reading zone
+  useEffect(() => {
+    if (!isInReadingZone || mode === 'table' || !activeQuestionInfo) return;
+    const nextBookmark = buildReadingBookmark(
+      activeQuestionInfo.question,
+      activeQuestionInfo.indexZeroBased,
+      totalQuestions,
+      (page - 1) * pageSize,
+      currentFilterKey,
+    );
+    setLastReadBookmark((prev) => {
+      if (
+        prev &&
+        prev.questionId === nextBookmark.questionId &&
+        prev.filterKey === nextBookmark.filterKey &&
+        prev.indexInList === nextBookmark.indexInList
+      ) {
+        return prev;
+      }
+      writeReadingBookmark(courseId, nextBookmark);
+      return nextBookmark;
+    });
+    setResumeDismissed(false);
+  }, [isInReadingZone, mode, activeQuestionInfo, totalQuestions, page, pageSize, currentFilterKey, courseId]);
+
+  const handleReturnToSelection = useCallback(() => {
+    if (mode !== 'table' && activeQuestionInfo) {
+      const snapshot = buildReadingBookmark(
+        activeQuestionInfo.question,
+        activeQuestionInfo.indexZeroBased,
+        totalQuestions,
+        (page - 1) * pageSize,
+        currentFilterKey,
+      );
+      setLastReadBookmark(snapshot);
+      writeReadingBookmark(courseId, snapshot);
+      setResumeDismissed(false);
     }
-  }, []);
+    setIsInReadingZone(false);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, [mode, activeQuestionInfo, totalQuestions, page, pageSize, currentFilterKey, courseId]);
+
+  const handleResumeReading = useCallback(() => {
+    if (!lastReadBookmark) return;
+    scrollAndHighlight(lastReadBookmark.questionId);
+  }, [lastReadBookmark, scrollAndHighlight]);
+
+  const handleDismissResume = useCallback(() => {
+    setResumeDismissed(true);
+    setLastReadBookmark(null);
+    writeReadingBookmark(courseId, null);
+  }, [courseId]);
+
+  const markDrawerFilterChange = useCallback(() => {
+    if (isInReadingZone) {
+      pendingScrollToReadingStartRef.current = true;
+    }
+  }, [isInReadingZone]);
 
   const totalPages = Math.max(1, Math.ceil(totalQuestions / pageSize));
   const activeBank = banks.find((b) => b.id === filterBankId);
 
+  const activeFilterCount = useMemo(
+    () =>
+      countActiveFilters({
+        chapter: filterChapter,
+        type: filterType,
+        diff: filterDiff,
+        tag: filterTag,
+        wrongOnly,
+        hasImages,
+        search: debouncedSearch,
+      }),
+    [filterChapter, filterType, filterDiff, filterTag, wrongOnly, hasImages, debouncedSearch],
+  );
+
+  const resumableBookmark = useMemo(() => {
+    if (
+      isInReadingZone ||
+      resumeDismissed ||
+      mode === 'table' ||
+      !lastReadBookmark ||
+      lastReadBookmark.filterKey !== currentFilterKey
+    ) {
+      return null;
+    }
+    if (!questions.some((q) => q.id === lastReadBookmark.questionId)) {
+      return null;
+    }
+    return lastReadBookmark;
+  }, [isInReadingZone, resumeDismissed, mode, lastReadBookmark, currentFilterKey, questions]);
+
   return (
     <div className="space-y-4">
+      {/* Compact Vertical Floating Icon Dock (right margin, zero top occlusion) */}
+      <ReadingFloatingDock
+        isInReadingZone={isInReadingZone}
+        mode={mode}
+        activeDisplayNo={activeQuestionInfo?.displayNo || ''}
+        activeIndex={activeQuestionInfo?.indexInList || 0}
+        totalQuestions={totalQuestions}
+        page={page}
+        totalPages={totalPages}
+        activeFilterCount={activeFilterCount}
+        hasBankFilter={Boolean(filterBankId)}
+        onReturnToSelection={handleReturnToSelection}
+        onOpenFilterDrawer={() => setFilterDrawerOpen(true)}
+        onOpenNavDrawer={() => setNavDrawerOpen(true)}
+        onModeChange={(nextMode) => handleModeChange(nextMode)}
+      />
+
+      {/* Slide-over Quick Selection & Filter Drawer */}
+      <SelectionFilterDrawer
+        open={filterDrawerOpen}
+        onClose={() => setFilterDrawerOpen(false)}
+        onReturnToSelection={handleReturnToSelection}
+        banks={banks}
+        facets={facets}
+        totalQuestions={totalQuestions}
+        mode={mode}
+        sortBy={sortBy}
+        filterBankId={filterBankId}
+        filterChapter={filterChapter}
+        filterType={filterType}
+        filterDiff={filterDiff}
+        filterTag={filterTag}
+        wrongOnly={wrongOnly}
+        hasImages={hasImages}
+        searchInput={searchInput}
+        hasActiveFilters={hasActiveFilters}
+        directoryRows={directoryRows}
+        onSelectBank={(bankId) => {
+          markDrawerFilterChange();
+          setFilterBankId(bankId);
+          setFilterChapter('');
+          setPage(1);
+        }}
+        onSelectChapter={(chapter) => {
+          markDrawerFilterChange();
+          setFilterChapter(chapter);
+          setPage(1);
+        }}
+        onSelectType={(type) => {
+          markDrawerFilterChange();
+          setFilterType(type);
+          setPage(1);
+        }}
+        onSelectDiff={(diff) => {
+          markDrawerFilterChange();
+          setFilterDiff(diff);
+          setPage(1);
+        }}
+        onSelectTag={(tag) => {
+          markDrawerFilterChange();
+          setFilterTag(tag);
+          setPage(1);
+        }}
+        onToggleWrongOnly={() => {
+          markDrawerFilterChange();
+          setWrongOnly((v) => !v);
+          setPage(1);
+        }}
+        onToggleHasImages={() => {
+          markDrawerFilterChange();
+          setHasImages((v) => !v);
+          setPage(1);
+        }}
+        onSearchChange={(val) => {
+          markDrawerFilterChange();
+          setSearchInput(val);
+        }}
+        onSortChange={(nextSort) => {
+          markDrawerFilterChange();
+          handleSortChange(nextSort);
+        }}
+        onModeChange={(nextMode) => handleModeChange(nextMode)}
+        onResetFilters={() => {
+          markDrawerFilterChange();
+          resetFilters();
+        }}
+        onJumpToQuestion={handleJumpToQuestion}
+      />
       {/* 1. Bank Selector Pills */}
       <div className="no-print flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex flex-wrap items-center gap-1.5">
@@ -688,6 +982,49 @@ export const BankReaderView: React.FC<BankReaderViewProps> = ({
           </button>
         </div>
       </div>
+
+      {/* Resume Last Reading Banner (visible on Selection Page when a matching bookmark exists) */}
+      {resumableBookmark && (
+        <div
+          role="status"
+          className="no-print flex flex-wrap items-center justify-between gap-2.5 rounded-lg border px-4 py-2.5"
+          style={{
+            backgroundColor: 'var(--accent-soft)',
+            borderColor: 'var(--accent-border)',
+          }}
+        >
+          <div className="flex min-w-0 items-center gap-2 text-xs sm:text-[13px]">
+            <BookmarkSimple size={16} weight="fill" className="shrink-0" style={{ color: 'var(--accent)' }} />
+            <span className="shrink-0 font-semibold" style={{ color: 'var(--accent)' }}>
+              上次阅读至 {resumableBookmark.displayNo}（第 {resumableBookmark.indexInList} / {resumableBookmark.totalInList} 题）
+            </span>
+            {resumableBookmark.stemPreview && (
+              <span className="hidden truncate sm:inline" style={{ color: 'var(--text-secondary)' }}>
+                · {resumableBookmark.stemPreview}
+              </span>
+            )}
+          </div>
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={handleResumeReading}
+              className="btn-primary py-1 px-3 text-xs"
+            >
+              <span>继续阅读</span>
+              <ArrowRight size={13} weight="bold" />
+            </button>
+            <button
+              type="button"
+              onClick={handleDismissResume}
+              className="btn-ghost p-1"
+              aria-label="关闭上次阅读提示"
+              title="清除本次续读记录"
+            >
+              <X size={14} />
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* 2. PDF Page 1 Stat Strip & Collapsible Page 2 Directory */}
       <QuestionDirectoryPanel
@@ -903,8 +1240,16 @@ export const BankReaderView: React.FC<BankReaderViewProps> = ({
         </div>
       </section>
 
+      {/* Reading Zone Sentinel: activates ReadingFloatingDock and highlights QuestionNavigatorRail controls */}
+      <div ref={readingZoneSentinelRef} className="h-px w-full" aria-hidden="true" />
+
       {/* 4. Main Reading Area + Right Sticky Navigator Rail */}
-      <div className="flex gap-5">
+      <div
+        ref={readingAreaRef}
+        className={`editorial-section-anchor flex gap-5 ${
+          mode === 'table' ? 'sm:pr-8 min-[1600px]:pr-0' : 'sm:pr-8 xl:pr-0'
+        }`}
+      >
         <div className="min-w-0 flex-1">
           {loading ? (
             <div className="surface-card p-12 text-center text-sm" style={{ color: 'var(--text-muted)' }}>
@@ -927,12 +1272,12 @@ export const BankReaderView: React.FC<BankReaderViewProps> = ({
           ) : mode === 'table' ? (
             /* Compact Table View (Preserved for quick bulk management, styled with editorial-table) */
             <div className="surface-card overflow-x-auto">
-              <table className="editorial-table">
+              <table className="editorial-table min-w-[640px] md:table-fixed">
                 <thead>
                   <tr>
-                    <th className="w-36">题号 / 题型</th>
+                    <th className="w-32">题号 / 题型</th>
                     <th>题干与来源</th>
-                    <th className="w-44">章节 / 难度</th>
+                    <th className="w-36 lg:w-40">章节 / 难度</th>
                     <th className="w-28 text-right">操作</th>
                   </tr>
                 </thead>
@@ -956,18 +1301,22 @@ export const BankReaderView: React.FC<BankReaderViewProps> = ({
                           ) : null}
                         </div>
                       </td>
-                      <td className="max-w-md">
-                        <div className="line-clamp-2 text-[13.5px] font-medium" style={{ color: 'var(--text-primary)' }}>
+                      <td className="min-w-0">
+                        <div className="line-clamp-2 text-[13.5px] font-medium break-words" style={{ color: 'var(--text-primary)' }}>
                           {q.stem}
                         </div>
                         {q.sourceRef && (
-                          <div className="mt-1 truncate text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                          <div className="mt-1 truncate text-[11px]" style={{ color: 'var(--text-muted)' }} title={q.sourceRef}>
                             {q.sourceRef}
                           </div>
                         )}
                       </td>
-                      <td className="whitespace-nowrap space-y-1">
-                        <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+                      <td className="space-y-1">
+                        <div
+                          className="line-clamp-2 text-xs leading-snug break-words"
+                          style={{ color: 'var(--text-secondary)' }}
+                          title={q.chapter}
+                        >
                           {q.chapter}
                         </div>
                         <DifficultyBadge difficulty={q.difficulty} />
@@ -1129,14 +1478,24 @@ export const BankReaderView: React.FC<BankReaderViewProps> = ({
             sections={sections}
             questions={questions}
             activeQuestionId={activeQuestionId}
+            activeDisplayNo={activeQuestionInfo?.displayNo || ''}
+            activeIndex={activeQuestionInfo?.indexInList || 0}
+            totalQuestions={totalQuestions}
             mode={mode}
             allRevealed={allRevealed}
             hasActiveFilters={hasActiveFilters}
+            activeFilterCount={activeFilterCount}
+            hasBankFilter={Boolean(filterBankId)}
             creatingPractice={creatingPractice}
+            isInReadingZone={isInReadingZone}
+            drawerOpen={navDrawerOpen}
+            onDrawerOpenChange={setNavDrawerOpen}
             onJumpByQuery={handleJumpByQuery}
             onJumpToId={handleJumpToQuestion}
             onClearFiltersAndJump={handleClearFiltersAndJump}
-            onScrollToToc={handleScrollToToc}
+            onReturnToSelection={handleReturnToSelection}
+            onOpenFilterDrawer={() => setFilterDrawerOpen(true)}
+            onModeChange={(nextMode) => handleModeChange(nextMode)}
             onToggleRevealAll={handleToggleRevealAll}
             onStartFilteredPractice={handleStartFilteredPractice}
           />

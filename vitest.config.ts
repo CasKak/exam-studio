@@ -13,7 +13,10 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
-    include: ['server/src/__tests__/**/*.test.ts'],
+    include: [
+      'server/src/__tests__/**/*.test.ts',
+      'client/src/**/__tests__/**/*.test.ts',
+    ],
     testTimeout: 15000,
   },
 });

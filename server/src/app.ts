@@ -12,7 +12,11 @@ import { createImportRouter } from './routes/import';
 import { createSessionsRouter } from './routes/sessions';
 import { createWrongBookRouter } from './routes/wrongBook';
 import { createSettingsRouter } from './routes/settings';
-import { setDefaultUpdateFetchImpl } from './services/updater';
+import {
+  setDefaultUpdateFetchImpl,
+  setUpdaterRuntimeMeta,
+  type UpdaterRuntimeMeta,
+} from './services/updater';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -23,7 +27,9 @@ export interface CreateAppOptions {
   skipAutoSeed?: boolean;
   allowCwdFallback?: boolean;
   onBeforeInstallUpdate?: (installerPath: string) => void;
+  onApplyHotUpdate?: (bundleDir: string, version: string) => void;
   updateFetchImpl?: typeof fetch;
+  runtimeMeta?: UpdaterRuntimeMeta;
 }
 
 export interface AppBundle {
@@ -72,6 +78,9 @@ function resolveClientDistDir(custom?: string, allowCwdFallback = false): string
 export function createApp(options?: CreateAppOptions): AppBundle {
   if (options?.updateFetchImpl) {
     setDefaultUpdateFetchImpl(options.updateFetchImpl);
+  }
+  if (options?.runtimeMeta) {
+    setUpdaterRuntimeMeta(options.runtimeMeta);
   }
   const ctx = initDatabase({
     dataDir: options?.dataDir,
@@ -145,7 +154,10 @@ export function createApp(options?: CreateAppOptions): AppBundle {
   app.use('/api/wrong-book', createWrongBookRouter(ctx));
   app.use(
     '/api/settings',
-    createSettingsRouter(ctx, { onBeforeInstallUpdate: options?.onBeforeInstallUpdate }),
+    createSettingsRouter(ctx, {
+      onBeforeInstallUpdate: options?.onBeforeInstallUpdate,
+      onApplyHotUpdate: options?.onApplyHotUpdate,
+    }),
   );
 
   // Serve diagram images & future uploaded assets from isolated dataDir

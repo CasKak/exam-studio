@@ -12,15 +12,17 @@ import {
   checkForUpdates,
   getCurrentAppVersion,
   getUpdateDownloadStatus,
+  getUpdaterRuntimeMeta,
   GITEE_REPO_URL,
   GITHUB_REPO_URL,
   launchDownloadedInstaller,
   startInAppUpdateDownload,
 } from '../services/updater';
-import type { UpdateSourcePreference } from '@shared/types';
+import type { UpdateSourcePreference, UpdateStrategyMode } from '@shared/types';
 
 export interface SettingsRouterOptions {
   onBeforeInstallUpdate?: (installerPath: string) => void;
+  onApplyHotUpdate?: (bundleDir: string, version: string) => void;
 }
 
 export function createSettingsRouter(
@@ -31,11 +33,18 @@ export function createSettingsRouter(
 
   router.get('/', (_req, res) => {
     const settings = getPublicAppSettings(ctx.db);
+    const runtime = getUpdaterRuntimeMeta();
     res.json({
       settings,
       dataDir: ctx.dataDir,
       dbPath: ctx.dbPath,
       appVersion: getCurrentAppVersion(),
+      shellVersion: runtime.shellVersion,
+      minShellVersion: runtime.minShellVersion,
+      runtimeMode: runtime.runtimeMode,
+      bundleSource: runtime.bundleSource,
+      hotUpdateSupported: runtime.hotUpdateSupported,
+      fallbackNotice: runtime.fallbackNotice,
       repoUrl: GITEE_REPO_URL,
       giteeRepoUrl: GITEE_REPO_URL,
       githubRepoUrl: GITHUB_REPO_URL,
@@ -54,7 +63,10 @@ export function createSettingsRouter(
     const rawSource = String(req.body?.source || 'auto').toLowerCase();
     const source: UpdateSourcePreference =
       rawSource === 'gitee' || rawSource === 'github' ? rawSource : 'auto';
-    const status = await startInAppUpdateDownload({ source });
+    const rawMode = String(req.body?.mode || 'auto').toLowerCase();
+    const mode: UpdateStrategyMode =
+      rawMode === 'hot_bundle' || rawMode === 'full_installer' ? rawMode : 'auto';
+    const status = await startInAppUpdateDownload({ source, mode });
     res.json({ status });
   });
 
@@ -69,6 +81,7 @@ export function createSettingsRouter(
   router.post('/install-update', (_req, res) => {
     const result = launchDownloadedInstaller({
       onBeforeQuit: options?.onBeforeInstallUpdate,
+      onApplyHotUpdate: options?.onApplyHotUpdate,
     });
     res.status(result.ok ? 200 : 400).json(result);
   });

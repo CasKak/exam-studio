@@ -3,6 +3,7 @@ import { exec } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { createApp } from './app';
+import type { UpdaterRuntimeMeta } from './services/updater';
 
 export interface StartServerOptions {
   port?: number;
@@ -12,7 +13,9 @@ export interface StartServerOptions {
   clientDistDir?: string;
   openBrowser?: boolean;
   onBeforeInstallUpdate?: (installerPath: string) => void;
+  onApplyHotUpdate?: (bundleDir: string, version: string) => void;
   updateFetchImpl?: typeof fetch;
+  runtimeMeta?: UpdaterRuntimeMeta;
 }
 
 export interface RunningServer {
@@ -52,7 +55,9 @@ export async function startServer(options?: StartServerOptions): Promise<Running
     seedDir: options?.seedDir,
     clientDistDir: options?.clientDistDir,
     onBeforeInstallUpdate: options?.onBeforeInstallUpdate,
+    onApplyHotUpdate: options?.onApplyHotUpdate,
     updateFetchImpl: options?.updateFetchImpl,
+    runtimeMeta: options?.runtimeMeta,
   });
 
   const server = await new Promise<ReturnType<typeof app.listen>>((resolve, reject) => {

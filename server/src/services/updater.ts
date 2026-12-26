@@ -5,13 +5,19 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import type {
+  BundleSource,
+  HotBundleMeta,
+  HotUpdateIneligibleReason,
+  RuntimeMode,
   SourceReleaseInfo,
   UpdateAsset,
   UpdateCheckResult,
   UpdateDownloadStatus,
   UpdateSource,
   UpdateSourcePreference,
+  UpdateStrategyMode,
 } from '@shared/types';
+import { extractZipToDirectory } from '../../../shared/zipArchive.mjs';
 
 export const REPO_OWNER = 'CasKak';
 export const REPO_NAME = 'exam-studio';
@@ -26,19 +32,46 @@ export const GITHUB_REPO_URL = `https://github.com/${REPO_OWNER}/${REPO_NAME}`;
 export const GITHUB_RELEASES_URL = `${GITHUB_REPO_URL}/releases`;
 export const GITHUB_LATEST_RELEASE_API = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/releases/latest`;
 
-const FALLBACK_VERSION = '1.0.5';
+const FALLBACK_VERSION = '1.1.0';
 const DEFAULT_UPDATE_DIR = path.join(os.tmpdir(), 'exam-studio-updates');
 
+export interface UpdaterRuntimeMeta {
+  appVersion?: string;
+  shellVersion?: string;
+  minShellVersion?: string;
+  runtimeMode?: RuntimeMode;
+  bundleSource?: BundleSource;
+  hotUpdateDir?: string;
+  hotUpdateSupported?: boolean;
+  fallbackNotice?: string;
+}
+
 let defaultFetchImpl: typeof fetch = (...args) => globalThis.fetch(...args);
+let runtimeMeta: UpdaterRuntimeMeta = {};
 
 export function setDefaultUpdateFetchImpl(fn: typeof fetch): void {
   defaultFetchImpl = fn;
 }
 
-let cachedVersion: string | null = null;
+export function setUpdaterRuntimeMeta(meta: UpdaterRuntimeMeta): void {
+  runtimeMeta = { ...meta };
+  cachedPkgMeta = null;
+}
 
-export function getCurrentAppVersion(): string {
-  if (cachedVersion) return cachedVersion;
+export function resetUpdaterRuntimeMetaForTest(): void {
+  runtimeMeta = {};
+  cachedPkgMeta = null;
+}
+
+interface PackageMeta {
+  version: string;
+  minShellVersion: string;
+}
+
+let cachedPkgMeta: PackageMeta | null = null;
+
+function readPackageMeta(): PackageMeta {
+  if (cachedPkgMeta) return cachedPkgMeta;
 
   const __dirname = path.dirname(fileURLToPath(import.meta.url));
   const candidates = [
@@ -50,18 +83,62 @@ export function getCurrentAppVersion(): string {
   for (const pkgPath of candidates) {
     try {
       if (!fs.existsSync(pkgPath)) continue;
-      const raw = JSON.parse(fs.readFileSync(pkgPath, 'utf-8')) as { name?: string; version?: string };
+      const raw = JSON.parse(fs.readFileSync(pkgPath, 'utf-8')) as {
+        name?: string;
+        version?: string;
+        examStudio?: { minShellVersion?: string };
+      };
       if (raw.name === 'exam-studio' && typeof raw.version === 'string' && raw.version.trim()) {
-        cachedVersion = raw.version.trim();
-        return cachedVersion;
+        const version = normalizeVersion(raw.version);
+        const minShellVersion =
+          typeof raw.examStudio?.minShellVersion === 'string' && raw.examStudio.minShellVersion.trim()
+            ? normalizeVersion(raw.examStudio.minShellVersion)
+            : version;
+        cachedPkgMeta = { version, minShellVersion };
+        return cachedPkgMeta;
       }
     } catch {
       // try next candidate
     }
   }
 
-  cachedVersion = FALLBACK_VERSION;
-  return cachedVersion;
+  cachedPkgMeta = { version: FALLBACK_VERSION, minShellVersion: FALLBACK_VERSION };
+  return cachedPkgMeta;
+}
+
+export function getCurrentAppVersion(): string {
+  if (runtimeMeta.appVersion && runtimeMeta.appVersion.trim()) {
+    return normalizeVersion(runtimeMeta.appVersion);
+  }
+  return readPackageMeta().version;
+}
+
+export function getUpdaterRuntimeMeta(): {
+  appVersion: string;
+  shellVersion?: string;
+  minShellVersion: string;
+  runtimeMode: RuntimeMode;
+  bundleSource: BundleSource;
+  hotUpdateDir?: string;
+  hotUpdateSupported: boolean;
+  fallbackNotice?: string;
+} {
+  const pkg = readPackageMeta();
+  const runtimeMode: RuntimeMode = runtimeMeta.runtimeMode || 'web';
+  const bundleSource: BundleSource =
+    runtimeMeta.bundleSource || (runtimeMode === 'desktop' ? 'builtin' : 'workspace');
+  return {
+    appVersion: runtimeMeta.appVersion ? normalizeVersion(runtimeMeta.appVersion) : pkg.version,
+    shellVersion: runtimeMeta.shellVersion ? normalizeVersion(runtimeMeta.shellVersion) : undefined,
+    minShellVersion: runtimeMeta.minShellVersion
+      ? normalizeVersion(runtimeMeta.minShellVersion)
+      : pkg.minShellVersion,
+    runtimeMode,
+    bundleSource,
+    hotUpdateDir: runtimeMeta.hotUpdateDir,
+    hotUpdateSupported: Boolean(runtimeMeta.hotUpdateSupported && runtimeMeta.hotUpdateDir && runtimeMeta.shellVersion),
+    fallbackNotice: runtimeMeta.fallbackNotice,
+  };
 }
 
 export function normalizeVersion(raw: string): string {
@@ -127,9 +204,9 @@ export function extractExpectedSha256(releaseNotes?: string, installerFileName?:
     }
   }
 
-  // Fallback: line mentioning SHA256 + 64-char hex (not mentioning .part)
+  // Fallback: line mentioning SHA256 + 64-char hex (not mentioning .part or .zip)
   for (const line of lines) {
-    if (/\.part\d+/i.test(line)) continue;
+    if (/\.part\d+/i.test(line) || /\.zip\b/i.test(line)) continue;
     if (/sha256/i.test(line)) {
       const m = line.match(/\b([a-fA-F0-9]{64})\b/);
       if (m) return m[1].toUpperCase();
@@ -137,6 +214,157 @@ export function extractExpectedSha256(releaseNotes?: string, installerFileName?:
   }
 
   return undefined;
+}
+
+export function extractHotBundleMetadataFromText(
+  text?: string,
+  bundleFileName?: string,
+): { expectedSha256?: string; minShellVersion?: string } {
+  if (!text) return {};
+  const lines = text.split(/\r?\n/);
+  let expectedSha256: string | undefined;
+  let minShellVersion: string | undefined;
+
+  if (bundleFileName) {
+    const lowerName = bundleFileName.toLowerCase();
+    for (const line of lines) {
+      if (line.toLowerCase().includes(lowerName)) {
+        const m = line.match(/\b([a-fA-F0-9]{64})\b/);
+        if (m) {
+          expectedSha256 = m[1].toUpperCase();
+          break;
+        }
+      }
+    }
+    if (!expectedSha256) {
+      const escaped = bundleFileName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const m = text.match(new RegExp(`${escaped}[\\s\\S]{0,240}?\\b([a-fA-F0-9]{64})\\b`, 'i'));
+      if (m) expectedSha256 = m[1].toUpperCase();
+    }
+  }
+
+  for (const line of lines) {
+    if (/minShellVersion/i.test(line)) {
+      const m = line.match(/minShellVersion[^0-9]*v?(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)/i);
+      if (m) {
+        minShellVersion = normalizeVersion(m[1]);
+        break;
+      }
+    }
+  }
+  if (!minShellVersion) {
+    const m = text.match(/minShellVersion[\s\S]{0,40}?v?(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)/i);
+    if (m) minShellVersion = normalizeVersion(m[1]);
+  }
+
+  return { expectedSha256, minShellVersion };
+}
+
+export function findHotBundleAssets(assets?: UpdateAsset[]): {
+  zipAsset?: UpdateAsset;
+  manifestAsset?: UpdateAsset;
+} {
+  if (!Array.isArray(assets) || assets.length === 0) return {};
+
+  const zipAsset = assets.find(
+    (a) => /-bundle-[^/\\]+\.zip$/i.test(a.name) && isAllowedDownloadUrl(a.downloadUrl),
+  );
+  const manifestAsset = assets.find(
+    (a) => /-bundle-[^/\\]+\.json$/i.test(a.name) && isAllowedDownloadUrl(a.downloadUrl),
+  );
+
+  return { zipAsset, manifestAsset };
+}
+
+export function evaluateHotBundleEligibility(
+  hotBundle: HotBundleMeta | undefined,
+  context: {
+    hotUpdateSupported: boolean;
+    shellVersion?: string;
+  },
+): { eligible: boolean; reason?: HotUpdateIneligibleReason } {
+  if (!hotBundle || !isAllowedDownloadUrl(hotBundle.downloadUrl)) {
+    return { eligible: false, reason: 'missing_bundle' };
+  }
+  if (!context.hotUpdateSupported || !context.shellVersion) {
+    return { eligible: false, reason: 'not_desktop_shell' };
+  }
+  if (!hotBundle.expectedSha256 || !/^[A-F0-9]{64}$/.test(hotBundle.expectedSha256)) {
+    return { eligible: false, reason: 'missing_sha256' };
+  }
+  if (!hotBundle.minShellVersion) {
+    return { eligible: false, reason: 'missing_min_shell_version' };
+  }
+  if (compareSemver(hotBundle.minShellVersion, context.shellVersion) > 0) {
+    return { eligible: false, reason: 'shell_upgrade_required' };
+  }
+  return { eligible: true };
+}
+
+async function resolveHotBundleInfo(
+  assets: UpdateAsset[],
+  releaseNotesOrHtml: string | undefined,
+  options: {
+    fetchImpl: typeof fetch;
+    userAgent: string;
+    timeoutMs: number;
+  },
+): Promise<HotBundleMeta | undefined> {
+  const { zipAsset, manifestAsset } = findHotBundleAssets(assets);
+  if (!zipAsset) return undefined;
+
+  const fileName = path.basename(zipAsset.name);
+  const fromText = extractHotBundleMetadataFromText(releaseNotesOrHtml, fileName);
+  let expectedSha256 = fromText.expectedSha256;
+  let minShellVersion = fromText.minShellVersion;
+  let sizeBytes: number | undefined;
+
+  // Fetch tiny companion JSON metadata if SHA256, minShellVersion, or sizeBytes is missing
+  if (manifestAsset && (!expectedSha256 || !minShellVersion || sizeBytes === undefined)) {
+    try {
+      const res = await options.fetchImpl(manifestAsset.downloadUrl, {
+        method: 'GET',
+        redirect: 'follow',
+        headers: {
+          Accept: 'application/json',
+          'User-Agent': options.userAgent,
+        },
+        signal: AbortSignal.timeout(Math.min(4500, options.timeoutMs)),
+      });
+      if (res.ok) {
+        const json = (await res.json()) as {
+          bundleFileName?: string;
+          bundleSha256?: string;
+          bundleSize?: number;
+          minShellVersion?: string;
+        };
+        const nameMatches =
+          !json.bundleFileName || path.basename(json.bundleFileName).toLowerCase() === fileName.toLowerCase();
+        if (nameMatches) {
+          if (!expectedSha256 && typeof json.bundleSha256 === 'string' && /^[a-fA-F0-9]{64}$/.test(json.bundleSha256.trim())) {
+            expectedSha256 = json.bundleSha256.trim().toUpperCase();
+          }
+          if (!minShellVersion && typeof json.minShellVersion === 'string' && json.minShellVersion.trim()) {
+            minShellVersion = normalizeVersion(json.minShellVersion);
+          }
+          if (typeof json.bundleSize === 'number' && Number.isFinite(json.bundleSize) && json.bundleSize > 0) {
+            sizeBytes = json.bundleSize;
+          }
+        }
+      }
+    } catch {
+      // best-effort companion metadata fetch
+    }
+  }
+
+  return {
+    fileName,
+    downloadUrl: zipAsset.downloadUrl,
+    manifestUrl: manifestAsset?.downloadUrl,
+    expectedSha256,
+    sizeBytes,
+    minShellVersion,
+  };
 }
 
 export interface ResolvedInstallablePlan {
@@ -205,6 +433,7 @@ interface ReleaseApiResponse {
 
 async function fetchGitHubReleaseViaWeb(
   currentVersion: string,
+  runtimeCtx: { hotUpdateSupported: boolean; shellVersion?: string },
   options?: {
     fetchImpl?: typeof fetch;
     timeoutMs?: number;
@@ -212,9 +441,10 @@ async function fetchGitHubReleaseViaWeb(
 ): Promise<SourceReleaseInfo | null> {
   const fetchImpl = options?.fetchImpl || defaultFetchImpl;
   const timeoutMs = options?.timeoutMs ?? 8000;
+  const userAgent = `ExamStudio/${currentVersion}`;
   const headers = {
     Accept: 'text/html,application/xhtml+xml',
-    'User-Agent': `ExamStudio/${currentVersion}`,
+    'User-Agent': userAgent,
   };
 
   try {
@@ -301,6 +531,13 @@ async function fetchGitHubReleaseViaWeb(
       if (m) expectedSha256 = m[1].toUpperCase();
     }
 
+    const hotBundle = await resolveHotBundleInfo(assets, pageHtml, {
+      fetchImpl,
+      userAgent,
+      timeoutMs,
+    });
+    const hotEval = evaluateHotBundleEligibility(hotBundle, runtimeCtx);
+
     return {
       source: 'github',
       ok: true,
@@ -310,11 +547,14 @@ async function fetchGitHubReleaseViaWeb(
       releaseUrl: finalUrl || `${GITHUB_RELEASES_URL}/tag/${encodeURIComponent(rawTag)}`,
       repoUrl: GITHUB_REPO_URL,
       directExeUrl: exeAsset?.downloadUrl,
-      canInAppDownload: Boolean(plan),
+      canInAppDownload: Boolean(plan || hotEval.eligible),
       downloadMode: plan?.mode,
       partCount: plan?.assets.length,
       installerFileName: plan?.fileName,
       expectedSha256,
+      hotBundle,
+      hotUpdateEligible: hotEval.eligible,
+      hotUpdateIneligibleReason: hotEval.reason,
       assets,
     };
   } catch {
@@ -325,6 +565,7 @@ async function fetchGitHubReleaseViaWeb(
 async function fetchSourceRelease(
   source: UpdateSource,
   currentVersion: string,
+  runtimeCtx: { hotUpdateSupported: boolean; shellVersion?: string },
   options?: {
     apiUrl?: string;
     fetchImpl?: typeof fetch;
@@ -338,13 +579,14 @@ async function fetchSourceRelease(
   const sourceLabel = isGitHub ? 'GitHub' : 'Gitee';
   const fetchImpl = options?.fetchImpl || defaultFetchImpl;
   const timeoutMs = options?.timeoutMs ?? 6000;
+  const userAgent = `ExamStudio/${currentVersion}`;
 
   try {
     const response = await fetchImpl(apiUrl, {
       method: 'GET',
       headers: {
         Accept: isGitHub ? 'application/vnd.github+json' : 'application/json',
-        'User-Agent': `ExamStudio/${currentVersion}`,
+        'User-Agent': userAgent,
       },
       signal: AbortSignal.timeout(timeoutMs),
     });
@@ -363,7 +605,7 @@ async function fetchSourceRelease(
     if (!response.ok) {
       // GitHub API enforces 60 req/hr per IP (often 403/429 behind shared VPN/NAT): fall back to rate-limit-free web endpoint
       if (isGitHub && (response.status === 403 || response.status === 429 || response.status >= 500)) {
-        const webFallback = await fetchGitHubReleaseViaWeb(currentVersion, { fetchImpl, timeoutMs });
+        const webFallback = await fetchGitHubReleaseViaWeb(currentVersion, runtimeCtx, { fetchImpl, timeoutMs });
         if (webFallback) return webFallback;
       }
       return {
@@ -414,6 +656,13 @@ async function fetchSourceRelease(
     const expectedSha256 = extractExpectedSha256(releaseNotes, plan?.fileName);
     const exeAsset = assets.find((a) => a.name.toLowerCase().endsWith('.exe'));
 
+    const hotBundle = await resolveHotBundleInfo(assets, releaseNotes, {
+      fetchImpl,
+      userAgent,
+      timeoutMs,
+    });
+    const hotEval = evaluateHotBundleEligibility(hotBundle, runtimeCtx);
+
     const releaseUrl =
       isGitHub && typeof data.html_url === 'string' && /^https?:\/\//i.test(data.html_url)
         ? data.html_url
@@ -435,11 +684,14 @@ async function fetchSourceRelease(
       releaseUrl,
       repoUrl,
       directExeUrl: exeAsset?.downloadUrl,
-      canInAppDownload: Boolean(plan),
+      canInAppDownload: Boolean(plan || hotEval.eligible),
       downloadMode: plan?.mode,
       partCount: plan?.assets.length,
       installerFileName: plan?.fileName,
       expectedSha256,
+      hotBundle,
+      hotUpdateEligible: hotEval.eligible,
+      hotUpdateIneligibleReason: hotEval.reason,
       assets,
     };
   } catch {
@@ -474,6 +726,8 @@ function selectPrimarySource(
       if (cmp > 0) {
         best = candidate;
       }
+    } else if (candidate.hotUpdateEligible && !best.hotUpdateEligible) {
+      best = candidate;
     } else if (candidate.canInAppDownload && !best.canInAppDownload) {
       best = candidate;
     } else if (candidate.source === 'github' && candidate.directExeUrl && !best.directExeUrl) {
@@ -489,12 +743,19 @@ function selectPrimarySource(
 export async function checkForUpdates(options?: {
   preferredSource?: UpdateSourcePreference;
   currentVersion?: string;
+  shellVersion?: string;
+  hotUpdateSupported?: boolean;
   giteeApiUrl?: string;
   githubApiUrl?: string;
   fetchImpl?: typeof fetch;
   timeoutMs?: number;
 }): Promise<UpdateCheckResult> {
-  const currentVersion = normalizeVersion(options?.currentVersion || getCurrentAppVersion());
+  const runtime = getUpdaterRuntimeMeta();
+  const currentVersion = normalizeVersion(options?.currentVersion || runtime.appVersion);
+  const effectiveShellVersion = options?.shellVersion
+    ? normalizeVersion(options.shellVersion)
+    : runtime.shellVersion;
+  const effectiveHotSupported = options?.hotUpdateSupported ?? runtime.hotUpdateSupported;
   const pref: UpdateSourcePreference = options?.preferredSource || 'auto';
   const checkedAt = new Date().toISOString();
 
@@ -502,11 +763,19 @@ export async function checkForUpdates(options?: {
 
   const results = await Promise.all(
     sourcesToCheck.map((src) =>
-      fetchSourceRelease(src, currentVersion, {
-        apiUrl: src === 'github' ? options?.githubApiUrl : options?.giteeApiUrl,
-        fetchImpl: options?.fetchImpl,
-        timeoutMs: options?.timeoutMs,
-      }),
+      fetchSourceRelease(
+        src,
+        currentVersion,
+        {
+          hotUpdateSupported: effectiveHotSupported,
+          shellVersion: effectiveShellVersion,
+        },
+        {
+          apiUrl: src === 'github' ? options?.githubApiUrl : options?.giteeApiUrl,
+          fetchImpl: options?.fetchImpl,
+          timeoutMs: options?.timeoutMs,
+        },
+      ),
     ),
   );
 
@@ -522,6 +791,10 @@ export async function checkForUpdates(options?: {
     return {
       ok: false,
       currentVersion,
+      shellVersion: effectiveShellVersion,
+      runtimeMode: runtime.runtimeMode,
+      bundleSource: runtime.bundleSource,
+      hotUpdateSupported: effectiveHotSupported,
       hasUpdate: false,
       releaseUrl: pref === 'github' ? GITHUB_RELEASES_URL : GITEE_RELEASES_URL,
       repoUrl: pref === 'github' ? GITHUB_REPO_URL : GITEE_REPO_URL,
@@ -539,8 +812,15 @@ export async function checkForUpdates(options?: {
   return {
     ok: true,
     currentVersion,
+    shellVersion: effectiveShellVersion,
+    runtimeMode: runtime.runtimeMode,
+    bundleSource: runtime.bundleSource,
+    hotUpdateSupported: effectiveHotSupported,
     latestVersion: primary.latestVersion || currentVersion,
     hasUpdate: primary.hasUpdate,
+    recommendedStrategy: primary.hotUpdateEligible ? 'hot_bundle' : 'full_installer',
+    hotBundle: primary.hotBundle,
+    hotUpdateIneligibleReason: primary.hotUpdateIneligibleReason,
     source: primary.source,
     versionsDiffer,
     releaseTitle: primary.releaseTitle,
@@ -572,7 +852,7 @@ export async function checkForGiteeUpdates(options?: {
 }
 
 // ============================================================
-// In-App Streaming Update Downloader, Auto-Merger & Installer
+// In-App Streaming Update Downloader (Hot Bundle + Full Exe)
 // ============================================================
 
 let downloadStatus: UpdateDownloadStatus = createIdleStatus();
@@ -591,6 +871,15 @@ function createIdleStatus(): UpdateDownloadStatus {
   };
 }
 
+function isJobRunningStage(stage: UpdateDownloadStatus['stage']): boolean {
+  return (
+    stage === 'downloading' ||
+    stage === 'merging' ||
+    stage === 'verifying' ||
+    stage === 'extracting'
+  );
+}
+
 export function getUpdateDownloadStatus(): UpdateDownloadStatus {
   return { ...downloadStatus };
 }
@@ -603,12 +892,7 @@ export function resetUpdateDownloadStateForTest(): void {
 }
 
 export function cancelUpdateDownload(): UpdateDownloadStatus {
-  if (
-    activeAbortController &&
-    (downloadStatus.stage === 'downloading' ||
-      downloadStatus.stage === 'merging' ||
-      downloadStatus.stage === 'verifying')
-  ) {
+  if (activeAbortController && isJobRunningStage(downloadStatus.stage)) {
     activeAbortController.abort();
     downloadStatus = {
       ...downloadStatus,
@@ -624,6 +908,14 @@ export function cancelUpdateDownload(): UpdateDownloadStatus {
 function safeUnlink(filePath: string): void {
   try {
     if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+  } catch {
+    // ignore cleanup failure
+  }
+}
+
+function safeRmDir(dirPath: string): void {
+  try {
+    if (fs.existsSync(dirPath)) fs.rmSync(dirPath, { recursive: true, force: true });
   } catch {
     // ignore cleanup failure
   }
@@ -652,7 +944,7 @@ async function streamUrlToFile(
     throw new Error(`下载文件失败（HTTP ${response.status}）`);
   }
   if (!response.body) {
-    throw new Error('下载响应体为空，无法读取安装包数据。');
+    throw new Error('下载响应体为空，无法读取更新数据。');
   }
 
   const clHeader = response.headers.get('content-length');
@@ -712,32 +1004,207 @@ async function streamUrlToFile(
   }
 }
 
+interface ExtractedBundleManifest {
+  schemaVersion: number;
+  appName: string;
+  version: string;
+  minShellVersion: string;
+  entry?: string;
+  clientDir?: string;
+  seedDir?: string;
+  files: Record<string, { size: number; sha256: string }>;
+}
+
+function validateExtractedHotBundle(
+  stagingDir: string,
+  expectedVersion: string,
+  currentShellVersion: string,
+): ExtractedBundleManifest {
+  const manifestPath = path.join(stagingDir, 'manifest.json');
+  if (!fs.existsSync(manifestPath)) {
+    throw new Error('热更新压缩包缺少 manifest.json，已中止安装。');
+  }
+
+  let manifest: ExtractedBundleManifest;
+  try {
+    manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as ExtractedBundleManifest;
+  } catch {
+    throw new Error('热更新 manifest.json 格式损坏，已中止安装。');
+  }
+
+  if (manifest.schemaVersion !== 1 || manifest.appName !== 'exam-studio') {
+    throw new Error('热更新包应用标识或架构版本不匹配。');
+  }
+
+  const manifestVer = normalizeVersion(manifest.version);
+  if (!manifestVer || manifestVer !== normalizeVersion(expectedVersion)) {
+    throw new Error(`热更新包版本号不匹配（期望 v${expectedVersion}，包内为 v${manifestVer || '未知'}）。`);
+  }
+
+  const minShell = normalizeVersion(manifest.minShellVersion);
+  if (!minShell) {
+    throw new Error('热更新包缺少 minShellVersion 声明，无法验证兼容性。');
+  }
+  if (compareSemver(minShell, currentShellVersion) > 0) {
+    throw new Error(
+      `该热更新包要求桌面外壳 >= v${minShell}（当前外壳 v${currentShellVersion}），请改用全量安装包升级。`,
+    );
+  }
+
+  const entryRel = manifest.entry || 'server/index.mjs';
+  const clientRel = manifest.clientDir || 'client';
+  const seedRel = manifest.seedDir || 'seed';
+
+  const resolvedStaging = path.resolve(stagingDir);
+  const stagingPrefix = resolvedStaging.endsWith(path.sep) ? resolvedStaging : `${resolvedStaging}${path.sep}`;
+  const assertInside = (rel: string): string => {
+    const full = path.resolve(resolvedStaging, rel);
+    if (full !== resolvedStaging && !full.startsWith(stagingPrefix)) {
+      throw new Error(`热更新包路径越界：${rel}`);
+    }
+    return full;
+  };
+
+  if (!fs.existsSync(assertInside(entryRel))) {
+    throw new Error(`热更新包缺少后端入口 ${entryRel}`);
+  }
+  if (!fs.existsSync(path.join(assertInside(clientRel), 'index.html'))) {
+    throw new Error(`热更新包缺少前端入口 ${clientRel}/index.html`);
+  }
+  if (!fs.existsSync(path.join(assertInside(seedRel), 'software_engineering.json'))) {
+    throw new Error(`热更新包缺少预置题库 ${seedRel}/software_engineering.json`);
+  }
+
+  if (!manifest.files || typeof manifest.files !== 'object' || Array.isArray(manifest.files)) {
+    throw new Error('热更新 manifest.json 缺少文件校验清单。');
+  }
+
+  const requiredKeys = [
+    entryRel.replace(/\\/g, '/'),
+    `${clientRel.replace(/\\/g, '/')}/index.html`,
+    `${seedRel.replace(/\\/g, '/')}/software_engineering.json`,
+  ];
+  for (const reqKey of requiredKeys) {
+    if (!Object.prototype.hasOwnProperty.call(manifest.files, reqKey)) {
+      throw new Error(`热更新校验清单缺少关键文件 ${reqKey}`);
+    }
+  }
+
+  for (const [relPath, meta] of Object.entries(manifest.files)) {
+    const expectedSha = String(meta?.sha256 || '').trim().toUpperCase();
+    const expectedSize = Number(meta?.size);
+    if (!/^[A-F0-9]{64}$/.test(expectedSha) || !Number.isFinite(expectedSize) || expectedSize < 0) {
+      throw new Error(`热更新校验清单字段非法：${relPath}`);
+    }
+    const target = assertInside(relPath);
+    if (!fs.existsSync(target)) {
+      throw new Error(`热更新解压后缺失文件：${relPath}`);
+    }
+    const stat = fs.statSync(target);
+    if (stat.size !== expectedSize) {
+      throw new Error(`热更新文件大小校验失败：${relPath}`);
+    }
+    const actualSha = crypto.createHash('sha256').update(fs.readFileSync(target)).digest('hex').toUpperCase();
+    if (actualSha !== expectedSha) {
+      throw new Error(`热更新文件 SHA256 校验失败：${relPath}`);
+    }
+  }
+
+  return manifest;
+}
+
+function stagePendingHotBundleState(hotUpdateDir: string, version: string): void {
+  const dir = path.resolve(hotUpdateDir);
+  fs.mkdirSync(dir, { recursive: true });
+  const statePath = path.join(dir, 'state.json');
+
+  let state: Record<string, unknown> = {
+    schemaVersion: 1,
+    activeVersion: null,
+    pendingVersion: null,
+    previousActiveVersion: null,
+    bootingVersion: null,
+    bootAttempts: {},
+    failedVersions: {},
+    updatedAt: null,
+  };
+
+  if (fs.existsSync(statePath)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(statePath, 'utf8')) as Record<string, unknown>;
+      state = { ...state, ...parsed };
+    } catch {
+      // reset malformed state
+    }
+  }
+
+  const cleanVer = normalizeVersion(version);
+  const bootAttempts = {
+    ...((state.bootAttempts && typeof state.bootAttempts === 'object' ? state.bootAttempts : {}) as Record<
+      string,
+      number
+    >),
+  };
+  const failedVersions = {
+    ...((state.failedVersions && typeof state.failedVersions === 'object' ? state.failedVersions : {}) as Record<
+      string,
+      unknown
+    >),
+  };
+
+  delete bootAttempts[cleanVer];
+  delete failedVersions[cleanVer];
+
+  const nextState = {
+    ...state,
+    schemaVersion: 1,
+    pendingVersion: cleanVer,
+    bootAttempts,
+    failedVersions,
+    updatedAt: new Date().toISOString(),
+  };
+
+  const tmpPath = `${statePath}.${process.pid}.${Date.now()}.tmp`;
+  fs.writeFileSync(tmpPath, JSON.stringify(nextState, null, 2), 'utf8');
+  fs.renameSync(tmpPath, statePath);
+}
+
 export async function startInAppUpdateDownload(options?: {
   source?: UpdateSourcePreference;
+  mode?: UpdateStrategyMode;
   updateDir?: string;
+  hotUpdateDir?: string;
+  shellVersion?: string;
+  hotUpdateSupported?: boolean;
   fetchImpl?: typeof fetch;
   giteeApiUrl?: string;
   githubApiUrl?: string;
   currentVersion?: string;
   stallTimeoutMs?: number;
   minExeBytes?: number;
+  minBundleBytes?: number;
 }): Promise<UpdateDownloadStatus> {
-  if (
-    activeJobPromise &&
-    (downloadStatus.stage === 'downloading' ||
-      downloadStatus.stage === 'merging' ||
-      downloadStatus.stage === 'verifying')
-  ) {
+  if (activeJobPromise && isJobRunningStage(downloadStatus.stage)) {
     return getUpdateDownloadStatus();
   }
 
+  const runtime = getUpdaterRuntimeMeta();
   const fetchImpl = options?.fetchImpl || defaultFetchImpl;
-  const currentVersion = normalizeVersion(options?.currentVersion || getCurrentAppVersion());
+  const currentVersion = normalizeVersion(options?.currentVersion || runtime.appVersion);
+  const effectiveShellVersion = options?.shellVersion
+    ? normalizeVersion(options.shellVersion)
+    : runtime.shellVersion;
+  const effectiveHotUpdateDir = options?.hotUpdateDir || runtime.hotUpdateDir;
+  const effectiveHotSupported =
+    options?.hotUpdateSupported ?? Boolean(runtime.hotUpdateSupported && effectiveHotUpdateDir);
   const pref: UpdateSourcePreference = options?.source || 'auto';
+  const requestedMode: UpdateStrategyMode = options?.mode || 'auto';
 
   const check = await checkForUpdates({
     preferredSource: pref,
     currentVersion,
+    shellVersion: effectiveShellVersion,
+    hotUpdateSupported: effectiveHotSupported,
     giteeApiUrl: options?.giteeApiUrl,
     githubApiUrl: options?.githubApiUrl,
     fetchImpl,
@@ -764,7 +1231,10 @@ export async function startInAppUpdateDownload(options?: {
     candidates.sort((a, b) => {
       const cmp = compareSemver(b.latestVersion!, a.latestVersion!);
       if (cmp !== 0) return cmp;
-      // Same version: prefer Gitee (faster in China) or whichever has directExeUrl
+      if (requestedMode !== 'full_installer' && a.hotUpdateEligible !== b.hotUpdateEligible) {
+        return a.hotUpdateEligible ? -1 : 1;
+      }
+      // Same version: prefer Gitee (faster in China)
       return a.source === 'gitee' ? -1 : 1;
     });
     targetInfo = candidates[0];
@@ -780,11 +1250,53 @@ export async function startInAppUpdateDownload(options?: {
     return getUpdateDownloadStatus();
   }
 
+  const useHotBundle =
+    requestedMode === 'hot_bundle' ||
+    (requestedMode === 'auto' && Boolean(targetInfo.hotUpdateEligible));
+
+  if (useHotBundle) {
+    if (!targetInfo.hotUpdateEligible || !targetInfo.hotBundle || !effectiveHotUpdateDir || !effectiveShellVersion) {
+      const reasonMap: Record<HotUpdateIneligibleReason, string> = {
+        not_desktop_shell: '当前处于本地工作区/BAT 模式，轻量热更新仅适用于已安装的桌面端外壳。',
+        shell_upgrade_required: `本次更新要求桌面外壳 >= v${targetInfo.hotBundle?.minShellVersion || '?'}（当前 v${effectiveShellVersion || '?'}），需走全量安装包升级。`,
+        missing_bundle: '该发行版未附带轻量热更新业务包，请改用全量安装包更新。',
+        missing_sha256: '该发行版缺少业务包 SHA256 校验值，出于安全考虑已禁止热更新。',
+        missing_min_shell_version: '该发行版缺少 minShellVersion 兼容性声明，请改用全量安装包更新。',
+      };
+      const reasonMsg = targetInfo.hotUpdateIneligibleReason
+        ? reasonMap[targetInfo.hotUpdateIneligibleReason]
+        : '当前不满足轻量业务热更新条件，请改用全量安装包升级。';
+      downloadStatus = {
+        ...createIdleStatus(),
+        stage: 'error',
+        updateType: 'hot_bundle',
+        source: targetInfo.source,
+        version: targetInfo.latestVersion,
+        error: reasonMsg,
+        finishedAt: new Date().toISOString(),
+      };
+      return getUpdateDownloadStatus();
+    }
+
+    return startHotBundleUpdateJob({
+      targetInfo,
+      hotBundle: targetInfo.hotBundle,
+      hotUpdateDir: effectiveHotUpdateDir,
+      shellVersion: effectiveShellVersion,
+      currentVersion,
+      fetchImpl,
+      stallTimeoutMs: options?.stallTimeoutMs ?? 30000,
+      minBundleBytes: options?.minBundleBytes ?? 512,
+    });
+  }
+
+  // Fallback / Explicit Full Installer (.exe or Gitee split parts)
   const plan = resolveInstallablePlan(targetInfo.assets);
   if (!plan) {
     downloadStatus = {
       ...createIdleStatus(),
       stage: 'error',
+      updateType: 'full_installer',
       source: targetInfo.source,
       version: targetInfo.latestVersion,
       error: '该发行版未包含可自动下载的安装包附件，请手动前往发行版页面下载。',
@@ -811,6 +1323,7 @@ export async function startInAppUpdateDownload(options?: {
         const size = fs.statSync(finalExePath).size;
         downloadStatus = {
           stage: 'ready',
+          updateType: 'full_installer',
           source: targetInfo.source,
           version: targetInfo.latestVersion,
           fileName: safeFileName,
@@ -841,6 +1354,7 @@ export async function startInAppUpdateDownload(options?: {
   const startedMs = Date.now();
   downloadStatus = {
     stage: 'downloading',
+    updateType: 'full_installer',
     source: targetInfo.source,
     version: targetInfo.latestVersion,
     fileName: safeFileName,
@@ -853,7 +1367,7 @@ export async function startInAppUpdateDownload(options?: {
     expectedSha256,
     message:
       plan.mode === 'split_parts'
-        ? `正在从 ${targetInfo.source === 'gitee' ? 'Gitee' : 'GitHub'} 下载分卷 1 / ${plan.assets.length}...`
+        ? `正在从 ${targetInfo.source === 'gitee' ? 'Gitee' : 'GitHub'} 下载全量分卷 1 / ${plan.assets.length}...`
         : `正在从 ${targetInfo.source === 'gitee' ? 'Gitee' : 'GitHub'} 下载完整安装包...`,
     startedAt: new Date(startedMs).toISOString(),
   };
@@ -874,7 +1388,6 @@ export async function startInAppUpdateDownload(options?: {
         if (totalBytes && totalBytes > 0) {
           percent = Math.min(99, Math.round((cumulativeDownloaded / totalBytes) * 100));
         } else if (plan.assets.length > 1) {
-          // Estimate progress across parts when Content-Length is omitted
           const completedParts = Math.max(0, downloadStatus.currentPart - 1);
           percent = Math.min(95, Math.round((completedParts / plan.assets.length) * 100));
         }
@@ -936,7 +1449,6 @@ export async function startInAppUpdateDownload(options?: {
           finishedAt: new Date().toISOString(),
         };
       } else {
-        // Download each split part sequentially
         for (let i = 0; i < plan.assets.length; i++) {
           if (controller.signal.aborted) throw new Error('ABORTED');
           const asset = plan.assets[i];
@@ -968,7 +1480,6 @@ export async function startInAppUpdateDownload(options?: {
           updateProgress();
         }
 
-        // Merge parts sequentially into tmpExePath while computing SHA256
         downloadStatus = {
           ...downloadStatus,
           stage: 'merging',
@@ -1070,6 +1581,208 @@ export async function startInAppUpdateDownload(options?: {
   return getUpdateDownloadStatus();
 }
 
+function startHotBundleUpdateJob(params: {
+  targetInfo: SourceReleaseInfo;
+  hotBundle: HotBundleMeta;
+  hotUpdateDir: string;
+  shellVersion: string;
+  currentVersion: string;
+  fetchImpl: typeof fetch;
+  stallTimeoutMs: number;
+  minBundleBytes: number;
+}): UpdateDownloadStatus {
+  const { targetInfo, hotBundle, hotUpdateDir, shellVersion, currentVersion, fetchImpl, stallTimeoutMs, minBundleBytes } =
+    params;
+  const targetVersion = normalizeVersion(targetInfo.latestVersion || '');
+  const expectedSha256 = hotBundle.expectedSha256!.toUpperCase();
+  const safeZipName = path.basename(hotBundle.fileName);
+
+  const downloadsDir = path.join(path.resolve(hotUpdateDir), 'downloads');
+  const stagingRoot = path.join(path.resolve(hotUpdateDir), 'staging');
+  const bundlesRoot = path.join(path.resolve(hotUpdateDir), 'bundles');
+  fs.mkdirSync(downloadsDir, { recursive: true });
+  fs.mkdirSync(stagingRoot, { recursive: true });
+  fs.mkdirSync(bundlesRoot, { recursive: true });
+
+  const tmpZipPath = path.join(downloadsDir, `${safeZipName}.${Date.now()}.downloading`);
+  const stagingDir = path.join(stagingRoot, `${targetVersion}-${Date.now()}`);
+  const finalBundleDir = path.join(bundlesRoot, targetVersion);
+
+  const controller = new AbortController();
+  activeAbortController = controller;
+
+  const startedMs = Date.now();
+  const sourceLabel = targetInfo.source === 'gitee' ? 'Gitee' : 'GitHub';
+
+  downloadStatus = {
+    stage: 'downloading',
+    updateType: 'hot_bundle',
+    source: targetInfo.source,
+    version: targetVersion,
+    minShellVersion: hotBundle.minShellVersion,
+    fileName: safeZipName,
+    totalParts: 1,
+    currentPart: 1,
+    downloadedBytes: 0,
+    totalBytes: hotBundle.sizeBytes ?? null,
+    percent: 0,
+    speedBytesPerSec: 0,
+    expectedSha256,
+    message: `正在从 ${sourceLabel} 下载轻量业务更新包（免重装）...`,
+    startedAt: new Date(startedMs).toISOString(),
+  };
+
+  const runJob = async (): Promise<UpdateDownloadStatus> => {
+    try {
+      let downloaded = 0;
+      let totalBytes: number | null = hotBundle.sizeBytes ?? null;
+      const hash = crypto.createHash('sha256');
+
+      await streamUrlToFile(hotBundle.downloadUrl, tmpZipPath, {
+        signal: controller.signal,
+        fetchImpl,
+        userAgent: `ExamStudio/${currentVersion}`,
+        stallTimeoutMs,
+        onHeaders: (cl) => {
+          if (cl && cl > 0) totalBytes = cl;
+          downloadStatus = { ...downloadStatus, totalBytes };
+        },
+        onChunk: (chunk) => {
+          hash.update(chunk);
+          downloaded += chunk.byteLength;
+          const elapsedSec = Math.max(0.2, (Date.now() - startedMs) / 1000);
+          const speed = Math.round(downloaded / elapsedSec);
+          const percent = totalBytes && totalBytes > 0 ? Math.min(92, Math.round((downloaded / totalBytes) * 92)) : null;
+          downloadStatus = {
+            ...downloadStatus,
+            downloadedBytes: downloaded,
+            totalBytes,
+            percent,
+            speedBytesPerSec: speed,
+          };
+        },
+      });
+
+      downloadStatus = {
+        ...downloadStatus,
+        stage: 'verifying',
+        percent: 94,
+        speedBytesPerSec: 0,
+        message: '下载完成，正在校验业务包 SHA256 完整性...',
+      };
+
+      const stat = fs.statSync(tmpZipPath);
+      if (stat.size < minBundleBytes) {
+        throw new Error(`下载的业务更新包体积异常（仅 ${stat.size} 字节），请重新尝试。`);
+      }
+
+      // Check PKZIP magic bytes ('PK\x03\x04')
+      const fd = fs.openSync(tmpZipPath, 'r');
+      try {
+        const header = Buffer.alloc(4);
+        fs.readSync(fd, header, 0, 4, 0);
+        if (header[0] !== 0x50 || header[1] !== 0x4b || header[2] !== 0x03 || header[3] !== 0x04) {
+          throw new Error('下载的文件不是有效的 ZIP 业务更新包（文件头校验失败）。');
+        }
+      } finally {
+        fs.closeSync(fd);
+      }
+
+      const actualSha256 = hash.digest('hex').toUpperCase();
+      if (actualSha256 !== expectedSha256) {
+        throw new Error(
+          `业务更新包 SHA256 校验不一致（期望 ${expectedSha256.slice(0, 12)}...，实际 ${actualSha256.slice(0, 12)}...），已自动清理损坏文件。`,
+        );
+      }
+
+      if (controller.signal.aborted) throw new Error('ABORTED');
+
+      downloadStatus = {
+        ...downloadStatus,
+        stage: 'extracting',
+        percent: 97,
+        message: 'SHA256 校验通过，正在安全解压并校验包内文件...',
+      };
+
+      extractZipToDirectory(tmpZipPath, stagingDir);
+      const manifest = validateExtractedHotBundle(stagingDir, targetVersion, shellVersion);
+
+      if (controller.signal.aborted) throw new Error('ABORTED');
+
+      // Atomically swap stagingDir -> finalBundleDir
+      let backupOldDir: string | null = null;
+      if (fs.existsSync(finalBundleDir)) {
+        backupOldDir = `${finalBundleDir}.old.${Date.now()}`;
+        fs.renameSync(finalBundleDir, backupOldDir);
+      }
+      try {
+        fs.renameSync(stagingDir, finalBundleDir);
+      } catch (err) {
+        if (backupOldDir && fs.existsSync(backupOldDir) && !fs.existsSync(finalBundleDir)) {
+          try {
+            fs.renameSync(backupOldDir, finalBundleDir);
+          } catch {
+            // ignore restore error
+          }
+        }
+        throw err;
+      }
+      if (backupOldDir) safeRmDir(backupOldDir);
+
+      stagePendingHotBundleState(hotUpdateDir, manifest.version);
+      safeUnlink(tmpZipPath);
+
+      downloadStatus = {
+        ...downloadStatus,
+        stage: 'ready',
+        updateType: 'hot_bundle',
+        bundleDir: finalBundleDir,
+        minShellVersion: normalizeVersion(manifest.minShellVersion),
+        downloadedBytes: stat.size,
+        totalBytes: stat.size,
+        percent: 100,
+        speedBytesPerSec: 0,
+        actualSha256,
+        sha256Verified: true,
+        message: `轻量业务更新包 v${manifest.version} 已校验并解压就绪，重启软件即可生效！`,
+        finishedAt: new Date().toISOString(),
+      };
+
+      return getUpdateDownloadStatus();
+    } catch (err) {
+      safeUnlink(tmpZipPath);
+      safeRmDir(stagingDir);
+
+      if (controller.signal.aborted || (err as Error)?.name === 'AbortError' || (err as Error)?.message === 'ABORTED') {
+        downloadStatus = {
+          ...downloadStatus,
+          stage: 'cancelled',
+          speedBytesPerSec: 0,
+          message: '已取消下载更新。',
+          finishedAt: new Date().toISOString(),
+        };
+      } else {
+        downloadStatus = {
+          ...downloadStatus,
+          stage: 'error',
+          speedBytesPerSec: 0,
+          error: (err as Error)?.message || '轻量业务包热更新失败，请重试或改用全量安装包。',
+          finishedAt: new Date().toISOString(),
+        };
+      }
+      return getUpdateDownloadStatus();
+    } finally {
+      if (activeAbortController === controller) {
+        activeAbortController = null;
+      }
+      activeJobPromise = null;
+    }
+  };
+
+  activeJobPromise = runJob();
+  return getUpdateDownloadStatus();
+}
+
 export function waitForActiveDownloadJob(): Promise<UpdateDownloadStatus> | null {
   return activeJobPromise;
 }
@@ -1123,8 +1836,50 @@ async function finalizeAndVerifyExe(
 
 export function launchDownloadedInstaller(options?: {
   onBeforeQuit?: (installerPath: string) => void;
-}): { ok: boolean; installerPath?: string; error?: string; willQuit?: boolean } {
-  if (downloadStatus.stage !== 'ready' || !downloadStatus.installerPath) {
+  onApplyHotUpdate?: (bundleDir: string, version: string) => void;
+}): {
+  ok: boolean;
+  mode?: 'hot_bundle' | 'full_installer';
+  installerPath?: string;
+  bundleDir?: string;
+  error?: string;
+  willQuit?: boolean;
+  willRestart?: boolean;
+} {
+  if (downloadStatus.stage !== 'ready') {
+    return { ok: false, error: '当前没有已下载就绪的更新包，请先点击下载更新。' };
+  }
+
+  if (downloadStatus.updateType === 'hot_bundle') {
+    const bundleDir = downloadStatus.bundleDir ? path.resolve(downloadStatus.bundleDir) : '';
+    const version = downloadStatus.version || '';
+    if (!bundleDir || !fs.existsSync(path.join(bundleDir, 'manifest.json'))) {
+      return { ok: false, error: '已解压的业务更新包不存在或已被清理，请重新下载。' };
+    }
+    if (!options?.onApplyHotUpdate) {
+      return { ok: false, error: '当前运行环境不支持自动重启热更新，请手动重启桌面客户端。' };
+    }
+
+    downloadStatus = {
+      ...downloadStatus,
+      stage: 'restarting',
+      message: `正在安全重启桌面端以启用 v${version} 业务包...`,
+    };
+
+    setTimeout(() => {
+      options.onApplyHotUpdate?.(bundleDir, version);
+    }, 350);
+
+    return {
+      ok: true,
+      mode: 'hot_bundle',
+      bundleDir,
+      willQuit: true,
+      willRestart: true,
+    };
+  }
+
+  if (!downloadStatus.installerPath) {
     return { ok: false, error: '当前没有已下载完成的安装包，请先点击下载更新。' };
   }
 
@@ -1155,8 +1910,10 @@ export function launchDownloadedInstaller(options?: {
 
     return {
       ok: true,
+      mode: 'full_installer',
       installerPath,
       willQuit: Boolean(options?.onBeforeQuit),
+      willRestart: false,
     };
   } catch (err) {
     return {
