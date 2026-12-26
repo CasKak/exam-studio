@@ -16,6 +16,8 @@ export default defineConfig({
     include: [
       'server/src/__tests__/**/*.test.ts',
       'client/src/**/__tests__/**/*.test.ts',
+      'shared/**/__tests__/**/*.test.ts',
+      'electron/**/__tests__/**/*.test.ts',
     ],
     testTimeout: 15000,
   },

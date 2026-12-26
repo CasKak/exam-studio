@@ -24,7 +24,7 @@ function readShellPackageMeta() {
         : version;
     return { version, minShellVersion };
   } catch {
-    const fallback = app.getVersion() || '1.1.1';
+    const fallback = app.getVersion() || '1.1.2';
     return { version: fallback, minShellVersion: fallback };
   }
 }

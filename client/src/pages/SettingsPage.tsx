@@ -8,6 +8,7 @@ import {
   DownloadSimple,
   FloppyDisk,
   GearSix,
+  Lightning,
   Moon,
   Play,
   ShieldCheck,
@@ -19,10 +20,12 @@ import {
 } from '@phosphor-icons/react';
 import type {
   AppSettings,
+  HotUpdateIneligibleReason,
   UpdateCheckResult,
   UpdateDownloadStatus,
   UpdateSource,
   UpdateSourcePreference,
+  UpdateStrategyMode,
 } from '@shared/types';
 import { api } from '../api/client';
 import { useApp } from '../context/AppContext';
@@ -36,12 +39,37 @@ function formatBytes(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
+function describeHotIneligibleReason(
+  reason: HotUpdateIneligibleReason | undefined,
+  minShellVersion?: string,
+  currentShellVersion?: string,
+): string | null {
+  switch (reason) {
+    case 'shell_upgrade_required':
+      return `此版本需要更新桌面端外壳（要求 >= v${minShellVersion || '新版'}，当前外壳 v${currentShellVersion || '旧版'}），因此需通过全量安装包覆盖升级（保留原有题库与记录）。`;
+    case 'not_desktop_shell':
+      return '当前处于网页/本地工作区模式，轻量热更新仅适用于已安装的桌面端外壳；您仍可下载全量安装包或手动拉取代码更新。';
+    case 'missing_bundle':
+      return '该发行版暂未附带轻量热更新业务包，已自动为您切换为全量安装包一键下载升级。';
+    case 'missing_sha256':
+      return '该发行版缺少业务包 SHA256 校验值，出于安全策略已切换为全量安装包升级。';
+    case 'missing_min_shell_version':
+      return '该发行版缺少外壳版本兼容性声明，已自动切换为全量安装包升级。';
+    default:
+      return null;
+  }
+}
+
 export const SettingsPage: React.FC = () => {
   const {
     settings,
     dataDir,
     dbPath,
     appVersion,
+    shellVersion,
+    runtimeMode,
+    bundleSource,
+    fallbackNotice,
     giteeRepoUrl,
     githubRepoUrl,
     updateSettings,
@@ -65,26 +93,35 @@ export const SettingsPage: React.FC = () => {
   const isDownloadActive =
     downloadStatus?.stage === 'downloading' ||
     downloadStatus?.stage === 'merging' ||
-    downloadStatus?.stage === 'verifying';
+    downloadStatus?.stage === 'verifying' ||
+    downloadStatus?.stage === 'extracting';
+
+  const isRestarting = downloadStatus?.stage === 'restarting';
+  const isHotReady =
+    downloadStatus?.stage === 'ready' && downloadStatus?.updateType === 'hot_bundle';
 
   const handleInstallNow = useCallback(async () => {
     setLaunchingInstall(true);
     try {
       const res = await api.installDownloadedUpdate();
       if (res.ok) {
-        notify(
-          res.willQuit
-            ? '已启动新版安装向导，当前程序即将自动关闭以完成覆盖升级...'
-            : '已启动新版安装向导，请按向导完成安装。',
-          'success',
-        );
+        if (res.mode === 'hot_bundle' || res.willRestart) {
+          notify('正在安全重启桌面端以启用新版业务包...', 'success');
+        } else {
+          notify(
+            res.willQuit
+              ? '已启动新版安装向导，当前程序即将自动关闭以完成覆盖升级...'
+              : '已启动新版安装向导，请按向导完成安装。',
+            'success',
+          );
+        }
         const st = await api.getUpdateDownloadStatus().catch(() => null);
         if (st?.status) setDownloadStatus(st.status);
       } else {
-        notify(res.error || '启动安装程序失败', 'error');
+        notify(res.error || '启动更新失败', 'error');
       }
     } catch (err) {
-      notify(`启动安装程序失败：${(err as Error).message}`, 'error');
+      notify(`启动更新失败：${(err as Error).message}`, 'error');
     } finally {
       setLaunchingInstall(false);
     }
@@ -109,7 +146,12 @@ export const SettingsPage: React.FC = () => {
         .then((res) => {
           setDownloadStatus(res.status);
           if (res.status.stage === 'ready') {
-            notify('新版安装包已下载并校验完成！', 'success');
+            notify(
+              res.status.updateType === 'hot_bundle'
+                ? '轻量业务更新包已校验并解压就绪！'
+                : '新版安装包已下载并校验完成！',
+              'success',
+            );
             if (autoInstallAfterDownload && !autoLaunchTriggeredRef.current) {
               autoLaunchTriggeredRef.current = true;
               handleInstallNow();
@@ -123,21 +165,34 @@ export const SettingsPage: React.FC = () => {
     return () => window.clearInterval(timer);
   }, [isDownloadActive, autoInstallAfterDownload, handleInstallNow, notify]);
 
-  const handleStartInAppDownload = async (source: UpdateSource | 'auto') => {
+  const handleStartInAppDownload = async (
+    source: UpdateSource | 'auto',
+    mode: UpdateStrategyMode = 'auto',
+  ) => {
     autoLaunchTriggeredRef.current = false;
     try {
-      const res = await api.startUpdateDownload(source);
+      const res = await api.startUpdateDownload(source, mode);
       setDownloadStatus(res.status);
       if (res.status.stage === 'error') {
         notify(res.status.error || '无法开始下载更新', 'error');
       } else if (res.status.stage === 'ready') {
-        notify('检测到本地已有校验通过的安装包！', 'success');
+        notify(
+          res.status.updateType === 'hot_bundle'
+            ? '轻量业务更新包已就绪，可立即重启启用新版！'
+            : '检测到本地已有校验通过的安装包！',
+          'success',
+        );
         if (autoInstallAfterDownload) {
           autoLaunchTriggeredRef.current = true;
           await handleInstallNow();
         }
       } else {
-        notify('已开始在软件内自动下载更新...', 'info');
+        notify(
+          res.status.updateType === 'hot_bundle'
+            ? '已开始下载轻量热更新业务包（免重装）...'
+            : '已开始在软件内自动下载全量安装包...',
+          'info',
+        );
       }
     } catch (err) {
       notify(`启动下载失败：${(err as Error).message}`, 'error');
@@ -210,7 +265,12 @@ export const SettingsPage: React.FC = () => {
         notify(res.error || '检查更新失败，请检查网络连接', 'error');
       } else if (res.hasUpdate) {
         const srcLabel = res.source === 'github' ? 'GitHub' : 'Gitee';
-        notify(`检测到新版本 v${res.latestVersion}（来源：${srcLabel}），支持覆盖安装升级`, 'info');
+        notify(
+          res.recommendedStrategy === 'hot_bundle'
+            ? `检测到新版本 v${res.latestVersion}（来源：${srcLabel}），支持免重装轻量热更新`
+            : `检测到新版本 v${res.latestVersion}（来源：${srcLabel}），支持覆盖安装升级`,
+          'info',
+        );
       } else {
         notify(`当前已是最新版本 v${res.currentVersion}`, 'success');
       }
@@ -476,18 +536,85 @@ export const SettingsPage: React.FC = () => {
       </section>
       {/* Software Version & Check for Updates */}
       <section id="updates" className="surface-card space-y-4 p-5">
+        {fallbackNotice && (
+          <div
+            className="flex items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-xs"
+            style={{
+              backgroundColor: 'var(--warning-soft)',
+              borderColor: 'var(--warning)',
+              color: 'var(--text-primary)',
+            }}
+          >
+            <WarningCircle
+              size={17}
+              weight="fill"
+              style={{ color: 'var(--warning)', flexShrink: 0, marginTop: 1 }}
+            />
+            <div className="space-y-0.5">
+              <div className="font-semibold">热更新安全回退保护已触发</div>
+              <div style={{ color: 'var(--text-secondary)' }}>{fallbackNotice}</div>
+            </div>
+          </div>
+        )}
+
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2">
-            <CloudArrowDown size={19} weight="duotone" style={{ color: 'var(--accent)' }} />
-            <div>
+          <div className="flex items-start gap-2.5">
+            <CloudArrowDown
+              size={20}
+              weight="duotone"
+              style={{ color: 'var(--accent)', flexShrink: 0, marginTop: 2 }}
+            />
+            <div className="space-y-1">
               <h2 className="m-0 text-sm font-bold">软件版本与检查更新</h2>
-              <p className="mt-0.5 m-0 text-xs" style={{ color: 'var(--text-secondary)' }}>
-                当前运行版本：
-                <code className="ml-1 rounded px-1.5 py-0.5 font-mono font-semibold" style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--accent)' }}>
-                  v{appVersion || '1.0.2'}
+              <div
+                className="flex flex-wrap items-center gap-1.5 text-xs"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                <span>当前业务版本：</span>
+                <code
+                  className="rounded px-1.5 py-0.5 font-mono font-semibold"
+                  style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--accent)' }}
+                >
+                  v{appVersion || '1.1.2'}
                 </code>
-                <span className="ml-2">支持新版安装包直接覆盖安装，保留您的题库与做题记录。</span>
-              </p>
+
+                {runtimeMode === 'desktop' && (
+                  <>
+                    {shellVersion && (
+                      <span
+                        className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[11px]"
+                        style={{
+                          backgroundColor: 'var(--bg-subtle)',
+                          color: 'var(--text-secondary)',
+                        }}
+                      >
+                        外壳 v{shellVersion}
+                      </span>
+                    )}
+                    <span
+                      className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium"
+                      style={
+                        bundleSource === 'hot_bundle'
+                          ? { backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }
+                          : { backgroundColor: 'var(--bg-subtle)', color: 'var(--text-secondary)' }
+                      }
+                    >
+                      {bundleSource === 'hot_bundle' ? (
+                        <>
+                          <Lightning size={12} weight="fill" />
+                          热更新业务包
+                        </>
+                      ) : (
+                        '内置版本'
+                      )}
+                    </span>
+                  </>
+                )}
+
+                <span className="ml-1">
+                  桌面端兼容版本支持 1–2 MB 轻量热更新免重装，亦支持全量安装包覆盖升级。
+                </span>
+              </div>
             </div>
           </div>
 
@@ -525,7 +652,7 @@ export const SettingsPage: React.FC = () => {
                 className="btn-secondary no-underline py-1 px-2.5 text-xs"
               >
                 <ArrowSquareOut size={14} />
-                GitHub 发行版（完整单文件）
+                GitHub 发行版（完整单文件 + 轻量包）
               </a>
             )}
             {giteeRepoUrl && (
@@ -536,8 +663,96 @@ export const SettingsPage: React.FC = () => {
                 className="btn-secondary no-underline py-1 px-2.5 text-xs"
               >
                 <ArrowSquareOut size={14} />
-                Gitee 发行版（国内分卷）
+                Gitee 发行版（国内分卷 + 轻量包）
               </a>
+            )}
+          </div>
+        )}
+
+        {/* Active / Ready / Restarting / Error progress card (persists even before re-checking) */}
+        {downloadStatus && downloadStatus.stage !== 'idle' && !updateInfo?.hasUpdate && (
+          <div
+            className="rounded-xl border p-3.5 text-xs space-y-2.5"
+            style={{
+              backgroundColor: 'var(--bg-surface)',
+              borderColor:
+                downloadStatus.stage === 'error'
+                  ? 'var(--danger)'
+                  : downloadStatus.stage === 'ready' ||
+                      downloadStatus.stage === 'installing' ||
+                      downloadStatus.stage === 'restarting'
+                    ? 'var(--success)'
+                    : 'var(--border-default)',
+            }}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 font-semibold">
+                {downloadStatus.stage === 'ready' || downloadStatus.stage === 'installing' ? (
+                  <ShieldCheck size={16} weight="fill" style={{ color: 'var(--success)' }} />
+                ) : downloadStatus.stage === 'error' ? (
+                  <WarningCircle size={16} weight="fill" style={{ color: 'var(--danger)' }} />
+                ) : (
+                  <ArrowsClockwise
+                    size={15}
+                    className={isDownloadActive || isRestarting ? 'animate-spin' : ''}
+                    style={{ color: isRestarting ? 'var(--success)' : 'var(--accent)' }}
+                  />
+                )}
+                <span>
+                  {downloadStatus.stage === 'error'
+                    ? '更新下载失败'
+                    : downloadStatus.stage === 'extracting'
+                      ? downloadStatus.message || '正在校验并解压业务包...'
+                      : downloadStatus.stage === 'restarting'
+                        ? downloadStatus.message || '正在安全重启桌面端启用新版...'
+                        : downloadStatus.message || '正在处理更新...'}
+                </span>
+              </div>
+
+              {isDownloadActive && (
+                <button
+                  type="button"
+                  onClick={handleCancelDownload}
+                  className="btn-ghost py-1 px-2 text-[11px]"
+                  style={{ color: 'var(--danger)' }}
+                >
+                  <X size={13} />
+                  取消
+                </button>
+              )}
+            </div>
+
+            {downloadStatus.stage === 'error' && downloadStatus.error && (
+              <div className="text-[11px]" style={{ color: 'var(--danger)' }}>
+                {downloadStatus.error}
+              </div>
+            )}
+
+            {downloadStatus.stage === 'ready' && (
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <span className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                  {downloadStatus.sha256Verified
+                    ? `SHA256 校验通过（${downloadStatus.actualSha256?.slice(0, 12)}...）`
+                    : isHotReady
+                      ? '业务更新包已就绪'
+                      : '安装包已就绪'}
+                </span>
+                <button
+                  type="button"
+                  disabled={launchingInstall}
+                  onClick={handleInstallNow}
+                  className="btn-primary py-1.5 px-3 text-xs"
+                >
+                  {isHotReady ? <Lightning size={14} weight="fill" /> : <Play size={14} weight="fill" />}
+                  {launchingInstall
+                    ? isHotReady
+                      ? '正在重启启用新版...'
+                      : '正在启动安装向导...'
+                    : isHotReady
+                      ? '立即重启启用新版'
+                      : '立即启动安装向导'}
+                </button>
+              </div>
             )}
           </div>
         )}
@@ -592,6 +807,15 @@ export const SettingsPage: React.FC = () => {
                         最高版本来源：{updateInfo.source === 'github' ? 'GitHub' : 'Gitee'}
                       </span>
                     )}
+                    {updateInfo.recommendedStrategy === 'hot_bundle' && (
+                      <span
+                        className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold"
+                        style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--accent)' }}
+                      >
+                        <Lightning size={12} weight="fill" />
+                        推荐轻量热更新
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -614,43 +838,128 @@ export const SettingsPage: React.FC = () => {
                 )}
 
                 {/* One-click In-App Auto-Update Banner */}
-                <div
-                  className="flex flex-col gap-3 rounded-lg border p-3.5 sm:flex-row sm:items-center sm:justify-between"
-                  style={{
-                    backgroundColor: 'var(--bg-surface)',
-                    borderColor: 'var(--accent)',
-                  }}
-                >
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-1.5 text-xs font-bold">
-                      <DownloadSimple size={15} weight="bold" style={{ color: 'var(--accent)' }} />
-                      软件内一键自动更新（免打开网页、自动合并分卷并校验 SHA256）
+                {(() => {
+                  const isHotRecommended = updateInfo.recommendedStrategy === 'hot_bundle';
+                  const hotSizeText = updateInfo.hotBundle?.sizeBytes
+                    ? formatBytes(updateInfo.hotBundle.sizeBytes)
+                    : '1–2 MB';
+                  const ineligibleMsg = !isHotRecommended
+                    ? describeHotIneligibleReason(
+                        updateInfo.hotUpdateIneligibleReason,
+                        updateInfo.hotBundle?.minShellVersion,
+                        updateInfo.shellVersion || shellVersion,
+                      )
+                    : null;
+
+                  return (
+                    <div
+                      className="flex flex-col gap-3 rounded-lg border p-3.5"
+                      style={{
+                        backgroundColor: 'var(--bg-surface)',
+                        borderColor: 'var(--accent)',
+                      }}
+                    >
+                      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-1.5 text-xs font-bold">
+                            {isHotRecommended ? (
+                              <Lightning size={15} weight="fill" style={{ color: 'var(--accent)' }} />
+                            ) : (
+                              <DownloadSimple size={15} weight="bold" style={{ color: 'var(--accent)' }} />
+                            )}
+                            {isHotRecommended
+                              ? '轻量业务热更新（仅更新业务代码与题库，免重装 110 MB 安装包）'
+                              : '软件内一键自动更新（免打开网页、自动合并分卷并校验 SHA256）'}
+                          </div>
+                          <label
+                            className="inline-flex cursor-pointer items-center gap-1.5 text-[11px]"
+                            style={{ color: 'var(--text-secondary)' }}
+                          >
+                            <input
+                              type="checkbox"
+                              checked={autoInstallAfterDownload}
+                              onChange={(e) => setAutoInstallAfterDownload(e.target.checked)}
+                              className="h-3.5 w-3.5 accent-[var(--accent)]"
+                            />
+                            {isHotRecommended
+                              ? '校验解压后自动重启软件启用新版'
+                              : '下载并校验通过后自动启动安装向导（软件将自动关闭以完成覆盖升级）'}
+                          </label>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2 shrink-0">
+                          <button
+                            type="button"
+                            disabled={isDownloadActive || launchingInstall || isRestarting}
+                            onClick={() =>
+                              handleStartInAppDownload(
+                                updateInfo.source || 'auto',
+                                isHotRecommended ? 'hot_bundle' : 'full_installer',
+                              )
+                            }
+                            className="btn-primary py-2 px-3.5 text-xs"
+                          >
+                            {isHotRecommended ? (
+                              <Lightning size={15} weight="fill" />
+                            ) : (
+                              <DownloadSimple size={15} weight="bold" />
+                            )}
+                            {isRestarting
+                              ? '正在重启启用新版...'
+                              : isDownloadActive
+                                ? '正在自动更新中...'
+                                : isHotRecommended
+                                  ? `一键轻量热更新 v${updateInfo.latestVersion}（免重装，约 ${hotSizeText}）`
+                                  : `一键下载并安装 v${updateInfo.latestVersion}`}
+                          </button>
+
+                          {isHotRecommended && (
+                            <button
+                              type="button"
+                              disabled={isDownloadActive || launchingInstall || isRestarting}
+                              onClick={() =>
+                                handleStartInAppDownload(updateInfo.source || 'auto', 'full_installer')
+                              }
+                              className="btn-secondary py-2 px-3 text-xs"
+                            >
+                              <DownloadSimple size={14} />
+                              改用全量安装包覆盖升级
+                            </button>
+                          )}
+                        </div>
+                      </div>
+
+                      {ineligibleMsg && (
+                        <div
+                          className="flex items-start gap-2 rounded-lg px-3 py-2 text-[11px]"
+                          style={{
+                            backgroundColor:
+                              updateInfo.hotUpdateIneligibleReason === 'shell_upgrade_required'
+                                ? 'var(--warning-soft)'
+                                : 'var(--bg-subtle)',
+                            color: 'var(--text-secondary)',
+                          }}
+                        >
+                          <WarningCircle
+                            size={14}
+                            weight="fill"
+                            style={{
+                              color:
+                                updateInfo.hotUpdateIneligibleReason === 'shell_upgrade_required'
+                                  ? 'var(--warning)'
+                                  : 'var(--text-muted)',
+                              flexShrink: 0,
+                              marginTop: 1,
+                            }}
+                          />
+                          <span>{ineligibleMsg}</span>
+                        </div>
+                      )}
                     </div>
-                    <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-                      <input
-                        type="checkbox"
-                        checked={autoInstallAfterDownload}
-                        onChange={(e) => setAutoInstallAfterDownload(e.target.checked)}
-                        className="h-3.5 w-3.5 accent-[var(--accent)]"
-                      />
-                      下载并校验通过后自动启动安装向导（软件将自动关闭以完成覆盖升级）
-                    </label>
-                  </div>
+                  );
+                })()}
 
-                  <button
-                    type="button"
-                    disabled={isDownloadActive || launchingInstall}
-                    onClick={() => handleStartInAppDownload(updateInfo.source || 'auto')}
-                    className="btn-primary py-2 px-3.5 text-xs shrink-0"
-                  >
-                    <DownloadSimple size={15} weight="bold" />
-                    {isDownloadActive
-                      ? '正在自动更新中...'
-                      : `一键下载并安装 v${updateInfo.latestVersion}`}
-                  </button>
-                </div>
-
-                {/* Live Download / Merge / Verify Progress Card */}
+                {/* Live Download / Merge / Verify / Extract / Restart Progress Card */}
                 {downloadStatus && downloadStatus.stage !== 'idle' && (
                   <div
                     className="rounded-lg border p-3.5 space-y-2.5"
@@ -659,7 +968,9 @@ export const SettingsPage: React.FC = () => {
                       borderColor:
                         downloadStatus.stage === 'error'
                           ? 'var(--danger)'
-                          : downloadStatus.stage === 'ready' || downloadStatus.stage === 'installing'
+                          : downloadStatus.stage === 'ready' ||
+                              downloadStatus.stage === 'installing' ||
+                              downloadStatus.stage === 'restarting'
                             ? 'var(--success)'
                             : 'var(--border-default)',
                     }}
@@ -673,14 +984,18 @@ export const SettingsPage: React.FC = () => {
                         ) : (
                           <ArrowsClockwise
                             size={15}
-                            className={isDownloadActive ? 'animate-spin' : ''}
-                            style={{ color: 'var(--accent)' }}
+                            className={isDownloadActive || isRestarting ? 'animate-spin' : ''}
+                            style={{ color: isRestarting ? 'var(--success)' : 'var(--accent)' }}
                           />
                         )}
                         <span>
                           {downloadStatus.stage === 'error'
                             ? '更新下载失败'
-                            : downloadStatus.message || '正在处理更新...'}
+                            : downloadStatus.stage === 'extracting'
+                              ? downloadStatus.message || '正在校验并解压业务包...'
+                              : downloadStatus.stage === 'restarting'
+                                ? downloadStatus.message || '正在安全重启桌面端启用新版...'
+                                : downloadStatus.message || '正在处理更新...'}
                         </span>
                       </div>
 
@@ -697,7 +1012,7 @@ export const SettingsPage: React.FC = () => {
                       )}
                     </div>
 
-                    {(isDownloadActive || downloadStatus.stage === 'ready') && (
+                    {(isDownloadActive || downloadStatus.stage === 'ready' || isRestarting) && (
                       <>
                         <div
                           className="h-2 w-full overflow-hidden rounded-full"
@@ -706,18 +1021,27 @@ export const SettingsPage: React.FC = () => {
                           <div
                             className="h-full rounded-full transition-all duration-300"
                             style={{
-                              width: `${downloadStatus.percent ?? 15}%`,
+                              width: `${isRestarting ? 100 : (downloadStatus.percent ?? 15)}%`,
                               backgroundColor:
-                                downloadStatus.stage === 'ready' ? 'var(--success)' : 'var(--accent-solid)',
+                                downloadStatus.stage === 'ready' || isRestarting
+                                  ? 'var(--success)'
+                                  : 'var(--accent-solid)',
                             }}
                           />
                         </div>
-                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                        <div
+                          className="flex flex-wrap items-center justify-between gap-2 text-[11px] tabular-nums"
+                          style={{ color: 'var(--text-muted)' }}
+                        >
                           <span>
                             {downloadStatus.fileName}
-                            {downloadStatus.totalParts > 1
-                              ? ` · 分卷 ${downloadStatus.currentPart}/${downloadStatus.totalParts}`
-                              : ''}
+                            {downloadStatus.updateType === 'hot_bundle'
+                              ? ' · 轻量业务包'
+                              : downloadStatus.totalParts > 1
+                                ? ` · 分卷 ${downloadStatus.currentPart}/${downloadStatus.totalParts}`
+                                : ''}
+                            {downloadStatus.stage === 'extracting' ? ' · 校验解压中' : ''}
+                            {isRestarting ? ' · 安全重启中' : ''}
                           </span>
                           <span>
                             {formatBytes(downloadStatus.downloadedBytes)}
@@ -742,7 +1066,9 @@ export const SettingsPage: React.FC = () => {
                         <span className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
                           {downloadStatus.sha256Verified
                             ? `SHA256 校验通过（${downloadStatus.actualSha256?.slice(0, 12)}...）`
-                            : '安装包已就绪'}
+                            : isHotReady
+                              ? '业务更新包已就绪'
+                              : '安装包已就绪'}
                         </span>
                         <button
                           type="button"
@@ -750,8 +1076,18 @@ export const SettingsPage: React.FC = () => {
                           onClick={handleInstallNow}
                           className="btn-primary py-1.5 px-3 text-xs"
                         >
-                          <Play size={14} weight="fill" />
-                          {launchingInstall ? '正在启动安装向导...' : '立即启动安装向导'}
+                          {isHotReady ? (
+                            <Lightning size={14} weight="fill" />
+                          ) : (
+                            <Play size={14} weight="fill" />
+                          )}
+                          {launchingInstall
+                            ? isHotReady
+                              ? '正在重启启用新版...'
+                              : '正在启动安装向导...'
+                            : isHotReady
+                              ? '立即重启启用新版'
+                              : '立即启动安装向导'}
                         </button>
                       </div>
                     )}
@@ -764,6 +1100,7 @@ export const SettingsPage: React.FC = () => {
                     const info = updateInfo.sources?.[srcKey];
                     if (!info) return null;
                     const label = srcKey === 'github' ? 'GitHub（完整单文件）' : 'Gitee（国内分卷）';
+                    const supportsHot = Boolean(info.hotUpdateEligible);
                     return (
                       <div
                         key={srcKey}
@@ -776,28 +1113,54 @@ export const SettingsPage: React.FC = () => {
                               : 'var(--border-default)',
                         }}
                       >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-semibold">{label}</span>
-                          {!info.ok ? (
-                            <span className="text-[11px]" style={{ color: 'var(--warning)' }}>
-                              连接失败
-                            </span>
-                          ) : info.latestVersion ? (
-                            <span
-                              className="rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold"
-                              style={
-                                info.hasUpdate
-                                  ? { backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }
-                                  : { backgroundColor: 'var(--bg-subtle)', color: 'var(--text-secondary)' }
-                              }
-                            >
-                              v{info.latestVersion}
-                              {info.hasUpdate ? '（可升级）' : '（当前版本）'}
-                            </span>
-                          ) : (
-                            <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
-                              暂无发行版
-                            </span>
+                        <div className="space-y-1.5">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-semibold">{label}</span>
+                            {!info.ok ? (
+                              <span className="text-[11px]" style={{ color: 'var(--warning)' }}>
+                                连接失败
+                              </span>
+                            ) : info.latestVersion ? (
+                              <span
+                                className="rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold"
+                                style={
+                                  info.hasUpdate
+                                    ? { backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }
+                                    : { backgroundColor: 'var(--bg-subtle)', color: 'var(--text-secondary)' }
+                                }
+                              >
+                                v{info.latestVersion}
+                                {info.hasUpdate ? '（可升级）' : '（当前版本）'}
+                              </span>
+                            ) : (
+                              <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                                暂无发行版
+                              </span>
+                            )}
+                          </div>
+
+                          {info.ok && info.hasUpdate && (
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              {supportsHot ? (
+                                <span
+                                  className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium"
+                                  style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
+                                >
+                                  <Lightning size={11} weight="fill" />
+                                  支持轻量热更新
+                                  {info.hotBundle?.sizeBytes
+                                    ? `（${formatBytes(info.hotBundle.sizeBytes)}）`
+                                    : ''}
+                                </span>
+                              ) : (
+                                <span
+                                  className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium"
+                                  style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--text-secondary)' }}
+                                >
+                                  全量安装包下载
+                                </span>
+                              )}
+                            </div>
                           )}
                         </div>
 
@@ -810,12 +1173,21 @@ export const SettingsPage: React.FC = () => {
                             {info.canInAppDownload && info.hasUpdate && (
                               <button
                                 type="button"
-                                disabled={isDownloadActive || launchingInstall}
-                                onClick={() => handleStartInAppDownload(srcKey)}
+                                disabled={isDownloadActive || launchingInstall || isRestarting}
+                                onClick={() =>
+                                  handleStartInAppDownload(
+                                    srcKey,
+                                    supportsHot ? 'hot_bundle' : 'full_installer',
+                                  )
+                                }
                                 className="btn-primary py-1 px-2.5 text-[11px]"
                               >
-                                <DownloadSimple size={13} />
-                                {srcKey === 'gitee' ? '从 Gitee 自动下载合并' : '从 GitHub 自动下载'}
+                                {supportsHot ? <Lightning size={13} weight="fill" /> : <DownloadSimple size={13} />}
+                                {supportsHot
+                                  ? `从 ${srcKey === 'gitee' ? 'Gitee' : 'GitHub'} 轻量热更新`
+                                  : srcKey === 'gitee'
+                                    ? '从 Gitee 全量下载合并'
+                                    : '从 GitHub 全量下载'}
                               </button>
                             )}
                             <a

@@ -32,7 +32,7 @@ export const GITHUB_REPO_URL = `https://github.com/${REPO_OWNER}/${REPO_NAME}`;
 export const GITHUB_RELEASES_URL = `${GITHUB_REPO_URL}/releases`;
 export const GITHUB_LATEST_RELEASE_API = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/releases/latest`;
 
-const FALLBACK_VERSION = '1.1.1';
+const FALLBACK_VERSION = '1.1.2';
 const DEFAULT_UPDATE_DIR = path.join(os.tmpdir(), 'exam-studio-updates');
 
 export interface UpdaterRuntimeMeta {

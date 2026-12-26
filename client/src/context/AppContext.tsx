@@ -1,5 +1,11 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { DEFAULT_APP_SETTINGS, type AppSettings, type CourseSummary } from '@shared/types';
+import {
+  DEFAULT_APP_SETTINGS,
+  type AppSettings,
+  type BundleSource,
+  type CourseSummary,
+  type RuntimeMode,
+} from '@shared/types';
 import { api } from '../api/client';
 
 interface AppContextValue {
@@ -12,6 +18,12 @@ interface AppContextValue {
   dataDir: string;
   dbPath: string;
   appVersion: string;
+  shellVersion?: string;
+  minShellVersion?: string;
+  runtimeMode?: RuntimeMode;
+  bundleSource?: BundleSource;
+  hotUpdateSupported: boolean;
+  fallbackNotice?: string;
   repoUrl: string;
   giteeRepoUrl: string;
   githubRepoUrl: string;
@@ -43,6 +55,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [dataDir, setDataDir] = useState('');
   const [dbPath, setDbPath] = useState('');
   const [appVersion, setAppVersion] = useState('');
+  const [shellVersion, setShellVersion] = useState<string | undefined>(undefined);
+  const [minShellVersion, setMinShellVersion] = useState<string | undefined>(undefined);
+  const [runtimeMode, setRuntimeMode] = useState<RuntimeMode | undefined>(undefined);
+  const [bundleSource, setBundleSource] = useState<BundleSource | undefined>(undefined);
+  const [hotUpdateSupported, setHotUpdateSupported] = useState(false);
+  const [fallbackNotice, setFallbackNotice] = useState<string | undefined>(undefined);
   const [repoUrl, setRepoUrl] = useState('');
   const [giteeRepoUrl, setGiteeRepoUrl] = useState('');
   const [githubRepoUrl, setGithubRepoUrl] = useState('');
@@ -71,6 +89,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setDataDir(res.dataDir);
     setDbPath(res.dbPath);
     if (res.appVersion) setAppVersion(res.appVersion);
+    setShellVersion(res.shellVersion);
+    setMinShellVersion(res.minShellVersion);
+    setRuntimeMode(res.runtimeMode);
+    setBundleSource(res.bundleSource);
+    setHotUpdateSupported(Boolean(res.hotUpdateSupported));
+    setFallbackNotice(res.fallbackNotice);
     if (res.repoUrl) setRepoUrl(res.repoUrl);
     if (res.giteeRepoUrl) setGiteeRepoUrl(res.giteeRepoUrl);
     if (res.githubRepoUrl) setGithubRepoUrl(res.githubRepoUrl);
@@ -112,6 +136,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         dataDir,
         dbPath,
         appVersion,
+        shellVersion,
+        minShellVersion,
+        runtimeMode,
+        bundleSource,
+        hotUpdateSupported,
+        fallbackNotice,
         repoUrl,
         giteeRepoUrl,
         githubRepoUrl,

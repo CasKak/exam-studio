@@ -1,5 +1,6 @@
 import type {
   AppSettings,
+  BundleSource,
   ChapterStat,
   Course,
   CourseSummary,
@@ -16,7 +17,12 @@ import type {
   QuestionFacets,
   QuestionSortBy,
   QuestionType,
+  RuntimeMode,
   SaveProgressResult,
+  UpdateCheckResult,
+  UpdateDownloadStatus,
+  UpdateSourcePreference,
+  UpdateStrategyMode,
   WrongBookEntry,
   WrongBookStatus,
 } from '@shared/types';
@@ -226,30 +232,44 @@ export const api = {
       dataDir: string;
       dbPath: string;
       appVersion?: string;
+      shellVersion?: string;
+      minShellVersion?: string;
+      runtimeMode?: RuntimeMode;
+      bundleSource?: BundleSource;
+      hotUpdateSupported?: boolean;
+      fallbackNotice?: string;
       repoUrl?: string;
       giteeRepoUrl?: string;
       githubRepoUrl?: string;
     }>('/api/settings'),
-  checkForUpdates: (source: import('@shared/types').UpdateSourcePreference = 'auto') =>
-    request<import('@shared/types').UpdateCheckResult>(
+  checkForUpdates: (source: UpdateSourcePreference = 'auto') =>
+    request<UpdateCheckResult>(
       `/api/settings/check-update?source=${encodeURIComponent(source)}`,
     ),
-  startUpdateDownload: (source: import('@shared/types').UpdateSourcePreference = 'auto') =>
-    request<{ status: import('@shared/types').UpdateDownloadStatus }>('/api/settings/download-update', {
+  startUpdateDownload: (
+    source: UpdateSourcePreference = 'auto',
+    mode: UpdateStrategyMode = 'auto',
+  ) =>
+    request<{ status: UpdateDownloadStatus }>('/api/settings/download-update', {
       method: 'POST',
-      body: JSON.stringify({ source }),
+      body: JSON.stringify({ source, mode }),
     }),
   getUpdateDownloadStatus: () =>
-    request<{ status: import('@shared/types').UpdateDownloadStatus }>('/api/settings/update-download-status'),
+    request<{ status: UpdateDownloadStatus }>('/api/settings/update-download-status'),
   cancelUpdateDownload: () =>
-    request<{ status: import('@shared/types').UpdateDownloadStatus }>('/api/settings/cancel-update-download', {
+    request<{ status: UpdateDownloadStatus }>('/api/settings/cancel-update-download', {
       method: 'POST',
     }),
   installDownloadedUpdate: () =>
-    request<{ ok: boolean; installerPath?: string; willQuit?: boolean; error?: string }>(
-      '/api/settings/install-update',
-      { method: 'POST' },
-    ),
+    request<{
+      ok: boolean;
+      mode?: 'hot_bundle' | 'full_installer';
+      installerPath?: string;
+      bundleDir?: string;
+      willQuit?: boolean;
+      willRestart?: boolean;
+      error?: string;
+    }>('/api/settings/install-update', { method: 'POST' }),
   updateSettings: (patch: Partial<AppSettings>) =>
     request<{ settings: AppSettings }>('/api/settings', {
       method: 'PATCH',

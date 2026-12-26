@@ -2,17 +2,24 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { createZipBuffer } from '../../../shared/zipArchive.mjs';
 import {
   checkForGiteeUpdates,
   checkForUpdates,
   compareSemver,
+  evaluateHotBundleEligibility,
   extractExpectedSha256,
+  extractHotBundleMetadataFromText,
+  findHotBundleAssets,
   getCurrentAppVersion,
+  getUpdateDownloadStatus,
   GITEE_LATEST_RELEASE_API,
   GITHUB_LATEST_RELEASE_API,
   isAllowedDownloadUrl,
+  launchDownloadedInstaller,
   resetUpdateDownloadStateForTest,
+  resetUpdaterRuntimeMetaForTest,
   resolveInstallablePlan,
   startInAppUpdateDownload,
   waitForActiveDownloadJob,
@@ -35,6 +42,7 @@ describe('Updater service (Semver, Dual-source checking & In-app auto download/m
 
   afterEach(() => {
     resetUpdateDownloadStateForTest();
+    resetUpdaterRuntimeMetaForTest();
     while (tmpDirs.length > 0) {
       const dir = tmpDirs.pop()!;
       fs.rmSync(dir, { recursive: true, force: true });
@@ -286,5 +294,220 @@ describe('Updater service (Semver, Dual-source checking & In-app auto download/m
     });
     expect(res.ok).toBe(false);
     expect(res.hasUpdate).toBe(false);
+  });
+
+  it('finds hot bundle assets and parses hot bundle metadata from release notes text', () => {
+    const assets = [
+      { name: 'ExamStudio-Setup-1.1.2.exe', downloadUrl: 'https://github.com/CasKak/exam-studio/releases/download/v1.1.2/ExamStudio-Setup-1.1.2.exe' },
+      { name: 'ExamStudio-bundle-1.1.2.zip', downloadUrl: 'https://github.com/CasKak/exam-studio/releases/download/v1.1.2/ExamStudio-bundle-1.1.2.zip' },
+      { name: 'ExamStudio-bundle-1.1.2.json', downloadUrl: 'https://github.com/CasKak/exam-studio/releases/download/v1.1.2/ExamStudio-bundle-1.1.2.json' },
+    ];
+    const found = findHotBundleAssets(assets);
+    expect(found.zipAsset?.name).toBe('ExamStudio-bundle-1.1.2.zip');
+    expect(found.manifestAsset?.name).toBe('ExamStudio-bundle-1.1.2.json');
+
+    const bundleSha = 'A'.repeat(64);
+    const exeSha = 'B'.repeat(64);
+    const notes = [
+      '### 轻量热更新包（桌面端免重装）',
+      `- \`ExamStudio-bundle-1.1.2.zip\` (1.42 MB): \`${bundleSha}\``,
+      '- `minShellVersion`: `v1.1.0`',
+      '',
+      '### SHA256 校验值',
+      `- \`ExamStudio-Setup-1.1.2.exe\`: \`${exeSha}\``,
+    ].join('\n');
+
+    const meta = extractHotBundleMetadataFromText(notes, 'ExamStudio-bundle-1.1.2.zip');
+    expect(meta.expectedSha256).toBe(bundleSha);
+    expect(meta.minShellVersion).toBe('1.1.0');
+    // Ensure hot bundle section does not interfere with full .exe SHA256 parsing
+    expect(extractExpectedSha256(notes, 'ExamStudio-Setup-1.1.2.exe')).toBe(exeSha);
+  });
+
+  it('evaluates hot bundle eligibility across shell_upgrade_required, not_desktop_shell, and missing_sha256', () => {
+    const validMeta = {
+      fileName: 'ExamStudio-bundle-1.1.2.zip',
+      downloadUrl: 'https://gitee.com/CasKak/exam-studio/releases/download/v1.1.2/ExamStudio-bundle-1.1.2.zip',
+      expectedSha256: 'F'.repeat(64),
+      minShellVersion: '1.1.0',
+    };
+
+    expect(
+      evaluateHotBundleEligibility(validMeta, { hotUpdateSupported: true, shellVersion: '1.1.0' }),
+    ).toEqual({ eligible: true });
+
+    expect(
+      evaluateHotBundleEligibility(
+        { ...validMeta, minShellVersion: '1.2.0' },
+        { hotUpdateSupported: true, shellVersion: '1.1.0' },
+      ),
+    ).toEqual({ eligible: false, reason: 'shell_upgrade_required' });
+
+    expect(
+      evaluateHotBundleEligibility(validMeta, { hotUpdateSupported: false, shellVersion: undefined }),
+    ).toEqual({ eligible: false, reason: 'not_desktop_shell' });
+
+    expect(
+      evaluateHotBundleEligibility(
+        { ...validMeta, expectedSha256: undefined },
+        { hotUpdateSupported: true, shellVersion: '1.1.0' },
+      ),
+    ).toEqual({ eligible: false, reason: 'missing_sha256' });
+  });
+
+  it('fetches companion .json metadata when release notes omit hot bundle SHA256/minShellVersion', async () => {
+    const bundleSha = 'C'.repeat(64);
+    const mockFetch = (async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url === GITEE_LATEST_RELEASE_API) {
+        return new Response(
+          JSON.stringify({
+            tag_name: 'v1.1.2',
+            name: 'ExamStudio v1.1.2',
+            body: '常规更新说明',
+            assets: [
+              { name: 'ExamStudio-bundle-1.1.2.zip', browser_download_url: 'https://gitee.com/dl/ExamStudio-bundle-1.1.2.zip' },
+              { name: 'ExamStudio-bundle-1.1.2.json', browser_download_url: 'https://gitee.com/dl/ExamStudio-bundle-1.1.2.json' },
+            ],
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } },
+        );
+      }
+      if (url === 'https://gitee.com/dl/ExamStudio-bundle-1.1.2.json') {
+        return new Response(
+          JSON.stringify({
+            schemaVersion: 1,
+            version: '1.1.2',
+            minShellVersion: '1.1.0',
+            bundleFileName: 'ExamStudio-bundle-1.1.2.zip',
+            bundleSha256: bundleSha,
+            bundleSize: 1543210,
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } },
+        );
+      }
+      throw new Error(`Unexpected URL: ${url}`);
+    }) as typeof fetch;
+
+    const res = await checkForUpdates({
+      preferredSource: 'gitee',
+      currentVersion: '1.1.1',
+      shellVersion: '1.1.0',
+      hotUpdateSupported: true,
+      fetchImpl: mockFetch,
+    });
+
+    expect(res.ok).toBe(true);
+    expect(res.recommendedStrategy).toBe('hot_bundle');
+    expect(res.hotBundle?.expectedSha256).toBe(bundleSha);
+    expect(res.hotBundle?.minShellVersion).toBe('1.1.0');
+    expect(res.hotBundle?.sizeBytes).toBe(1543210);
+    expect(res.sources.gitee?.hotUpdateEligible).toBe(true);
+  });
+
+  it('completes end-to-end hot_bundle download, ZIP verify/extract, atomic placement, state.json staging, and restart trigger', async () => {
+    const hotDir = fs.mkdtempSync(path.join(os.tmpdir(), 'exam-studio-hot-e2e-'));
+    tmpDirs.push(hotDir);
+
+    const serverBuf = Buffer.from('export async function startServer() { return {}; }\n', 'utf8');
+    const clientBuf = Buffer.from('<!doctype html><html><title>ExamStudio v1.1.2</title></html>', 'utf8');
+    const seedBuf = Buffer.from('[{"id":"q1"}]', 'utf8');
+    const hashOf = (b: Buffer) => crypto.createHash('sha256').update(b).digest('hex').toUpperCase();
+
+    const manifest = {
+      schemaVersion: 1,
+      appName: 'exam-studio',
+      version: '1.1.2',
+      minShellVersion: '1.1.0',
+      entry: 'server/index.mjs',
+      clientDir: 'client',
+      seedDir: 'seed',
+      files: {
+        'server/index.mjs': { size: serverBuf.length, sha256: hashOf(serverBuf) },
+        'client/index.html': { size: clientBuf.length, sha256: hashOf(clientBuf) },
+        'seed/software_engineering.json': { size: seedBuf.length, sha256: hashOf(seedBuf) },
+      },
+    };
+
+    const zipBuf = createZipBuffer([
+      { name: 'manifest.json', data: Buffer.from(JSON.stringify(manifest, null, 2), 'utf8') },
+      { name: 'server/index.mjs', data: serverBuf },
+      { name: 'client/index.html', data: clientBuf },
+      { name: 'seed/software_engineering.json', data: seedBuf },
+    ]);
+    const zipSha = hashOf(zipBuf);
+
+    const mockFetch = (async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url === GITEE_LATEST_RELEASE_API) {
+        return new Response(
+          JSON.stringify({
+            tag_name: 'v1.1.2',
+            name: 'ExamStudio v1.1.2',
+            body: [
+              '### 轻量热更新包（桌面端免重装）',
+              `- \`ExamStudio-bundle-1.1.2.zip\`: \`${zipSha}\``,
+              '- `minShellVersion`: `v1.1.0`',
+            ].join('\n'),
+            assets: [
+              { name: 'ExamStudio-bundle-1.1.2.zip', browser_download_url: 'https://gitee.com/dl/ExamStudio-bundle-1.1.2.zip' },
+            ],
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } },
+        );
+      }
+      if (url === 'https://gitee.com/dl/ExamStudio-bundle-1.1.2.zip') {
+        return makeStreamResponse(zipBuf);
+      }
+      throw new Error(`Unexpected URL: ${url}`);
+    }) as typeof fetch;
+
+    await startInAppUpdateDownload({
+      source: 'gitee',
+      mode: 'hot_bundle',
+      hotUpdateDir: hotDir,
+      shellVersion: '1.1.0',
+      hotUpdateSupported: true,
+      currentVersion: '1.1.1',
+      fetchImpl: mockFetch,
+      minBundleBytes: 64,
+    });
+
+    const finalStatus = await waitForActiveDownloadJob();
+    expect(finalStatus?.stage).toBe('ready');
+    expect(finalStatus?.updateType).toBe('hot_bundle');
+    expect(finalStatus?.sha256Verified).toBe(true);
+    expect(finalStatus?.actualSha256).toBe(zipSha);
+
+    const expectedBundleDir = path.join(hotDir, 'bundles', '1.1.2');
+    expect(finalStatus?.bundleDir).toBe(expectedBundleDir);
+    expect(fs.existsSync(path.join(expectedBundleDir, 'manifest.json'))).toBe(true);
+    expect(fs.existsSync(path.join(expectedBundleDir, 'server', 'index.mjs'))).toBe(true);
+    expect(fs.existsSync(path.join(expectedBundleDir, 'client', 'index.html'))).toBe(true);
+    expect(fs.existsSync(path.join(expectedBundleDir, 'seed', 'software_engineering.json'))).toBe(true);
+
+    // Verify state.json pendingVersion was staged atomically
+    const state = JSON.parse(fs.readFileSync(path.join(hotDir, 'state.json'), 'utf8')) as {
+      pendingVersion: string | null;
+    };
+    expect(state.pendingVersion).toBe('1.1.2');
+
+    // Trigger launchDownloadedInstaller -> invokes onApplyHotUpdate and transitions to restarting
+    vi.useFakeTimers();
+    try {
+      const onApply = vi.fn();
+      const launchRes = launchDownloadedInstaller({ onApplyHotUpdate: onApply });
+      expect(launchRes.ok).toBe(true);
+      expect(launchRes.mode).toBe('hot_bundle');
+      expect(launchRes.bundleDir).toBe(expectedBundleDir);
+      expect(launchRes.willRestart).toBe(true);
+      expect(getUpdateDownloadStatus().stage).toBe('restarting');
+
+      vi.advanceTimersByTime(400);
+      expect(onApply).toHaveBeenCalledTimes(1);
+      expect(onApply).toHaveBeenCalledWith(expectedBundleDir, '1.1.2');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

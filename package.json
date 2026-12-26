@@ -1,6 +1,6 @@
 {
   "name": "exam-studio",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "examStudio": {
     "minShellVersion": "1.1.0"
   },
@@ -20,6 +20,8 @@
     "start": "node dist/server/index.mjs",
     "desktop": "npm run build && electron .",
     "pack:win": "npm run build && electron-builder --win nsis --x64",
+    "pack:hot": "npm run build && node scripts/pack-hot-bundle.mjs",
+    "pack:release": "npm run pack:win && node scripts/pack-hot-bundle.mjs",
     "seed:extract": "python -X utf8 scripts/extract_seed_data.py",
     "test": "vitest run"
   },
