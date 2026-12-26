@@ -55,6 +55,8 @@ import {
 
 const STORAGE_MODE_KEY = 'exam_studio_reader_mode';
 const STORAGE_SORT_KEY = 'exam_studio_reader_sort';
+const FETCH_PAGE_SIZE = 1000;
+const TABLE_PAGE_SIZE = 40;
 
 function readStoredMode(): ReaderMode {
   try {
@@ -133,6 +135,7 @@ export const BankReaderView: React.FC<BankReaderViewProps> = ({
   const [searchInput, setSearchInput] = useState(() => searchParams.get('search') || '');
   const [debouncedSearch, setDebouncedSearch] = useState(() => searchParams.get('search') || '');
   const [page, setPage] = useState(1);
+  const [tablePage, setTablePage] = useState(1);
 
   // Data
   const [facets, setFacets] = useState<QuestionFacets | null>(null);
@@ -220,22 +223,32 @@ export const BankReaderView: React.FC<BankReaderViewProps> = ({
     (nextMode: ReaderMode, anchorQuestionId?: string) => {
       const targetId = anchorQuestionId || activeQuestionId;
       setMode(nextMode);
-      setPage(1);
       try {
         localStorage.setItem(STORAGE_MODE_KEY, nextMode);
       } catch {
         // ignore
       }
-      if (targetId && nextMode !== 'table') {
+      if (targetId) {
+        if (nextMode === 'table') {
+          const idx = questions.findIndex((q) => q.id === targetId);
+          if (idx >= 0) {
+            setTablePage(Math.floor(idx / TABLE_PAGE_SIZE) + 1);
+          } else {
+            setTablePage(1);
+          }
+        }
         pendingJumpIdRef.current = targetId;
+      } else if (nextMode === 'table') {
+        setTablePage(1);
       }
     },
-    [activeQuestionId],
+    [activeQuestionId, questions],
   );
 
   const handleSortChange = useCallback((nextSort: QuestionSortBy) => {
     setSortBy(nextSort);
     setPage(1);
+    setTablePage(1);
     try {
       localStorage.setItem(STORAGE_SORT_KEY, nextSort);
     } catch {
@@ -260,9 +273,26 @@ export const BankReaderView: React.FC<BankReaderViewProps> = ({
     };
   }, [courseId, filterBankId, refreshToken]);
 
-  const pageSize = mode === 'table' ? 40 : 500;
+  const pageSize = FETCH_PAGE_SIZE;
 
-  // Load questions
+  // Reset client-side table page whenever filter scope or API page changes
+  useEffect(() => {
+    setTablePage(1);
+  }, [
+    courseId,
+    filterBankId,
+    filterChapter,
+    filterType,
+    filterDiff,
+    filterTag,
+    wrongOnly,
+    hasImages,
+    debouncedSearch,
+    sortBy,
+    page,
+  ]);
+
+  // Load questions (up to 1000 per fetch so Navigator Rail covers the entire filtered bank across all modes)
   useEffect(() => {
     if (!courseId) return;
     let cancelled = false;
@@ -352,15 +382,25 @@ export const BankReaderView: React.FC<BankReaderViewProps> = ({
     });
   }, []);
 
-  // Execute pending jumps after mode change or filter reset
+  // Execute pending jumps after mode change, table page switch, or filter reset
   useEffect(() => {
     if (loading || questions.length === 0) return;
 
     if (pendingJumpIdRef.current) {
       const targetId = pendingJumpIdRef.current;
-      pendingJumpIdRef.current = null;
-      if (questions.some((q) => q.id === targetId)) {
+      const idx = questions.findIndex((q) => q.id === targetId);
+      if (idx >= 0) {
+        if (mode === 'table') {
+          const targetTablePage = Math.floor(idx / TABLE_PAGE_SIZE) + 1;
+          if (targetTablePage !== tablePage) {
+            setTablePage(targetTablePage);
+            return;
+          }
+        }
+        pendingJumpIdRef.current = null;
         scrollAndHighlight(targetId);
+      } else {
+        pendingJumpIdRef.current = null;
       }
     }
 
@@ -369,6 +409,16 @@ export const BankReaderView: React.FC<BankReaderViewProps> = ({
       pendingJumpQueryRef.current = null;
       const match = findQuestionByJumpQuery(qStr, questions);
       if (match) {
+        if (mode === 'table') {
+          const idx = questions.findIndex((q) => q.id === match.id);
+          const targetTablePage = Math.floor(idx / TABLE_PAGE_SIZE) + 1;
+          if (targetTablePage !== tablePage) {
+            pendingJumpIdRef.current = match.id;
+            setTablePage(targetTablePage);
+            pendingScrollToReadingStartRef.current = false;
+            return;
+          }
+        }
         scrollAndHighlight(match.id);
       } else {
         notify(`当前列表中未找到题号「${qStr}」`, 'info');
@@ -386,7 +436,7 @@ export const BankReaderView: React.FC<BankReaderViewProps> = ({
         });
       }
     }
-  }, [loading, questions, scrollAndHighlight, notify]);
+  }, [loading, questions, mode, tablePage, scrollAndHighlight, notify]);
 
   // Detect when the user scrolls past the top selection panel into the reading zone
   useEffect(() => {
@@ -441,9 +491,9 @@ export const BankReaderView: React.FC<BankReaderViewProps> = ({
     };
   }, []);
 
-  // IntersectionObserver to sync active question number in Navigator Rail
+  // IntersectionObserver to sync active question number in Navigator Rail (all modes)
   useEffect(() => {
-    if (mode === 'table' || questions.length === 0 || typeof IntersectionObserver === 'undefined') {
+    if (questions.length === 0 || typeof IntersectionObserver === 'undefined') {
       return;
     }
     const observer = new IntersectionObserver(
@@ -466,7 +516,7 @@ export const BankReaderView: React.FC<BankReaderViewProps> = ({
     nodes.forEach((node) => observer.observe(node));
 
     return () => observer.disconnect();
-  }, [mode, questions]);
+  }, [mode, questions, tablePage]);
 
   const handleJumpToQuestion = useCallback(
     (questionId: string, preferredMode?: Exclude<ReaderMode, 'table'>) => {
@@ -476,13 +526,19 @@ export const BankReaderView: React.FC<BankReaderViewProps> = ({
         return;
       }
       if (mode === 'table') {
-        pendingJumpIdRef.current = questionId;
-        handleModeChange('study', questionId);
-        return;
+        const idx = questions.findIndex((q) => q.id === questionId);
+        if (idx >= 0) {
+          const targetTablePage = Math.floor(idx / TABLE_PAGE_SIZE) + 1;
+          if (targetTablePage !== tablePage) {
+            pendingJumpIdRef.current = questionId;
+            setTablePage(targetTablePage);
+            return;
+          }
+        }
       }
       scrollAndHighlight(questionId);
     },
-    [mode, handleModeChange, scrollAndHighlight],
+    [mode, questions, tablePage, handleModeChange, scrollAndHighlight],
   );
 
   const handleJumpByQuery = useCallback(
@@ -737,7 +793,17 @@ export const BankReaderView: React.FC<BankReaderViewProps> = ({
     }
   }, [isInReadingZone]);
 
-  const totalPages = Math.max(1, Math.ceil(totalQuestions / pageSize));
+  const apiTotalPages = Math.max(1, Math.ceil(totalQuestions / FETCH_PAGE_SIZE));
+  const tableTotalPages = Math.max(1, Math.ceil(questions.length / TABLE_PAGE_SIZE));
+  const displayPage = mode === 'table' ? tablePage : page;
+  const displayTotalPages = mode === 'table' ? tableTotalPages : apiTotalPages;
+  const visibleTableQuestions = useMemo(
+    () =>
+      mode === 'table'
+        ? questions.slice((tablePage - 1) * TABLE_PAGE_SIZE, tablePage * TABLE_PAGE_SIZE)
+        : [],
+    [mode, questions, tablePage],
+  );
   const activeBank = banks.find((b) => b.id === filterBankId);
 
   const activeFilterCount = useMemo(
@@ -779,8 +845,8 @@ export const BankReaderView: React.FC<BankReaderViewProps> = ({
         activeDisplayNo={activeQuestionInfo?.displayNo || ''}
         activeIndex={activeQuestionInfo?.indexInList || 0}
         totalQuestions={totalQuestions}
-        page={page}
-        totalPages={totalPages}
+        page={displayPage}
+        totalPages={displayTotalPages}
         activeFilterCount={activeFilterCount}
         hasBankFilter={Boolean(filterBankId)}
         onReturnToSelection={handleReturnToSelection}
@@ -1246,9 +1312,7 @@ export const BankReaderView: React.FC<BankReaderViewProps> = ({
       {/* 4. Main Reading Area + Right Sticky Navigator Rail */}
       <div
         ref={readingAreaRef}
-        className={`editorial-section-anchor flex gap-5 ${
-          mode === 'table' ? 'sm:pr-8 min-[1600px]:pr-0' : 'sm:pr-8 xl:pr-0'
-        }`}
+        className="editorial-section-anchor flex gap-5 sm:pr-8 xl:pr-0"
       >
         <div className="min-w-0 flex-1">
           {loading ? (
@@ -1282,12 +1346,20 @@ export const BankReaderView: React.FC<BankReaderViewProps> = ({
                   </tr>
                 </thead>
                 <tbody>
-                  {questions.map((q, idx) => (
-                    <tr key={q.id}>
+                  {visibleTableQuestions.map((q, idx) => (
+                    <tr
+                      key={q.id}
+                      id={`question-${q.id}`}
+                      data-question-id={q.id}
+                      className={`editorial-section-anchor ${highlightedId === q.id ? 'editorial-jump-active' : ''}`}
+                    >
                       <td className="whitespace-nowrap space-y-1">
                         <div className="flex items-center gap-1.5">
                           <span className="font-mono text-xs font-bold" style={{ color: 'var(--accent)' }}>
-                            {getQuestionDisplayNo(q, (page - 1) * pageSize + idx)}
+                            {getQuestionDisplayNo(
+                              q,
+                              (page - 1) * FETCH_PAGE_SIZE + (tablePage - 1) * TABLE_PAGE_SIZE + idx,
+                            )}
                           </span>
                           <QuestionTypeBadge type={q.type} subType={q.subType} />
                         </div>
@@ -1438,19 +1510,28 @@ export const BankReaderView: React.FC<BankReaderViewProps> = ({
             </div>
           )}
 
-          {/* Pagination (only visible when total exceeds current pageSize, e.g. >500 in reading mode or >40 in table mode) */}
-          {totalPages > 1 && (
+          {/* Pagination (40 rows/page in table mode, or >1000 items in reading mode) */}
+          {displayTotalPages > 1 && (
             <div className="no-print mt-4 flex items-center justify-between text-xs">
               <span className="tabular-nums" style={{ color: 'var(--text-muted)' }}>
-                第 {page} / {totalPages} 页 · 共 {totalQuestions} 题
+                第 {displayPage} / {displayTotalPages} 页 · 共 {totalQuestions} 题
               </span>
               <div className="flex gap-2">
                 <button
                   type="button"
-                  disabled={page <= 1}
+                  disabled={displayPage <= 1}
                   onClick={() => {
-                    setPage((p) => p - 1);
-                    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+                    if (mode === 'table') {
+                      setTablePage((p) => Math.max(1, p - 1));
+                    } else {
+                      setPage((p) => Math.max(1, p - 1));
+                    }
+                    const el = readingAreaRef.current;
+                    if (el) {
+                      el.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' });
+                    } else {
+                      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+                    }
                   }}
                   className="btn-secondary px-3 py-1 text-xs"
                 >
@@ -1458,10 +1539,19 @@ export const BankReaderView: React.FC<BankReaderViewProps> = ({
                 </button>
                 <button
                   type="button"
-                  disabled={page >= totalPages}
+                  disabled={displayPage >= displayTotalPages}
                   onClick={() => {
-                    setPage((p) => p + 1);
-                    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+                    if (mode === 'table') {
+                      setTablePage((p) => Math.min(tableTotalPages, p + 1));
+                    } else {
+                      setPage((p) => Math.min(apiTotalPages, p + 1));
+                    }
+                    const el = readingAreaRef.current;
+                    if (el) {
+                      el.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' });
+                    } else {
+                      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+                    }
                   }}
                   className="btn-secondary px-3 py-1 text-xs"
                 >
@@ -1472,34 +1562,32 @@ export const BankReaderView: React.FC<BankReaderViewProps> = ({
           )}
         </div>
 
-        {/* Right Sticky Jump & Number Navigator */}
-        {mode !== 'table' && (
-          <QuestionNavigatorRail
-            sections={sections}
-            questions={questions}
-            activeQuestionId={activeQuestionId}
-            activeDisplayNo={activeQuestionInfo?.displayNo || ''}
-            activeIndex={activeQuestionInfo?.indexInList || 0}
-            totalQuestions={totalQuestions}
-            mode={mode}
-            allRevealed={allRevealed}
-            hasActiveFilters={hasActiveFilters}
-            activeFilterCount={activeFilterCount}
-            hasBankFilter={Boolean(filterBankId)}
-            creatingPractice={creatingPractice}
-            isInReadingZone={isInReadingZone}
-            drawerOpen={navDrawerOpen}
-            onDrawerOpenChange={setNavDrawerOpen}
-            onJumpByQuery={handleJumpByQuery}
-            onJumpToId={handleJumpToQuestion}
-            onClearFiltersAndJump={handleClearFiltersAndJump}
-            onReturnToSelection={handleReturnToSelection}
-            onOpenFilterDrawer={() => setFilterDrawerOpen(true)}
-            onModeChange={(nextMode) => handleModeChange(nextMode)}
-            onToggleRevealAll={handleToggleRevealAll}
-            onStartFilteredPractice={handleStartFilteredPractice}
-          />
-        )}
+        {/* Right Sticky Jump & Number Navigator (persistent across study / self_test / table) */}
+        <QuestionNavigatorRail
+          sections={sections}
+          questions={questions}
+          activeQuestionId={activeQuestionId}
+          activeDisplayNo={activeQuestionInfo?.displayNo || ''}
+          activeIndex={activeQuestionInfo?.indexInList || 0}
+          totalQuestions={totalQuestions}
+          mode={mode}
+          allRevealed={allRevealed}
+          hasActiveFilters={hasActiveFilters}
+          activeFilterCount={activeFilterCount}
+          hasBankFilter={Boolean(filterBankId)}
+          creatingPractice={creatingPractice}
+          isInReadingZone={isInReadingZone}
+          drawerOpen={navDrawerOpen}
+          onDrawerOpenChange={setNavDrawerOpen}
+          onJumpByQuery={handleJumpByQuery}
+          onJumpToId={handleJumpToQuestion}
+          onClearFiltersAndJump={handleClearFiltersAndJump}
+          onReturnToSelection={handleReturnToSelection}
+          onOpenFilterDrawer={() => setFilterDrawerOpen(true)}
+          onModeChange={(nextMode) => handleModeChange(nextMode)}
+          onToggleRevealAll={handleToggleRevealAll}
+          onStartFilteredPractice={handleStartFilteredPractice}
+        />
       </div>
     </div>
   );

@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowBendDownLeft,
-  ArrowLeft,
   ArrowUp,
   BookOpenText,
   Compass,
@@ -48,6 +47,33 @@ interface QuestionNavigatorRailProps {
   onStartFilteredPractice: () => void;
 }
 
+const MODE_ICON_ITEMS: Array<{
+  id: ReaderMode;
+  label: string;
+  icon: typeof BookOpenText;
+}> = [
+  { id: 'study', label: '精读解析', icon: BookOpenText },
+  { id: 'self_test', label: '纯题自测', icon: ListBullets },
+  { id: 'table', label: '紧凑列表', icon: Table },
+];
+
+const SECTION_CHIP_SHORT_LABELS: Record<string, string> = {
+  单选题: '单选',
+  多选题: '多选',
+  填空题: '填空',
+  判断题: '判断',
+  名词解释: '名解',
+  简答题: '简答',
+  综合应用题: '综合',
+};
+
+function getCompactSectionLabel(shortTitle: string): string {
+  if (SECTION_CHIP_SHORT_LABELS[shortTitle]) return SECTION_CHIP_SHORT_LABELS[shortTitle];
+  const chMatch = shortTitle.match(/^第\s*(\d+)\s*章/);
+  if (chMatch) return `第${chMatch[1]}章`;
+  return shortTitle.length > 5 ? `${shortTitle.slice(0, 5)}…` : shortTitle;
+}
+
 export const QuestionNavigatorRail: React.FC<QuestionNavigatorRailProps> = ({
   sections,
   questions,
@@ -76,7 +102,13 @@ export const QuestionNavigatorRail: React.FC<QuestionNavigatorRailProps> = ({
   const [jumpInput, setJumpInput] = useState('');
   const [jumpFeedback, setJumpFeedback] = useState<{ text: string; query: string } | null>(null);
   const overlayIdRef = useRef<symbol>(Symbol('nav-drawer'));
+  const desktopGridRef = useRef<HTMLDivElement | null>(null);
+  const drawerGridRef = useRef<HTMLDivElement | null>(null);
   const badgeCount = activeFilterCount + (hasBankFilter ? 1 : 0);
+
+  const activeSectionId = sections.find((sec) =>
+    sec.items.some((it) => it.question.id === activeQuestionId),
+  )?.id;
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -96,6 +128,16 @@ export const QuestionNavigatorRail: React.FC<QuestionNavigatorRailProps> = ({
     };
   }, [drawerOpen, onDrawerOpenChange]);
 
+  // Auto-scroll active question number into view when opening the mobile/tablet drawer
+  useEffect(() => {
+    if (!drawerOpen || !activeQuestionId) return;
+    window.requestAnimationFrame(() => {
+      const container = drawerGridRef.current;
+      const activeBtn = container?.querySelector<HTMLElement>('[data-nav-active="true"]');
+      activeBtn?.scrollIntoView({ block: 'nearest' });
+    });
+  }, [drawerOpen, activeQuestionId]);
+
   const handleSubmitJump = (e: React.FormEvent) => {
     e.preventDefault();
     const q = jumpInput.trim();
@@ -108,6 +150,138 @@ export const QuestionNavigatorRail: React.FC<QuestionNavigatorRailProps> = ({
       setJumpFeedback({ text: res.message || `未找到题号「${q}」`, query: q });
     }
   };
+
+  const renderRightTooltip = (text: string) => (
+    <span
+      className="pointer-events-none absolute left-full top-1/2 z-20 ml-2.5 -translate-y-1/2 whitespace-nowrap rounded-md border px-2 py-1 text-[11px] font-semibold opacity-0 shadow-md transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+      style={{
+        backgroundColor: 'var(--bg-surface)',
+        borderColor: 'var(--border-default)',
+        color: 'var(--text-primary)',
+      }}
+    >
+      {text}
+    </span>
+  );
+
+  const isRevealToggled = mode === 'study' ? !allRevealed : allRevealed;
+
+  const renderDesktopVerticalDock = () => (
+    <div
+      role="region"
+      aria-label="阅读快捷图标栏"
+      className="flex shrink-0 flex-col items-center gap-0.5 self-start rounded-xl border p-1 shadow-md backdrop-blur-md"
+      style={{
+        backgroundColor: 'color-mix(in srgb, var(--bg-surface) 94%, transparent)',
+        borderColor: 'var(--border-default)',
+      }}
+    >
+      {/* 1. Return to Selection Page */}
+      <button
+        type="button"
+        onClick={onReturnToSelection}
+        className="group relative flex h-8 w-8 items-center justify-center rounded-lg transition-all active:scale-95 hover:brightness-95"
+        style={
+          isInReadingZone
+            ? {
+                backgroundColor: 'var(--accent-soft)',
+                color: 'var(--accent)',
+              }
+            : {
+                color: 'var(--text-secondary)',
+              }
+        }
+        aria-label="返回选择页"
+        title="返回选择页（自动记住当前题号）"
+      >
+        <ArrowUp size={16} weight="bold" />
+        {renderRightTooltip('返回选择页')}
+      </button>
+
+      {/* 2. Selection & Filter Drawer */}
+      <button
+        type="button"
+        onClick={onOpenFilterDrawer}
+        className="group relative flex h-8 w-8 items-center justify-center rounded-lg transition-all active:scale-95 hover:bg-[var(--bg-subtle)]"
+        style={{ color: badgeCount > 0 ? 'var(--accent)' : 'var(--text-secondary)' }}
+        aria-label="选包与筛选"
+        title="选包与筛选"
+      >
+        <FunnelSimple size={16} weight={badgeCount > 0 ? 'fill' : 'regular'} />
+        {badgeCount > 0 && (
+          <span
+            className="absolute right-0 top-0 flex h-3.5 min-w-3.5 items-center justify-center rounded-full px-1 text-[9px] font-bold tabular-nums text-white"
+            style={{ backgroundColor: 'var(--accent-solid)' }}
+          >
+            {badgeCount}
+          </span>
+        )}
+        {renderRightTooltip(`选包与筛选${badgeCount > 0 ? ` (${badgeCount})` : ''}`)}
+      </button>
+
+      {/* 3. Toggle All Answers */}
+      {mode !== 'table' && (
+        <button
+          type="button"
+          onClick={onToggleRevealAll}
+          aria-pressed={isRevealToggled}
+          className="group relative flex h-8 w-8 items-center justify-center rounded-lg transition-all active:scale-95 hover:bg-[var(--bg-subtle)]"
+          style={
+            isRevealToggled
+              ? {
+                  backgroundColor: 'var(--accent-soft)',
+                  color: 'var(--accent)',
+                }
+              : { color: 'var(--text-secondary)' }
+          }
+          aria-label={allRevealed ? '全部隐藏答案' : '全部展开解析'}
+          title={allRevealed ? '全部隐藏答案' : '全部展开解析'}
+        >
+          {allRevealed ? (
+            <EyeSlash size={16} weight={isRevealToggled ? 'bold' : 'regular'} />
+          ) : (
+            <Eye size={16} weight={isRevealToggled ? 'bold' : 'regular'} />
+          )}
+          {renderRightTooltip(allRevealed ? '全部隐藏答案' : '全部展开解析')}
+        </button>
+      )}
+
+      {/* Divider */}
+      <div className="my-1 h-px w-5" style={{ backgroundColor: 'var(--border-subtle)' }} />
+
+      {/* 4. Vertical Reading Mode Switcher */}
+      <div
+        className="flex flex-col items-center gap-0.5"
+        role="tablist"
+        aria-orientation="vertical"
+        aria-label="侧栏快捷切换阅读视图"
+      >
+        {MODE_ICON_ITEMS.map((item) => {
+          const active = mode === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              aria-label={item.label}
+              title={item.label}
+              onClick={() => onModeChange(item.id)}
+              className="group relative flex h-8 w-8 items-center justify-center rounded-lg transition-all active:scale-95 hover:bg-[var(--bg-subtle)]"
+              style={
+                active
+                  ? { backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }
+                  : { color: 'var(--text-muted)' }
+              }
+            >
+              <item.icon size={16} weight={active ? 'bold' : 'regular'} />
+              {renderRightTooltip(item.label)}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
 
   const renderPanelBody = (inDrawer: boolean) => (
     <div className="flex min-h-0 flex-1 flex-col">
@@ -123,8 +297,16 @@ export const QuestionNavigatorRail: React.FC<QuestionNavigatorRailProps> = ({
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="font-mono text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
-            {activeIndex > 0 ? `${activeDisplayNo ? `${activeDisplayNo} · ` : ''}${activeIndex}/${totalQuestions}` : `共 ${questions.length} 题`}
+          <span
+            className="rounded px-1.5 py-0.5 font-mono text-[11px] font-medium tabular-nums"
+            style={{
+              backgroundColor: 'var(--bg-subtle)',
+              color: 'var(--text-muted)',
+            }}
+          >
+            {activeIndex > 0
+              ? `${activeDisplayNo ? `${activeDisplayNo} · ` : ''}${activeIndex}/${totalQuestions}`
+              : `共 ${questions.length} 题`}
           </span>
           {inDrawer && (
             <button
@@ -139,105 +321,8 @@ export const QuestionNavigatorRail: React.FC<QuestionNavigatorRailProps> = ({
         </div>
       </div>
 
-      {/* Quick Reading Controls (vertical sidebar, zero overlap with reading area) */}
-      <div
-        className="shrink-0 space-y-2 border-b p-2.5"
-        style={{
-          borderColor: 'var(--border-subtle)',
-          backgroundColor: isInReadingZone ? 'var(--bg-subtle)' : undefined,
-        }}
-      >
-        <div className="flex items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => {
-              onReturnToSelection();
-              if (inDrawer) onDrawerOpenChange(false);
-            }}
-            className="inline-flex flex-1 items-center justify-center gap-1 rounded-md border px-2 py-1.5 text-xs font-semibold transition-colors hover:brightness-95"
-            style={
-              isInReadingZone
-                ? {
-                    backgroundColor: 'var(--accent-soft)',
-                    borderColor: 'var(--accent-border)',
-                    color: 'var(--accent)',
-                  }
-                : {
-                    backgroundColor: 'var(--bg-surface)',
-                    borderColor: 'var(--border-default)',
-                    color: 'var(--text-secondary)',
-                  }
-            }
-            title="回到顶部完整选择页（记住当前题号，可一键续读）"
-          >
-            <ArrowLeft size={13} weight="bold" />
-            返回选择页
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              if (inDrawer) onDrawerOpenChange(false);
-              onOpenFilterDrawer();
-            }}
-            className="relative inline-flex shrink-0 items-center justify-center gap-1 rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors hover:bg-[var(--bg-surface)]"
-            style={{
-              backgroundColor: 'var(--bg-surface)',
-              borderColor: badgeCount > 0 ? 'var(--accent-border)' : 'var(--border-default)',
-              color: badgeCount > 0 ? 'var(--accent)' : 'var(--text-secondary)',
-            }}
-            title="原地切换题库包与筛选条件"
-          >
-            <FunnelSimple size={13} weight={badgeCount > 0 ? 'fill' : 'regular'} />
-            <span>筛选</span>
-            {badgeCount > 0 && (
-              <span
-                className="inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold tabular-nums text-white"
-                style={{ backgroundColor: 'var(--accent-solid)' }}
-              >
-                {badgeCount}
-              </span>
-            )}
-          </button>
-        </div>
-
-        {/* Compact Reading Mode Switcher */}
-        <div
-          className="grid grid-cols-3 rounded-md border p-0.5"
-          style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
-          role="tablist"
-          aria-label="侧栏快捷切换阅读视图"
-        >
-          {[
-            { id: 'study' as const, label: '精读', icon: BookOpenText },
-            { id: 'self_test' as const, label: '自测', icon: ListBullets },
-            { id: 'table' as const, label: '列表', icon: Table },
-          ].map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              aria-selected={mode === item.id}
-              onClick={() => {
-                onModeChange(item.id);
-                if (inDrawer) onDrawerOpenChange(false);
-              }}
-              className="inline-flex items-center justify-center gap-1 rounded py-1 text-[11px] font-semibold transition-colors"
-              style={
-                mode === item.id
-                  ? { backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }
-                  : { color: 'var(--text-muted)' }
-              }
-            >
-              <item.icon size={12} weight={mode === item.id ? 'bold' : 'regular'} />
-              {item.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
       {/* Direct Question Jump Form */}
-      <div className="shrink-0 border-b p-3" style={{ borderColor: 'var(--border-subtle)' }}>
+      <div className="shrink-0 border-b px-3 py-2.5" style={{ borderColor: 'var(--border-subtle)' }}>
         <form onSubmit={handleSubmitJump} className="flex items-center gap-1.5">
           <input
             type="text"
@@ -252,15 +337,18 @@ export const QuestionNavigatorRail: React.FC<QuestionNavigatorRailProps> = ({
           />
           <button
             type="submit"
-            className="btn-primary shrink-0 px-2.5 py-1.5 text-xs"
-            title="跳转至指定题号"
+            className="btn-primary h-[32px] w-[32px] shrink-0 p-0"
+            aria-label="跳转至指定题号"
+            title="回车或点击跳题"
           >
-            <ArrowBendDownLeft size={14} weight="bold" />
-            跳题
+            <ArrowBendDownLeft size={15} weight="bold" />
           </button>
         </form>
         {jumpFeedback && (
-          <div className="mt-1.5 flex flex-wrap items-center justify-between gap-1 text-[11px]" style={{ color: 'var(--editorial-gold)' }}>
+          <div
+            className="mt-1.5 flex flex-wrap items-center justify-between gap-1 text-[11px]"
+            style={{ color: 'var(--editorial-gold)' }}
+          >
             <span>{jumpFeedback.text}</span>
             {hasActiveFilters && (
               <button
@@ -281,9 +369,57 @@ export const QuestionNavigatorRail: React.FC<QuestionNavigatorRailProps> = ({
         )}
       </div>
 
+      {/* Quick Section Jump Strip (lets users jump directly across all question types / chapters) */}
+      {sections.length > 1 && (
+        <div
+          className="flex shrink-0 flex-wrap gap-1 border-b px-3 py-2"
+          style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-subtle)' }}
+          aria-label="快速切换题组分组"
+        >
+          {sections.map((sec) => {
+            const isCurrent = sec.id === activeSectionId;
+            return (
+              <button
+                key={sec.id}
+                type="button"
+                onClick={() => {
+                  const gridEl = inDrawer ? drawerGridRef.current : desktopGridRef.current;
+                  const secEl = gridEl?.querySelector<HTMLElement>(`[data-nav-section="${sec.id}"]`);
+                  if (gridEl && secEl) {
+                    const delta = secEl.getBoundingClientRect().top - gridEl.getBoundingClientRect().top;
+                    gridEl.scrollTop += delta - 10;
+                  }
+                  if (sec.items[0]) {
+                    onJumpToId(sec.items[0].question.id);
+                    if (inDrawer) onDrawerOpenChange(false);
+                  }
+                }}
+                className="rounded px-1.5 py-0.5 text-[10.5px] font-medium transition-colors"
+                style={
+                  isCurrent
+                    ? {
+                        backgroundColor: 'var(--accent-solid)',
+                        color: '#FFFFFF',
+                        fontWeight: 600,
+                      }
+                    : {
+                        backgroundColor: 'var(--bg-surface)',
+                        color: 'var(--text-secondary)',
+                      }
+                }
+                title={`跳至 ${sec.shortTitle}（${sec.items.length} 题）`}
+              >
+                {getCompactSectionLabel(sec.shortTitle)}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       {/* Grouped Question Number Grid */}
       <div
-        className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3 space-y-3.5"
+        ref={inDrawer ? drawerGridRef : desktopGridRef}
+        className="min-h-0 flex-1 space-y-3.5 overflow-y-auto overscroll-contain p-3"
         tabIndex={0}
         aria-label="题号列表滚动区域"
       >
@@ -293,8 +429,11 @@ export const QuestionNavigatorRail: React.FC<QuestionNavigatorRailProps> = ({
           </div>
         ) : (
           sections.map((sec) => (
-            <div key={sec.id} className="space-y-1.5">
-              <div className="flex items-center justify-between text-[11px] font-semibold" style={{ color: 'var(--text-muted)' }}>
+            <div key={sec.id} data-nav-section={sec.id} className="space-y-1.5">
+              <div
+                className="flex items-center justify-between text-[11px] font-semibold"
+                style={{ color: 'var(--text-muted)' }}
+              >
                 <span className="truncate">{sec.shortTitle}</span>
                 <span className="shrink-0 tabular-nums">{sec.items.length}</span>
               </div>
@@ -307,25 +446,14 @@ export const QuestionNavigatorRail: React.FC<QuestionNavigatorRailProps> = ({
                     <button
                       key={q.id}
                       type="button"
+                      data-nav-active={isActive ? 'true' : undefined}
                       onClick={() => {
                         onJumpToId(q.id);
                         if (inDrawer) onDrawerOpenChange(false);
                       }}
-                      className="relative flex h-7 items-center justify-center rounded border px-0.5 font-mono text-[11px] font-medium tabular-nums transition-colors"
-                      style={
-                        isActive
-                          ? {
-                              backgroundColor: 'var(--accent-solid)',
-                              borderColor: 'var(--accent-solid)',
-                              color: '#FFFFFF',
-                              fontWeight: 700,
-                            }
-                          : {
-                              backgroundColor: 'var(--bg-subtle)',
-                              borderColor: 'var(--border-subtle)',
-                              color: 'var(--text-secondary)',
-                            }
-                      }
+                      className={`relative flex h-7 items-center justify-center rounded border px-0.5 font-mono text-[11px] font-medium tabular-nums transition-colors ${
+                        isActive ? 'nav-grid-btn-active' : 'nav-grid-btn'
+                      }`}
                       title={`${getShortNavLabel(q, globalIndex)} · ${q.stem.slice(0, 32)}`}
                     >
                       {getShortNavLabel(q, globalIndex)}
@@ -352,7 +480,7 @@ export const QuestionNavigatorRail: React.FC<QuestionNavigatorRailProps> = ({
         )}
       </div>
 
-      {/* Footer Legend & Quick Actions */}
+      {/* Clean Footer: Legend (no duplicate back button) + Actions */}
       <div
         className="shrink-0 space-y-2 border-t p-3 text-[11px]"
         style={{
@@ -361,30 +489,20 @@ export const QuestionNavigatorRail: React.FC<QuestionNavigatorRailProps> = ({
         }}
       >
         <div className="flex items-center justify-between" style={{ color: 'var(--text-muted)' }}>
-          <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: 'var(--editorial-gold)' }} />
-            错题订正
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: 'var(--accent)' }} />
-            含参考图
-          </span>
-          <button
-            type="button"
-            onClick={() => {
-              onReturnToSelection();
-              if (inDrawer) onDrawerOpenChange(false);
-            }}
-            className="inline-flex items-center gap-0.5 font-semibold hover:underline"
-            style={{ color: 'var(--accent)' }}
-            title="回到顶部完整选择页（记住当前题号）"
-          >
-            <ArrowUp size={12} weight="bold" />
-            回选择页
-          </button>
+          <div className="flex items-center gap-3">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full" style={{ backgroundColor: 'var(--editorial-gold)' }} />
+              错题订正
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full" style={{ backgroundColor: 'var(--accent)' }} />
+              含参考图
+            </span>
+          </div>
+          <span className="font-mono tabular-nums opacity-80">共 {totalQuestions} 题</span>
         </div>
 
-        {mode !== 'table' && (
+        {inDrawer && mode !== 'table' && (
           <button
             type="button"
             onClick={onToggleRevealAll}
@@ -415,13 +533,16 @@ export const QuestionNavigatorRail: React.FC<QuestionNavigatorRailProps> = ({
 
   return (
     <>
-      {/* Desktop Sticky Right Rail */}
+      {/* Desktop Sticky Right Rail + Bottom-Right Vertical Icon Dock */}
       <aside className="no-print hidden xl:block xl:w-64 2xl:w-72 shrink-0">
-        <div
-          className="surface-card sticky top-20 flex max-h-[calc(100vh-6.25rem)] flex-col overflow-hidden"
-          aria-label="题号快速导航"
-        >
-          {renderPanelBody(false)}
+        <div className="sticky top-20 flex max-h-[calc(100vh-6.25rem)] flex-col gap-2.5">
+          <div
+            className="surface-card flex min-h-0 flex-1 flex-col overflow-hidden"
+            aria-label="题号快速导航"
+          >
+            {renderPanelBody(false)}
+          </div>
+          {renderDesktopVerticalDock()}
         </div>
       </aside>
 

@@ -87,12 +87,12 @@ export const ReadingFloatingDock: React.FC<ReadingFloatingDockProps> = ({
     };
   }, [modeMenuOpen]);
 
-  // In reading modes on xl+, QuestionNavigatorRail hosts these actions on the right sidebar.
-  // In table mode (no rail) or < xl screens, show this slim vertical icon dock in the right margin.
-  const visibilityClass = mode === 'table' ? 'flex' : 'flex xl:hidden';
+  // On xl+, QuestionNavigatorRail + its bottom-right vertical icon dock handle all 3 modes.
+  // On < xl screens, show this slim vertical icon dock in the right margin.
+  const visibilityClass = 'flex xl:hidden';
 
   const showReadingActions = isInReadingZone;
-  const showNavTrigger = mode !== 'table';
+  const showNavTrigger = true;
   if (!showReadingActions && !showNavTrigger) return null;
 
   const badgeCount = activeFilterCount + (hasBankFilter ? 1 : 0);

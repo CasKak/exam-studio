@@ -263,6 +263,26 @@ button:disabled {
     scroll-margin-top: 84px;
   }
 
+  /* Navigator question number tile with crisp hover feedback in light & dark mode */
+  .nav-grid-btn {
+    background-color: var(--bg-subtle);
+    border-color: var(--border-subtle);
+    color: var(--text-secondary);
+  }
+
+  .nav-grid-btn:hover {
+    background-color: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent);
+  }
+
+  .nav-grid-btn-active {
+    background-color: var(--accent-solid);
+    border-color: var(--accent-solid);
+    color: #FFFFFF;
+    font-weight: 700;
+  }
+
   .btn-primary {
     display: inline-flex;
     align-items: center;
