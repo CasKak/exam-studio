@@ -25,14 +25,22 @@ describe('Question Bank Reader API (Facets, Natural Sorting & Filters)', () => {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
 
-  it('returns accurate bank-scoped facets matching Class Quiz (70/40/40) and Final Bank (117)', async () => {
+  it('returns accurate bank-scoped facets matching Class Quiz (150), Final Bank (117), and Integrated Bank (421)', async () => {
     const allRes = await request(bundle.app)
       .get('/api/questions/facets')
       .query({ courseId: seCourseId })
       .expect(200);
-    expect(allRes.body.facets.total).toBe(267);
+    expect(allRes.body.facets.total).toBe(688);
     expect(allRes.body.facets.withImagesCount).toBe(7);
     expect(allRes.body.facets.wrongCount).toBe(0);
+    expect(allRes.body.facets.byType.multiple_choice).toBe(23);
+
+    const integratedRes = await request(bundle.app)
+      .get('/api/questions/facets')
+      .query({ courseId: seCourseId, bankId: 'bank-se-integrated_bank' })
+      .expect(200);
+    expect(integratedRes.body.facets.total).toBe(421);
+    expect(integratedRes.body.facets.byType.multiple_choice).toBe(23);
 
     const quizRes = await request(bundle.app)
       .get('/api/questions/facets')
@@ -117,7 +125,7 @@ describe('Question Bank Reader API (Facets, Natural Sorting & Filters)', () => {
       .query({
         courseId: seCourseId,
         sortBy: 'external_no',
-        pageSize: 300,
+        pageSize: 800,
       })
       .expect(200);
     expect(extRes.body.items[0].externalNo).toBe('001');

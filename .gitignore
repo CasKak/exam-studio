@@ -11,6 +11,8 @@ data/
 # Internal audit & local temporary deliverables
 docs/最终交付/
 docs/目录/
+docs/12.27/
+scripts/__pycache__/
 
 # Environment & logs
 .env

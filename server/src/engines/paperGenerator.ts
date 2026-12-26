@@ -335,7 +335,7 @@ export function generatePaper(
     }
   } else {
     // Chapter practice or wrong book practice without explicit type sections
-    const limit = req.limit && req.limit > 0 ? Math.min(300, Math.floor(req.limit)) : Math.min(30, pool.length);
+    const limit = req.limit && req.limit > 0 ? Math.min(1000, Math.floor(req.limit)) : Math.min(30, pool.length);
     const effectiveStrategy = req.mode === 'wrong_book' ? 'wrong_first' : strategy;
     const picked = selectWithStrategy(pool, limit, effectiveStrategy, history, req.difficultyWeights, rng);
 

@@ -636,7 +636,7 @@ export function listQuestions(
 
   const whereSql = where.join(' AND ');
   const page = Math.max(1, filter.page || 1);
-  const pageSize = Math.max(1, Math.min(500, filter.pageSize || 30));
+  const pageSize = Math.max(1, Math.min(1000, filter.pageSize || 30));
   const offset = (page - 1) * pageSize;
   const sortBy: QuestionSortBy = filter.sortBy || 'created_desc';
   const tagFilter = filter.tag?.trim();

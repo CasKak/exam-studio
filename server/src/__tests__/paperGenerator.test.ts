@@ -82,7 +82,7 @@ describe('Paper Generator Engine', () => {
       emptyHistory,
     );
 
-    expect(paper.items.length).toBe(5);
+    expect(paper.items.length).toBe(9);
     expect(paper.preview.warnings.length).toBe(1);
     expect(paper.preview.warnings[0]).toContain('库存不足');
   });

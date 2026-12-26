@@ -296,6 +296,7 @@ function ensureDefaultSettings(db: DatabaseSync): void {
 }
 
 interface SeedPayload {
+  version?: string;
   course: {
     code: string;
     name: string;
@@ -335,6 +336,7 @@ function seedIfEmpty(db: DatabaseSync, seedDir: string, targetDiagramsDir: strin
   const countRow = db.prepare('SELECT COUNT(*) as c FROM courses').get() as { c: number };
   if (countRow.c > 0) {
     copySeedDiagrams(seedDir, targetDiagramsDir);
+    syncBuiltinSeedUpdates(db, seedDir);
     return 'existing';
   }
 
@@ -418,9 +420,154 @@ function seedIfEmpty(db: DatabaseSync, seedDir: string, targetDiagramsDir: strin
         VALUES (?, ?, ?)
       `).run('se_historical_wrong_nos', JSON.stringify(payload.historicalWrongExternalNos), now);
     }
+
+    db.prepare(`
+      INSERT OR REPLACE INTO app_settings (key, value_json, updated_at)
+      VALUES (?, ?, ?)
+    `).run('se_seed_version', JSON.stringify(payload.version || '1.0.0'), now);
   });
 
   return 'seeded';
+}
+
+/**
+ * Safely merge newly added built-in seed banks and questions into an existing database
+ * (e.g. when upgrading ExamStudio from v1.0.5 -> v1.0.6) without touching user progress,
+ * exam sessions, wrong book entries, or custom courses/banks.
+ */
+function syncBuiltinSeedUpdates(db: DatabaseSync, seedDir: string): void {
+  const seedFile = path.join(seedDir, 'software_engineering.json');
+  if (!fs.existsSync(seedFile)) return;
+
+  const courseId = 'course-se-2026';
+  const builtinCourse = db
+    .prepare('SELECT id FROM courses WHERE id = ?')
+    .get(courseId) as { id: string } | undefined;
+  if (!builtinCourse) return;
+
+  let payload: SeedPayload;
+  try {
+    payload = JSON.parse(fs.readFileSync(seedFile, 'utf-8')) as SeedPayload;
+  } catch {
+    return;
+  }
+
+  const targetVersion = payload.version || '1.0.0';
+  const versionRow = db
+    .prepare('SELECT value_json FROM app_settings WHERE key = ?')
+    .get('se_seed_version') as { value_json: string } | undefined;
+  let currentVersion = '';
+  if (versionRow) {
+    try {
+      currentVersion = String(JSON.parse(versionRow.value_json) || '');
+    } catch {
+      currentVersion = '';
+    }
+  }
+
+  const existingBankRows = db
+    .prepare('SELECT id FROM question_banks WHERE course_id = ?')
+    .all(courseId) as Array<{ id: string }>;
+  const existingBankIds = new Set(existingBankRows.map((r) => r.id));
+  const hasMissingBank = payload.banks.some((b) => !existingBankIds.has(`bank-se-${b.key}`));
+
+  if (currentVersion === targetVersion && !hasMissingBank) {
+    return;
+  }
+
+  const now = new Date().toISOString();
+  runInTransaction(db, () => {
+    db.prepare(`
+      UPDATE courses SET description = ?, updated_at = ?
+      WHERE id = ? AND is_builtin = 1
+    `).run(payload.course.description, now, courseId);
+
+    const existingBankRowsInTx = db
+      .prepare('SELECT id, name FROM question_banks WHERE course_id = ?')
+      .all(courseId) as Array<{ id: string; name: string }>;
+    const existingBankIdSet = new Set(existingBankRowsInTx.map((r) => r.id));
+    const existingBankByName = new Map(existingBankRowsInTx.map((r) => [r.name, r.id]));
+
+    // Collect both content_hash and (bank_id + external_no) across active & soft-deleted rows to avoid duplicates
+    const existingRows = db
+      .prepare('SELECT bank_id, external_no, content_hash FROM questions WHERE course_id = ?')
+      .all(courseId) as Array<{ bank_id: string; external_no: string; content_hash: string }>;
+    const existingHashes = new Set(existingRows.map((r) => r.content_hash));
+    const existingBankNos = new Set(existingRows.map((r) => `${r.bank_id}::${r.external_no}`));
+
+    const insertBank = db.prepare(`
+      INSERT OR IGNORE INTO question_banks (id, course_id, name, description, source_type, created_at)
+      VALUES (?, ?, ?, ?, ?, ?)
+    `);
+    const bankMetaMap = new Map(payload.banks.map((b) => [b.key, b]));
+    const bankIdMap = new Map<string, string>();
+    for (const bank of payload.banks) {
+      const canonicalId = `bank-se-${bank.key}`;
+      if (existingBankIdSet.has(canonicalId)) {
+        bankIdMap.set(bank.key, canonicalId);
+      } else if (existingBankByName.has(bank.name)) {
+        // Legacy bank already exists under an earlier ID (e.g. bank-se-quiz_1215)
+        bankIdMap.set(bank.key, existingBankByName.get(bank.name)!);
+      } else {
+        bankIdMap.set(bank.key, canonicalId);
+      }
+    }
+
+    const insertQuestion = db.prepare(`
+      INSERT INTO questions (
+        id, course_id, bank_id, external_no, chapter, type, sub_type, difficulty,
+        default_score, stem, options_json, answer_json, accepted_aliases_json,
+        scoring_points_json, explanation, explanation_images_json, source_ref,
+        tags_json, content_hash, created_at, updated_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `);
+
+    for (const q of payload.questions) {
+      const bankId = bankIdMap.get(q.bankKey) || Array.from(bankIdMap.values())[0];
+      const bankNoKey = `${bankId}::${q.externalNo}`;
+      if (existingHashes.has(q.contentHash) || existingBankNos.has(bankNoKey)) {
+        continue;
+      }
+      if (!existingBankIdSet.has(bankId)) {
+        const meta = bankMetaMap.get(q.bankKey);
+        if (meta) {
+          insertBank.run(bankId, courseId, meta.name, meta.description, meta.sourceType, now);
+          existingBankIdSet.add(bankId);
+        }
+      }
+      const qId = `q-se-${q.bankKey}-${q.externalNo.toLowerCase()}-${crypto.randomBytes(2).toString('hex')}`;
+      insertQuestion.run(
+        qId,
+        courseId,
+        bankId,
+        q.externalNo,
+        q.chapter,
+        q.type,
+        q.subType ?? null,
+        q.difficulty,
+        q.defaultScore,
+        q.stem,
+        JSON.stringify(q.options ?? []),
+        JSON.stringify(q.answer),
+        JSON.stringify(q.acceptedAliases ?? []),
+        JSON.stringify(q.scoringPoints ?? []),
+        q.explanation ?? '',
+        JSON.stringify(q.explanationImages ?? []),
+        q.sourceRef ?? '',
+        JSON.stringify(q.tags ?? []),
+        q.contentHash,
+        now,
+        now,
+      );
+      existingHashes.add(q.contentHash);
+      existingBankNos.add(bankNoKey);
+    }
+
+    db.prepare(`
+      INSERT OR REPLACE INTO app_settings (key, value_json, updated_at)
+      VALUES (?, ?, ?)
+    `).run('se_seed_version', JSON.stringify(targetVersion), now);
+  });
 }
 
 function copySeedDiagrams(seedDir: string, targetDiagramsDir: string): void {
