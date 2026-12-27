@@ -11,6 +11,7 @@ import {
   Lightning,
   PaperPlaneRight,
   Repeat,
+  Shuffle,
   Sparkle,
   WarningCircle,
   XCircle,
@@ -93,6 +94,7 @@ export const ExamSessionPage: React.FC = () => {
   const [savingText, setSavingText] = useState('');
   const [submitModalOpen, setSubmitModalOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [retaking, setRetaking] = useState(false);
   const [gradingItemId, setGradingItemId] = useState<string | null>(null);
   const [llmLoadingItemId, setLlmLoadingItemId] = useState<string | null>(null);
   const [reviewFilter, setReviewFilter] = useState<'all' | 'wrong' | 'subjective' | 'flagged'>('all');
@@ -444,6 +446,54 @@ export const ExamSessionPage: React.FC = () => {
     }
   };
 
+  const handleRetakeSamePaper = async () => {
+    if (!session || retaking) return;
+    setRetaking(true);
+    try {
+      const res = await api.retakeSession(session.id);
+      await refreshCourses();
+      navigate(`/exam/${res.session.id}`);
+    } catch (err) {
+      notify((err as Error).message, 'error');
+    } finally {
+      setRetaking(false);
+    }
+  };
+
+  const handleRedrawSameChapterScores = async () => {
+    if (!session || retaking) return;
+    const targets = (session.byChapterStats || [])
+      .map((st) => ({ chapter: st.chapter, targetScore: Math.round(st.maxScore) }))
+      .filter((t) => t.targetScore > 0);
+    if (targets.length === 0) {
+      notify('当前试卷无可用章节分值信息。', 'info');
+      return;
+    }
+    setRetaking(true);
+    try {
+      const baseTitle = session.title.replace(/（同卷重考）|（同分值重抽）$/g, '').trim();
+      const res = await api.createSession({
+        courseId: session.courseId,
+        title: `${baseTitle}（同分值重抽）`,
+        mode: 'mock_exam',
+        feedbackMode: session.feedbackMode,
+        durationMinutes: session.durationMinutes,
+        chapterScoreTargets: targets,
+        chapterScoreStyle: 'auto',
+        strategy: 'unpracticed_first',
+      });
+      if (res.warnings?.length) {
+        notify(res.warnings[0], 'info');
+      }
+      await refreshCourses();
+      navigate(`/exam/${res.session.id}`);
+    } catch (err) {
+      notify((err as Error).message, 'error');
+    } finally {
+      setRetaking(false);
+    }
+  };
+
   // Keyboard shortcuts during taking view
   const currentItem = session?.items[currentIndex] || null;
   useEffect(() => {
@@ -510,9 +560,30 @@ export const ExamSessionPage: React.FC = () => {
               <h1 className="m-0 truncate text-sm sm:text-base font-bold">{session.title} · 成绩单与解析</h1>
             </div>
             <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                disabled={retaking}
+                onClick={handleRetakeSamePaper}
+                className="btn-secondary shrink-0 whitespace-nowrap py-1.5 text-xs"
+              >
+                <Repeat size={15} weight="bold" />
+                同卷重考
+              </button>
+              {(session.byChapterStats || []).length > 0 && (
+                <button
+                  type="button"
+                  disabled={retaking}
+                  onClick={handleRedrawSameChapterScores}
+                  className="btn-secondary shrink-0 whitespace-nowrap py-1.5 text-xs"
+                >
+                  <Shuffle size={15} weight="bold" />
+                  按同分值重抽一份
+                </button>
+              )}
               {wrongCount > 0 && (
                 <button
                   type="button"
+                  disabled={retaking}
                   onClick={handleRetryWrongItems}
                   className="btn-primary shrink-0 whitespace-nowrap py-1.5 text-xs"
                 >
@@ -610,13 +681,15 @@ export const ExamSessionPage: React.FC = () => {
                 ))}
               </div>
               <div className="space-y-2">
-                <div className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>按章节得分率</div>
-                <div className="max-h-36 space-y-2 overflow-y-auto pr-1">
+                <div className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>按章节得分（实得 / 满分）</div>
+                <div className="max-h-48 space-y-2 overflow-y-auto pr-1">
                   {(session.byChapterStats || []).map((st) => (
                     <div key={st.chapter} className="space-y-1">
                       <div className="flex justify-between gap-2 text-xs tabular-nums">
                         <span className="truncate">{st.chapter}</span>
-                        <span className="shrink-0 font-medium">{st.accuracy}%</span>
+                        <span className="shrink-0 font-medium">
+                          {st.score}/{st.maxScore} ({st.accuracy}%)
+                        </span>
                       </div>
                       <div className="h-1.5 overflow-hidden rounded-full" style={{ backgroundColor: 'var(--bg-subtle)' }}>
                         <div
@@ -854,38 +927,40 @@ export const ExamSessionPage: React.FC = () => {
               )}
 
               {/* Prev / Next Controls */}
-              <div className="flex items-center justify-between border-t pt-4" style={{ borderColor: 'var(--border-default)' }}>
-                <button
-                  type="button"
-                  disabled={currentIndex === 0}
-                  onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
-                  className="btn-secondary"
-                >
-                  <ArrowLeft size={16} />
-                  上一题
-                </button>
+              <div className="flex items-center justify-between gap-3 border-t pt-4" style={{ borderColor: 'var(--border-default)' }}>
+                <div className="flex items-center gap-2.5">
+                  <button
+                    type="button"
+                    disabled={currentIndex === 0}
+                    onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
+                    className="btn-secondary"
+                  >
+                    <ArrowLeft size={16} />
+                    上一题
+                  </button>
+                  {currentIndex < session.items.length - 1 ? (
+                    <button
+                      type="button"
+                      onClick={() => setCurrentIndex((i) => Math.min(session.items.length - 1, i + 1))}
+                      className="btn-primary"
+                    >
+                      下一题
+                      <ArrowRight size={16} />
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setSubmitModalOpen(true)}
+                      className="btn-primary"
+                    >
+                      完成并交卷
+                      <PaperPlaneRight size={16} weight="fill" />
+                    </button>
+                  )}
+                </div>
                 <span className="text-xs tabular-nums" style={{ color: 'var(--text-muted)' }}>
                   {currentIndex + 1} / {session.items.length}
                 </span>
-                {currentIndex < session.items.length - 1 ? (
-                  <button
-                    type="button"
-                    onClick={() => setCurrentIndex((i) => Math.min(session.items.length - 1, i + 1))}
-                    className="btn-primary"
-                  >
-                    下一题
-                    <ArrowRight size={16} />
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setSubmitModalOpen(true)}
-                    className="btn-primary"
-                  >
-                    完成并交卷
-                    <PaperPlaneRight size={16} weight="fill" />
-                  </button>
-                )}
               </div>
             </div>
           )}
@@ -924,9 +999,9 @@ export const ExamSessionPage: React.FC = () => {
                     border = 'var(--danger-border)';
                   }
                 } else if (answered) {
-                  bg = 'var(--accent-soft)';
-                  color = 'var(--accent)';
-                  border = 'var(--accent-border)';
+                  bg = 'var(--answered-bg)';
+                  color = 'var(--answered-text)';
+                  border = 'var(--answered-border)';
                 }
 
                 return (
@@ -939,7 +1014,11 @@ export const ExamSessionPage: React.FC = () => {
                       backgroundColor: bg,
                       color,
                       borderColor: isCur ? 'var(--accent)' : border,
-                      boxShadow: isCur ? '0 0 0 2px var(--accent-soft)' : undefined,
+                      boxShadow: isCur
+                        ? answered && !it.isGraded
+                          ? '0 0 0 2px var(--bg-surface), 0 0 0 4px var(--accent)'
+                          : '0 0 0 2px var(--accent-soft)'
+                        : undefined,
                     }}
                   >
                     {idx + 1}
@@ -957,7 +1036,7 @@ export const ExamSessionPage: React.FC = () => {
 
             <div className="flex flex-wrap gap-3 border-t pt-3 text-[11px]" style={{ borderColor: 'var(--border-default)', color: 'var(--text-muted)' }}>
               <span className="inline-flex items-center gap-1">
-                <span className="h-2.5 w-2.5 rounded-xs border" style={{ backgroundColor: 'var(--accent-soft)', borderColor: 'var(--accent-border)' }} />
+                <span className="h-2.5 w-2.5 rounded-xs border" style={{ backgroundColor: 'var(--answered-bg)', borderColor: 'var(--answered-border)' }} />
                 已答
               </span>
               <span className="inline-flex items-center gap-1">
@@ -1050,7 +1129,7 @@ const QuestionAnswerInput: React.FC<{
             单击选中答案，双击选项可直接完成选择并跳转下一题
           </div>
         )}
-        <div className={q.type === 'true_false' ? 'grid grid-cols-2 gap-3' : 'space-y-2.5'}>
+        <div className="space-y-2.5">
           {opts.map((opt) => {
             const active = selected === opt.key;
             return (

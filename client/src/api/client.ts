@@ -147,11 +147,17 @@ export const api = {
       body: JSON.stringify(body),
     }),
   listSessions: (courseId: string, limit = 25) =>
-    request<{ sessions: ExamSession[] }>(`/api/sessions?courseId=${encodeURIComponent(courseId)}&limit=${limit}`),
+    request<{ sessions: ExamSession[]; totalCount?: number }>(
+      `/api/sessions?courseId=${encodeURIComponent(courseId)}&limit=${limit}`,
+    ),
   createSession: (body: PaperGenerationRequest) =>
     request<{ session: ExamSessionDetail; warnings: string[] }>('/api/sessions', {
       method: 'POST',
       body: JSON.stringify(body),
+    }),
+  retakeSession: (id: string) =>
+    request<{ session: ExamSessionDetail }>(`/api/sessions/${id}/retake`, {
+      method: 'POST',
     }),
   getSession: (id: string) =>
     request<{ session: ExamSessionDetail }>(`/api/sessions/${id}`),

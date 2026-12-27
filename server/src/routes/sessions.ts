@@ -3,6 +3,7 @@ import type { PaperGenerationRequest } from '@shared/types';
 import type { DatabaseContext } from '../db/connection';
 import {
   adjustExamItemScore,
+  countExamSessions,
   createExamSession,
   deleteExamSession,
   getAllCourseQuestions,
@@ -56,7 +57,8 @@ export function createSessionsRouter(ctx: DatabaseContext): Router {
     }
     const limit = req.query.limit ? Number(req.query.limit) : 25;
     const sessions = listExamSessions(ctx.db, courseId, limit);
-    res.json({ sessions });
+    const totalCount = countExamSessions(ctx.db, courseId);
+    res.json({ sessions, totalCount });
   });
 
   router.post('/', (req, res) => {
@@ -185,6 +187,41 @@ export function createSessionsRouter(ctx: DatabaseContext): Router {
     } catch (err) {
       next(err);
     }
+  });
+
+  router.post('/:id/retake', (req, res) => {
+    const orig = getExamSessionDetail(ctx.db, req.params.id);
+    if (!orig) {
+      res.status(404).json({ error: '历史试卷会话不存在。' });
+      return;
+    }
+
+    const liveById = new Map(getAllCourseQuestions(ctx.db, orig.courseId).map((q) => [q.id, q]));
+    const items = orig.items
+      .map((it) => {
+        const question = liveById.get(it.questionId) || it.question;
+        if (!question) return null;
+        return { question, maxScore: it.maxScore };
+      })
+      .filter((x): x is NonNullable<typeof x> => x !== null);
+
+    if (items.length === 0) {
+      res.status(400).json({ error: '原试卷中的题目已不存在，无法同卷重考。' });
+      return;
+    }
+
+    const baseTitle = orig.title.replace(/（同卷重考）$/, '').trim();
+    const session = createExamSession(ctx.db, {
+      courseId: orig.courseId,
+      title: `${baseTitle}（同卷重考）`,
+      mode: orig.mode,
+      feedbackMode: orig.feedbackMode,
+      blueprintId: orig.blueprintId,
+      durationMinutes: orig.durationMinutes,
+      items,
+    });
+
+    res.status(201).json({ session });
   });
 
   router.delete('/:id', (req, res) => {

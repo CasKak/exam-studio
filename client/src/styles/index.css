@@ -22,6 +22,10 @@
   --accent-soft: #E7F3F2;
   --accent-border: #99CECB;
 
+  --answered-bg: #2563EB;
+  --answered-text: #FFFFFF;
+  --answered-border: #1D4ED8;
+
   --editorial-gold: #9A4A20;
 
   --success: #006F6C;
@@ -61,6 +65,10 @@ html.dark {
   --accent-hover: #006A67;
   --accent-soft: rgba(45, 196, 190, 0.14);
   --accent-border: rgba(50, 184, 178, 0.38);
+
+  --answered-bg: #2563EB;
+  --answered-text: #FFFFFF;
+  --answered-border: #60A5FA;
 
   --editorial-gold: #E59866;
 

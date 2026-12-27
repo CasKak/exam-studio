@@ -62,6 +62,24 @@ describe('ExamStudio End-to-End API Integration', () => {
     expect(chSess.body.session.maxScore).toBe(50);
     expect(chSess.body.session.items.reduce((s: number, it: { maxScore: number }) => s + it.maxScore, 0)).toBe(50);
 
+    // Retake exact same paper (same question order & exact per-item maxScore)
+    const retakeRes = await request(bundle.app)
+      .post(`/api/sessions/${chSess.body.session.id}/retake`)
+      .expect(201);
+    expect(retakeRes.body.session.id).not.toBe(chSess.body.session.id);
+    expect(retakeRes.body.session.title).toBe('重点三章 50 分冲刺卷（同卷重考）');
+    expect(retakeRes.body.session.maxScore).toBe(50);
+    expect(
+      retakeRes.body.session.items.map((it: { questionId: string; maxScore: number }) => [it.questionId, it.maxScore]),
+    ).toEqual(
+      chSess.body.session.items.map((it: { questionId: string; maxScore: number }) => [it.questionId, it.maxScore]),
+    );
+
+    // Session history list returns accurate totalCount
+    const listRes = await request(bundle.app).get(`/api/sessions?courseId=${se.id}&limit=1`).expect(200);
+    expect(listRes.body.sessions.length).toBe(1);
+    expect(listRes.body.totalCount).toBe(2);
+
     const chaptersRes = await request(bundle.app).get(`/api/courses/${se.id}/chapters`).expect(200);
     expect(chaptersRes.body.chapters.length).toBeGreaterThanOrEqual(14);
 

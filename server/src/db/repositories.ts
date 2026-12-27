@@ -1243,10 +1243,18 @@ function mapSessionRow(r: Record<string, unknown>): ExamSession {
 }
 
 export function listExamSessions(db: DatabaseSync, courseId: string, limit = 25): ExamSession[] {
+  const safeLimit = Math.max(1, Math.min(500, Math.floor(Number(limit) || 25)));
   const rows = db
     .prepare('SELECT * FROM exam_sessions WHERE course_id = ? ORDER BY started_at DESC LIMIT ?')
-    .all(courseId, limit) as Array<Record<string, unknown>>;
+    .all(courseId, safeLimit) as Array<Record<string, unknown>>;
   return rows.map(mapSessionRow);
+}
+
+export function countExamSessions(db: DatabaseSync, courseId: string): number {
+  const row = db
+    .prepare('SELECT COUNT(*) as c FROM exam_sessions WHERE course_id = ?')
+    .get(courseId) as { c: number } | undefined;
+  return Number(row?.c || 0);
 }
 
 export function getExamSessionDetail(db: DatabaseSync, sessionId: string): ExamSessionDetail | null {

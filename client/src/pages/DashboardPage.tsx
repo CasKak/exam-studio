@@ -35,19 +35,22 @@ export const DashboardPage: React.FC = () => {
   const [chapters, setChapters] = useState<ChapterStat[]>([]);
   const [banks, setBanks] = useState<QuestionBank[]>([]);
   const [sessions, setSessions] = useState<ExamSession[]>([]);
+  const [totalSessionsCount, setTotalSessionsCount] = useState(0);
+  const [showAllSessions, setShowAllSessions] = useState(false);
   const [busy, setBusy] = useState(false);
 
-  const loadData = async (courseId: string) => {
+  const loadData = async (courseId: string, expandAll = false) => {
     if (!courseId) return;
     try {
       const [chRes, bkRes, sessRes] = await Promise.all([
         api.listChapters(courseId),
         api.listBanks(courseId),
-        api.listSessions(courseId, 12),
+        api.listSessions(courseId, expandAll ? 200 : 12),
       ]);
       setChapters(chRes.chapters);
       setBanks(bkRes.banks);
       setSessions(sessRes.sessions);
+      setTotalSessionsCount(sessRes.totalCount ?? sessRes.sessions.length);
     } catch (err) {
       notify((err as Error).message, 'error');
     }
@@ -55,9 +58,36 @@ export const DashboardPage: React.FC = () => {
 
   useEffect(() => {
     if (activeCourseId) {
-      loadData(activeCourseId);
+      setShowAllSessions(false);
+      loadData(activeCourseId, false);
     }
   }, [activeCourseId]);
+
+  const handleToggleAllSessions = async () => {
+    if (!activeCourseId) return;
+    const next = !showAllSessions;
+    setShowAllSessions(next);
+    try {
+      const res = await api.listSessions(activeCourseId, next ? 200 : 12);
+      setSessions(res.sessions);
+      setTotalSessionsCount(res.totalCount ?? res.sessions.length);
+    } catch (err) {
+      notify((err as Error).message, 'error');
+    }
+  };
+
+  const handleRetakeSession = async (sessionId: string) => {
+    setBusy(true);
+    try {
+      const res = await api.retakeSession(sessionId);
+      await refreshCourses();
+      navigate(`/exam/${res.session.id}`);
+    } catch (err) {
+      notify((err as Error).message, 'error');
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const handleQuickMockExam = async (blueprintIdOverride?: string) => {
     if (!activeCourse) return;
@@ -107,6 +137,7 @@ export const DashboardPage: React.FC = () => {
     try {
       await api.deleteSession(sessionId);
       setSessions((prev) => prev.filter((s) => s.id !== sessionId));
+      setTotalSessionsCount((c) => Math.max(0, c - 1));
       await refreshCourses();
       notify('已删除练习记录', 'success');
     } catch (err) {
@@ -525,11 +556,30 @@ export const DashboardPage: React.FC = () => {
 
       {/* Recent Sessions */}
       <section className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="m-0 text-base font-bold">最近练习与模拟考记录</h2>
-          <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
-            未交卷记录可随时继续作答
-          </span>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <h2 className="m-0 text-base font-bold">
+              {showAllSessions ? '全部历史练习与模拟考记录' : '最近练习与模拟考记录'}
+            </h2>
+            {totalSessionsCount > 0 && (
+              <Badge variant="neutral">共 {totalSessionsCount} 条</Badge>
+            )}
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
+              未交卷记录可随时继续作答
+            </span>
+            {totalSessionsCount > 12 && (
+              <button
+                type="button"
+                onClick={handleToggleAllSessions}
+                className="text-xs font-semibold hover:underline"
+                style={{ color: 'var(--accent)' }}
+              >
+                {showAllSessions ? '收起至最近 12 条' : `查看全部历史记录（${totalSessionsCount} 条）`}
+              </button>
+            )}
+          </div>
         </div>
 
         {sessions.length === 0 ? (
@@ -586,6 +636,18 @@ export const DashboardPage: React.FC = () => {
                         >
                           {s.status === 'submitted' ? '查看解析' : '继续作答'}
                         </button>
+                        {s.status === 'submitted' && (
+                          <button
+                            type="button"
+                            disabled={busy}
+                            onClick={() => handleRetakeSession(s.id)}
+                            className="btn-ghost px-2.5 py-1 text-xs font-medium"
+                            style={{ color: 'var(--accent)' }}
+                            title="用完全相同的题目与分值重新作答一次"
+                          >
+                            同卷重考
+                          </button>
+                        )}
                         <button
                           type="button"
                           onClick={() => handleDeleteSession(s.id)}
