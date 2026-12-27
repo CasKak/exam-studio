@@ -1,6 +1,6 @@
 {
   "name": "exam-studio",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "examStudio": {
     "minShellVersion": "1.1.0"
   },

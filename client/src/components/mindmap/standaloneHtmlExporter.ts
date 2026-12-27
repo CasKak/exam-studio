@@ -169,10 +169,40 @@ export function buildStandaloneMindMapHtml(mindmap: CourseMindMap): string {
     background: var(--surface); border: 1px solid var(--border); font-size: 11px; color: var(--muted);
     opacity: 0.92; pointer-events: none;
   }
+  .diag-box {
+    margin-top: 7px; border: 1px solid #cbd5e1; border-radius: 7px; overflow: hidden;
+    background: #ffffff; cursor: zoom-in; transition: box-shadow 0.15s;
+  }
+  .diag-box:hover { box-shadow: 0 3px 10px rgba(0,111,108,0.18); border-color: #006f6c; }
+  .diag-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    padding: 4px 8px; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;
+    font-size: 10.5px; font-weight: 700; color: #1e293b;
+  }
+  .diag-head span:last-child { color: #006f6c; flex-shrink: 0; }
+  .diag-svg { padding: 6px; background: #ffffff; }
+  .diag-box.compact .diag-svg { max-height: 148px; overflow: hidden; padding: 4px; }
+  .diag-cap { padding: 5px 8px; background: #f8fafc; border-top: 1px solid #e2e8f0; font-size: 11px; color: #475569; }
+  .lightbox {
+    position: fixed; inset: 0; z-index: 999; background: rgba(15, 23, 42, 0.78);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+    backdrop-filter: blur(2px);
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-panel {
+    width: 100%; max-width: 960px; max-height: 92vh; background: #ffffff; border-radius: 12px;
+    overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  }
+  .lightbox-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 12px 16px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; color: #0f172a;
+  }
+  .lightbox-body { flex: 1; overflow: auto; padding: 18px; display: flex; justify-content: center; align-items: center; background: #ffffff; }
   @media print {
     html, body { height: auto; overflow: visible; background: #fff; }
-    .toolbar, .inspector, .hint-bar { display: none !important; }
+    .toolbar, .inspector, .hint-bar, .lightbox { display: none !important; }
     .outline-view { max-width: 100%; padding: 0; overflow: visible; }
+    .diag-box { break-inside: avoid; }
   }
 </style>
 </head>
@@ -216,9 +246,22 @@ export function buildStandaloneMindMapHtml(mindmap: CourseMindMap): string {
         <h2 class="insp-title" id="inspTitle">点击左侧任意节点</h2>
       </div>
       <div class="insp-body" id="inspBody">
-        <p style="color:var(--muted);">点击思维导图中的任意节点查看完整要点、口诀、B 站对应时间戳，并标记你的复习掌握状态（自动保存在本机浏览器）。</p>
+        <p style="color:var(--muted);">点击思维导图中的任意节点查看完整要点、例题图示、口诀、B 站对应时间戳，并标记你的复习掌握状态（自动保存在本机浏览器）。</p>
       </div>
     </aside>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-panel" id="lightboxPanel">
+    <div class="lightbox-head">
+      <div>
+        <div id="lbTitle" style="font-size:14px;font-weight:800;"></div>
+        <div id="lbCap" style="font-size:11.5px;color:#475569;margin-top:2px;"></div>
+      </div>
+      <button class="btn" id="lbClose" type="button">关闭 (Esc)</button>
+    </div>
+    <div class="lightbox-body" id="lbBody"></div>
   </div>
 </div>
 
@@ -303,6 +346,47 @@ function updateHeaderStats() {
   sub.textContent = (MINDMAP.sourceLabel || '离线交互还原版') + ' · 共 ' + total + ' 个知识节点 · 已掌握 ' + mastered + '/' + total;
 }
 
+let diagRenderSeq = 0;
+function scopeSvg(svg, scope) {
+  const s = scope.replace(/[^a-zA-Z0-9_-]/g, '');
+  return svg
+    .replace(/id="([^"]+)"/g, 'id="' + s + '-$1"')
+    .replace(/url\\(#([^)]+)\\)/g, 'url(#' + s + '-$1)');
+}
+function openLightbox(diag) {
+  document.getElementById('lbTitle').textContent = diag.title || '例题图示';
+  document.getElementById('lbCap').textContent = diag.caption || '';
+  document.getElementById('lbBody').innerHTML = scopeSvg(diag.svg, 'lb-' + (++diagRenderSeq));
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+document.getElementById('lbClose').onclick = closeLightbox;
+document.getElementById('lightbox').onclick = (e) => { if (e.target.id === 'lightbox') closeLightbox(); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+function createDiagramEl(diag, compact) {
+  const box = document.createElement('div');
+  box.className = 'diag-box' + (compact ? ' compact' : '');
+  const head = document.createElement('div');
+  head.className = 'diag-head';
+  head.innerHTML = '<span>🖼 ' + diag.title + '</span><span>点击放大</span>';
+  box.appendChild(head);
+  const body = document.createElement('div');
+  body.className = 'diag-svg';
+  body.innerHTML = scopeSvg(diag.svg, 'd' + (++diagRenderSeq));
+  box.appendChild(body);
+  if (!compact && diag.caption) {
+    const cap = document.createElement('div');
+    cap.className = 'diag-cap';
+    cap.textContent = diag.caption;
+    box.appendChild(cap);
+  }
+  box.onclick = (e) => { e.stopPropagation(); openLightbox(diag); };
+  return box;
+}
+
 function buildBranchEl(node, depth, parentColor) {
   const color = depth === 0 ? 'root' : (node.colorKey || (parentColor === 'root' ? 'teal' : parentColor));
   const st = getStyle(color);
@@ -312,7 +396,7 @@ function buildBranchEl(node, depth, parentColor) {
   const isSelected = state.selectedId === node.id;
   const isMatched = state.matched.has(node.id);
   const prog = state.progress[node.id] || 'unseen';
-  const hasDetails = (node.details && node.details.length) || (node.keyPoints && node.keyPoints.length);
+  const hasDetails = (node.details && node.details.length) || (node.keyPoints && node.keyPoints.length) || (node.diagrams && node.diagrams.length);
   const isMasked = state.mask && depth >= 2 && hasDetails && !state.revealed.has(node.id);
 
   const branch = document.createElement('div');
@@ -382,6 +466,9 @@ function buildBranchEl(node, depth, parentColor) {
         k.style.color = st.accent;
         k.textContent = '★ ' + kp;
         det.appendChild(k);
+      });
+      (node.diagrams || []).forEach(dg => {
+        det.appendChild(createDiagramEl(dg, true));
       });
     }
     card.appendChild(det);
@@ -528,6 +615,13 @@ function renderInspector() {
     });
     body.appendChild(box);
   }
+  if (node.diagrams && node.diagrams.length) {
+    const dh = document.createElement('div');
+    dh.style.cssText = 'font-weight:700;margin-top:12px;margin-bottom:4px;';
+    dh.textContent = '配套例题图 / 模型图示（点击放大）';
+    body.appendChild(dh);
+    node.diagrams.forEach(dg => body.appendChild(createDiagramEl(dg, false)));
+  }
   if (node.mappedChapters && node.mappedChapters.length) {
     const chBox = document.createElement('div');
     chBox.style.marginTop = '10px';
@@ -586,6 +680,14 @@ function renderOutline() {
           p.style.cssText = 'font-size:12px;color:var(--accent);font-weight:600;margin-top:2px;';
           p.textContent = '★ ' + kp;
           el.appendChild(p);
+        });
+      }
+      if (n.diagrams && n.diagrams.length) {
+        n.diagrams.forEach(dg => {
+          const wrap = document.createElement('div');
+          wrap.style.maxWidth = '680px';
+          wrap.appendChild(createDiagramEl(dg, false));
+          el.appendChild(wrap);
         });
       }
       box.appendChild(el);

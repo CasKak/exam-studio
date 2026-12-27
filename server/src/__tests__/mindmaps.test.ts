@@ -38,6 +38,20 @@ describe('MindMaps API & Multi-Course Persistence', () => {
       expect(builtin.isBuiltin).toBe(true);
       expect(builtin.root.children).toHaveLength(6);
 
+      // Verify key visual diagrams are embedded (DFD symbols, Waterfall, Gantt/PERT, etc.)
+      const findNode = (node: { id: string; diagrams?: unknown[]; children?: unknown[] }, id: string): { id: string; diagrams?: unknown[] } | null => {
+        if (node.id === id) return node;
+        for (const child of (node.children || []) as Array<{ id: string; diagrams?: unknown[]; children?: unknown[] }>) {
+          const found = findNode(child, id);
+          if (found) return found;
+        }
+        return null;
+      };
+      expect(findNode(builtin.root, 'ch3-sa-dfd')?.diagrams?.length).toBeGreaterThanOrEqual(1);
+      expect(findNode(builtin.root, 'ch1-waterfall')?.diagrams?.length).toBeGreaterThanOrEqual(1);
+      expect(findNode(builtin.root, 'ch4-detail-ns-pad')?.diagrams?.length).toBe(2);
+      expect(findNode(builtin.root, 'ch6-plan')?.diagrams?.length).toBeGreaterThanOrEqual(1);
+
       // Save user progress on a node
       await request(b1.app)
         .put('/api/courses/course-se-2026/mindmaps/map-se-jichao/nodes/ch5-wb-ex/state')

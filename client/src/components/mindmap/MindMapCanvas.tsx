@@ -21,6 +21,7 @@ import {
   getNodeVisualStyle,
   type MindMapPaletteMode,
 } from './mindmapUtils';
+import { MindMapDiagramBlock } from './MindMapDiagramBlock';
 
 interface MindMapCanvasProps {
   root: MindMapNode;
@@ -100,7 +101,10 @@ const MindMapBranch: React.FC<TreeBranchProps> = ({
   const hasNote = Boolean(state?.note?.trim());
 
   const isLeaf = !hasChildren;
-  const hasContentDetails = (node.details && node.details.length > 0) || (node.keyPoints && node.keyPoints.length > 0);
+  const hasContentDetails =
+    (node.details && node.details.length > 0) ||
+    (node.keyPoints && node.keyPoints.length > 0) ||
+    (node.diagrams && node.diagrams.length > 0);
   const isMasked = recallMaskMode && (isLeaf || hasContentDetails) && depth >= 2 && !revealedIds.has(node.id);
 
   const heat = showHeatmap && depth >= 1 && depth <= 2 ? aggregateNodeChapterStats(node, chapterStatMap) : null;
@@ -176,14 +180,19 @@ const MindMapBranch: React.FC<TreeBranchProps> = ({
           : '#DC2626'
       : '#94A3B8';
 
+  const hasDiagrams = Boolean(node.diagrams && node.diagrams.length > 0);
   const cardWidthClass =
     depth === 0
       ? 'min-w-[160px] max-w-[210px] px-4 py-3 text-center'
       : depth === 1
         ? 'min-w-[180px] max-w-[240px] px-3.5 py-2.5'
         : depth === 2
-          ? 'min-w-[170px] max-w-[260px] px-3 py-2'
-          : 'min-w-[160px] max-w-[320px] px-3 py-2';
+          ? hasDiagrams
+            ? 'min-w-[310px] max-w-[400px] px-3.5 py-2.5'
+            : 'min-w-[180px] max-w-[270px] px-3 py-2'
+          : hasDiagrams
+            ? 'min-w-[320px] max-w-[420px] px-3.5 py-2.5'
+            : 'min-w-[170px] max-w-[330px] px-3 py-2';
 
   return (
     <div ref={containerRef} className="flex items-center">
@@ -212,7 +221,7 @@ const MindMapBranch: React.FC<TreeBranchProps> = ({
               onSelectNode(node.id);
             }
           }}
-          className={`group relative rounded-lg border transition-all select-none ${cardWidthClass}`}
+          className={`group relative rounded-lg border transition-all select-none cursor-grab active:cursor-grabbing ${cardWidthClass}`}
           style={{
             backgroundColor: visual.bg,
             borderColor: isSelected
@@ -314,17 +323,17 @@ const MindMapBranch: React.FC<TreeBranchProps> = ({
                 </button>
               ) : (
                 <div className="space-y-1">
-                  {(node.details || []).slice(0, isLeaf ? 6 : 2).map((line, idx) => (
+                  {(node.details || []).slice(0, isLeaf ? 8 : 5).map((line, idx) => (
                     <div key={idx} className="opacity-90 break-words">
                       • {line}
                     </div>
                   ))}
-                  {(node.details || []).length > (isLeaf ? 6 : 2) && (
+                  {(node.details || []).length > (isLeaf ? 8 : 5) && (
                     <div className="text-[10.5px] font-medium opacity-75">
-                      … 还有 {(node.details || []).length - (isLeaf ? 6 : 2)} 条，点击右侧抽屉查看全部
+                      … 还有 {(node.details || []).length - (isLeaf ? 8 : 5)} 条，点击右侧抽屉查看全部
                     </div>
                   )}
-                  {(node.keyPoints || []).slice(0, 2).map((kp, idx) => (
+                  {(node.keyPoints || []).slice(0, 4).map((kp, idx) => (
                     <div
                       key={`kp-${idx}`}
                       className="rounded px-1.5 py-0.5 text-[11px] font-medium"
@@ -333,6 +342,9 @@ const MindMapBranch: React.FC<TreeBranchProps> = ({
                       ★ {kp}
                     </div>
                   ))}
+                  {node.diagrams && node.diagrams.length > 0 && (
+                    <MindMapDiagramBlock diagrams={node.diagrams} compact />
+                  )}
                   {recallMaskMode && revealedIds.has(node.id) && (
                     <button
                       type="button"
@@ -498,13 +510,25 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
   transformRef.current = transform;
 
   const dragRef = useRef<{
-    active: boolean;
+    pressed: boolean;
+    moved: boolean;
+    pointerId: number;
     startX: number;
     startY: number;
     originX: number;
     originY: number;
-  }>({ active: false, startX: 0, startY: 0, originX: 0, originY: 0 });
+  }>({ pressed: false, moved: false, pointerId: -1, startX: 0, startY: 0, originX: 0, originY: 0 });
+  const suppressNextClickRef = useRef(false);
+  const suppressTimerRef = useRef<number | null>(null);
   const [dragging, setDragging] = useState(false);
+
+  useEffect(() => {
+    return () => {
+      if (suppressTimerRef.current !== null) {
+        window.clearTimeout(suppressTimerRef.current);
+      }
+    };
+  }, []);
 
   const applyTransform = useCallback(
     (next: { x: number; y: number; scale: number }) => {
@@ -615,52 +639,115 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
     }
   };
 
-  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0) return;
+  const DRAG_THRESHOLD_PX = 5;
+
+  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.button !== 0 && e.button !== 1) return;
     const target = e.target as HTMLElement;
-    if (target.closest('button') || target.closest('[data-mm-card="1"]')) return;
+    if (target.closest('[role="dialog"]')) return;
+    if (e.button === 0 && target.closest('button, a, input, textarea, select')) return;
+    // Prevent native text selection & browser "super drag to search" (HTML5 dragstart)
+    e.preventDefault();
+    window.getSelection()?.removeAllRanges();
+  };
+
+  const handleDragStart = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0 && e.button !== 1) return;
+    const target = e.target as HTMLElement;
+    if (target.closest('[role="dialog"]')) return;
+    // Allow dragging from anywhere (empty space, node cards, text boxes, diagrams),
+    // only excluding explicit interactive controls on left-click.
+    if (e.button === 0 && target.closest('button, a, input, textarea, select')) return;
+    e.preventDefault();
+    window.getSelection()?.removeAllRanges();
     dragRef.current = {
-      active: true,
+      pressed: true,
+      moved: false,
+      pointerId: e.pointerId,
       startX: e.clientX,
       startY: e.clientY,
       originX: transformRef.current.x,
       originY: transformRef.current.y,
     };
-    setDragging(true);
-    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragRef.current.active) return;
-    const dx = e.clientX - dragRef.current.startX;
-    const dy = e.clientY - dragRef.current.startY;
+    const drag = dragRef.current;
+    if (!drag.pressed || drag.pointerId !== e.pointerId) return;
+    const dx = e.clientX - drag.startX;
+    const dy = e.clientY - drag.startY;
+    if (!drag.moved) {
+      if (Math.hypot(dx, dy) < DRAG_THRESHOLD_PX) return;
+      drag.moved = true;
+      setDragging(true);
+      try {
+        (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+      } catch {
+        // ignore pointer capture failures
+      }
+    }
     setTransform((prev) => ({
       ...prev,
-      x: dragRef.current.originX + dx,
-      y: dragRef.current.originY + dy,
+      x: drag.originX + dx,
+      y: drag.originY + dy,
     }));
   };
 
   const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragRef.current.active) return;
-    dragRef.current.active = false;
-    setDragging(false);
-    try {
-      (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
-    } catch {
-      // ignore
+    const drag = dragRef.current;
+    if (!drag.pressed || drag.pointerId !== e.pointerId) return;
+    const didMove = drag.moved;
+    drag.pressed = false;
+    drag.moved = false;
+    drag.pointerId = -1;
+    if (didMove) {
+      setDragging(false);
+      suppressNextClickRef.current = true;
+      if (suppressTimerRef.current !== null) {
+        window.clearTimeout(suppressTimerRef.current);
+      }
+      suppressTimerRef.current = window.setTimeout(() => {
+        suppressNextClickRef.current = false;
+        suppressTimerRef.current = null;
+      }, 150);
+      try {
+        (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
+      } catch {
+        // ignore
+      }
+    }
+  };
+
+  const handleClickCapture = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (suppressNextClickRef.current) {
+      e.stopPropagation();
+      e.preventDefault();
+      suppressNextClickRef.current = false;
+      if (suppressTimerRef.current !== null) {
+        window.clearTimeout(suppressTimerRef.current);
+        suppressTimerRef.current = null;
+      }
     }
   };
 
   return (
     <div
       ref={viewportRef}
+      draggable={false}
       onWheel={handleWheel}
+      onMouseDown={handleMouseDown}
+      onDragStart={handleDragStart}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
-      className={`relative h-full w-full overflow-hidden rounded-lg border ${
+      onClickCapture={handleClickCapture}
+      className={`relative h-full w-full overflow-hidden rounded-lg border select-none [&_*]:select-none ${
         dragging ? 'cursor-grabbing' : 'cursor-grab'
       }`}
       style={{
@@ -671,6 +758,8 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
           : 'radial-gradient(rgba(100,116,139,0.2) 1px, transparent 1px)',
         backgroundSize: '22px 22px',
         touchAction: 'none',
+        userSelect: 'none',
+        WebkitUserSelect: 'none',
       }}
     >
       <div
@@ -710,7 +799,7 @@ export const MindMapCanvas: React.FC<MindMapCanvasProps> = ({
           color: 'var(--text-muted)',
         }}
       >
-        拖拽空白处平移 · 滚轮缩放 · 单击节点联动题库与笔记 · 双击节点折叠/展开
+        任意位置按住拖拽平移 · 滚轮缩放 · 单击节点联动题库与笔记 · 双击节点折叠/展开
       </div>
     </div>
   );

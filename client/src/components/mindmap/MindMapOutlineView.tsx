@@ -20,6 +20,7 @@ import {
   getNodeVisualStyle,
   type MindMapPaletteMode,
 } from './mindmapUtils';
+import { MindMapDiagramBlock } from './MindMapDiagramBlock';
 
 interface MindMapOutlineViewProps {
   root: MindMapNode;
@@ -76,7 +77,10 @@ const OutlineItem: React.FC<{
   const mastery: MindMapMasteryStatus = state?.status || 'unseen';
   const hasNote = Boolean(state?.note?.trim());
   const children = node.children || [];
-  const hasDetails = (node.details && node.details.length > 0) || (node.keyPoints && node.keyPoints.length > 0);
+  const hasDetails =
+    (node.details && node.details.length > 0) ||
+    (node.keyPoints && node.keyPoints.length > 0) ||
+    (node.diagrams && node.diagrams.length > 0);
   const isMasked = recallMaskMode && hasDetails && depth >= 2 && !revealedIds.has(node.id);
   const heat = showHeatmap && depth >= 1 && depth <= 2 ? aggregateNodeChapterStats(node, chapterStatMap) : null;
 
@@ -200,6 +204,11 @@ const OutlineItem: React.FC<{
                     ★ {kp}
                   </div>
                 ))}
+                {node.diagrams && node.diagrams.length > 0 && (
+                  <div className="mt-2 max-w-2xl">
+                    <MindMapDiagramBlock diagrams={node.diagrams} />
+                  </div>
+                )}
                 {recallMaskMode && revealedIds.has(node.id) && (
                   <div>
                     <button

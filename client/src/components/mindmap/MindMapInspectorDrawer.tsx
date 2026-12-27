@@ -31,6 +31,7 @@ import {
   formatSecondsToTimestamp,
   type FlattenedNodeMeta,
 } from './mindmapUtils';
+import { MindMapDiagramBlock } from './MindMapDiagramBlock';
 
 interface MindMapInspectorDrawerProps {
   courseId: string;
@@ -178,7 +179,11 @@ export const MindMapInspectorDrawer: React.FC<MindMapInspectorDrawerProps> = ({
     );
   }
 
-  const isMasked = recallMaskMode && meta.depth >= 2 && !isRevealed && ((node.details?.length || 0) > 0 || (node.keyPoints?.length || 0) > 0);
+  const isMasked =
+    recallMaskMode &&
+    meta.depth >= 2 &&
+    !isRevealed &&
+    ((node.details?.length || 0) > 0 || (node.keyPoints?.length || 0) > 0 || (node.diagrams?.length || 0) > 0);
   const videoJumpUrl = buildVideoJumpUrl(videoUrl, node.videoTimestamp);
 
   const handleStatusChange = async (status: MindMapMasteryStatus) => {
@@ -304,7 +309,9 @@ export const MindMapInspectorDrawer: React.FC<MindMapInspectorDrawerProps> = ({
         )}
 
         {/* Knowledge Points & Details */}
-        {((node.details && node.details.length > 0) || (node.keyPoints && node.keyPoints.length > 0)) && (
+        {((node.details && node.details.length > 0) ||
+          (node.keyPoints && node.keyPoints.length > 0) ||
+          (node.diagrams && node.diagrams.length > 0)) && (
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
@@ -372,6 +379,15 @@ export const MindMapInspectorDrawer: React.FC<MindMapInspectorDrawerProps> = ({
                         ★ {kp}
                       </div>
                     ))}
+                  </div>
+                )}
+
+                {node.diagrams && node.diagrams.length > 0 && (
+                  <div className="space-y-1.5">
+                    <div className="text-[11px] font-bold" style={{ color: 'var(--text-secondary)' }}>
+                      配套例题图 / 模型图示（点击放大）
+                    </div>
+                    <MindMapDiagramBlock diagrams={node.diagrams} />
                   </div>
                 )}
               </div>

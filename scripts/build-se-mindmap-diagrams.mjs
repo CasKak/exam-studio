@@ -42,6 +42,116 @@ function svgWrap(w, h, rawBody) {
 
 /** Map of nodeId -> MindMapDiagram[] */
 const DIAGRAMS_BY_NODE = {
+  'ch1-waterfall': [
+    {
+      id: 'diag-waterfall-model',
+      title: '瀑布模型：三时期八阶段顺序流转与反馈图',
+      caption: '按计划时期 → 开发时期 → 运行时期自上而下顺序推进，相邻阶段可回溯评审；核心缺点是不灵活、前期需求难变更',
+      svg: svgWrap(
+        660,
+        248,
+        `
+        <!-- Period bands -->
+        <rect x="14" y="14" width="246" height="92" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <text x="24" y="30" font-size="11" font-weight="800" fill="#B45309">计划时期（定义时期）</text>
+
+        <rect x="234" y="100" width="332" height="114" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <text x="556" y="116" text-anchor="end" font-size="11" font-weight="800" fill="#1D4ED8">开发时期</text>
+
+        <rect x="524" y="198" width="122" height="40" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <text x="638" y="212" text-anchor="end" font-size="10" font-weight="800" fill="#047857">运行时期</text>
+
+        ${[
+          ['1. 问题定义', 24, 36, '#FEF3C7', '#D97706', '#78350F'],
+          ['2. 可行性分析', 96, 60, '#FEF3C7', '#D97706', '#78350F'],
+          ['3. 需求分析', 168, 84, '#FEF3C7', '#D97706', '#78350F'],
+          ['4. 概要设计', 240, 108, '#DBEAFE', '#2563EB', '#1E3A8A'],
+          ['5. 详细设计', 312, 132, '#DBEAFE', '#2563EB', '#1E3A8A'],
+          ['6. 软件实现', 384, 156, '#DBEAFE', '#2563EB', '#1E3A8A'],
+          ['7. 软件测试', 456, 180, '#DBEAFE', '#2563EB', '#1E3A8A'],
+          ['8. 运行维护', 536, 208, '#D1FAE5', '#059669', '#064E3B'],
+        ]
+          .map(
+            ([label, x, y, bg, bd, tx]) =>
+              `<rect x="${x}" y="${y}" width="98" height="24" rx="5" fill="${bg}" stroke="${bd}" stroke-width="1.5"/>
+               <text x="${x + 49}" y="${y + 16}" text-anchor="middle" font-size="11" font-weight="700" fill="${tx}">${label}</text>`,
+          )
+          .join('')}
+
+        <!-- Downward cascade arrows -->
+        <path d="M122,48 L145,48 L145,58" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+        <path d="M194,72 L217,72 L217,82" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+        <path d="M266,96 L289,96 L289,106" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+        <path d="M338,120 L361,120 L361,130" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+        <path d="M410,144 L433,144 L433,154" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+        <path d="M482,168 L505,168 L505,178" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+        <path d="M554,192 L585,192 L585,206" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+
+        <!-- Feedback dashed arrows -->
+        <path d="M240,120 L216,120 L216,110" fill="none" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arr)"/>
+        <path d="M312,144 L288,144 L288,134" fill="none" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arr)"/>
+        <path d="M384,168 L360,168 L360,158" fill="none" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arr)"/>
+        <path d="M456,192 L432,192 L432,182" fill="none" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arr)"/>
+
+        <!-- Summary callout -->
+        <rect x="18" y="138" width="198" height="92" rx="6" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.3"/>
+        <text x="30" y="158" font-size="11.5" font-weight="800" fill="#9F1239">核心特点与考点</text>
+        <text x="30" y="177" font-size="10.5" fill="#334155">• 阶段顺序推进、文档驱动</text>
+        <text x="30" y="195" font-size="10.5" fill="#334155">• 适用：需求明确稳定的项目</text>
+        <text x="30" y="213" font-size="10.5" font-weight="700" fill="#BE123C">• 缺点：不灵活、难调整</text>
+        `,
+      ),
+    },
+  ],
+
+  'ch2-sysflow-sym': [
+    {
+      id: 'diag-sysflow-symbols',
+      title: '系统流程图五大核心图形符号速查图',
+      caption: '画系统流程图（物理模型）必备 5 种图形：椭圆(人/单位)、波浪框(单据)、矩形(处理)、圆柱(账簿)、箭头(流向)',
+      svg: svgWrap(
+        640,
+        142,
+        `
+        <!-- 1. Oval -->
+        <rect x="12" y="14" width="116" height="114" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <ellipse cx="70" cy="54" rx="38" ry="20" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+        <text x="70" y="59" text-anchor="middle" font-size="11.5" font-weight="700" fill="#064E3B">教师 / 部门</text>
+        <text x="70" y="96" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F172A">椭圆形</text>
+        <text x="70" y="114" text-anchor="middle" font-size="10" fill="#475569">单位或个人职务</text>
+
+        <!-- 2. Document -->
+        <rect x="137" y="14" width="116" height="114" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <path d="M159,36 L231,36 L231,68 Q213,78 195,70 Q177,62 159,72 Z" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+        <text x="195" y="57" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350F">成绩单/报表</text>
+        <text x="195" y="96" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F172A">单据 / 平行框</text>
+        <text x="195" y="114" text-anchor="middle" font-size="10" fill="#475569">输入输出单据清单</text>
+
+        <!-- 3. Process -->
+        <rect x="262" y="14" width="116" height="114" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <rect x="284" y="36" width="72" height="36" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+        <text x="320" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">登记处理</text>
+        <text x="320" y="96" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F172A">矩形框</text>
+        <text x="320" y="114" text-anchor="middle" font-size="10" fill="#475569">具体业务处理过程</text>
+
+        <!-- 4. Storage -->
+        <rect x="387" y="14" width="116" height="114" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <path d="M412,38 C412,31 478,31 478,38 L478,70 C478,77 412,77 412,70 Z" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.8"/>
+        <ellipse cx="445" cy="38" rx="33" ry="6.5" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.4"/>
+        <text x="445" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4C1D95">成绩簿/台账</text>
+        <text x="445" y="96" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F172A">圆柱 / 账簿符</text>
+        <text x="445" y="114" text-anchor="middle" font-size="10" fill="#475569">归档文档与存储</text>
+
+        <!-- 5. Flow arrow -->
+        <rect x="512" y="14" width="116" height="114" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <line x1="532" y1="54" x2="604" y2="54" stroke="#334155" stroke-width="2.2" marker-end="url(#arr)"/>
+        <text x="570" y="96" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F172A">带箭头直线</text>
+        <text x="570" y="114" text-anchor="middle" font-size="10" fill="#475569">信息或处理流向</text>
+        `,
+      ),
+    },
+  ],
+
   'ch2-sysflow-ex1': [
     {
       id: 'diag-sysflow-ex1',
@@ -187,6 +297,148 @@ const DIAGRAMS_BY_NODE = {
     },
   ],
 
+  'ch2-comp-case': [
+    {
+      id: 'diag-component-library',
+      title: '应用案例：图书管理系统四层组件图',
+      caption: '按 界面层 → 核心业务层 → 持久化层 分层解耦，外设驱动组件独立对接核心业务组件',
+      svg: svgWrap(
+        660,
+        228,
+        `
+        <!-- Layer columns -->
+        <rect x="12" y="14" width="136" height="200" rx="6" fill="#F0F9FF" stroke="#BAE6FD"/>
+        <text x="80" y="32" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369A1">界面层（UI）</text>
+
+        <rect x="160" y="14" width="136" height="200" rx="6" fill="#FFFBEB" stroke="#FDE68A"/>
+        <text x="228" y="32" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B45309">设备驱动层</text>
+
+        <rect x="308" y="14" width="184" height="200" rx="6" fill="#F0FDFA" stroke="#99F6E4"/>
+        <text x="400" y="32" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F766E">核心业务层</text>
+
+        <rect x="504" y="14" width="144" height="200" rx="6" fill="#F5F3FF" stroke="#DDD6FE"/>
+        <text x="576" y="32" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6D28D9">持久化层</text>
+
+        <!-- Helper-style component boxes -->
+        ${[
+          ['ReaderUI', 24, 54, 112, 34, '#FFFFFF', '#0284C7', '#0C4A6E'],
+          ['LibrarianUI', 24, 134, 112, 34, '#FFFFFF', '#0284C7', '#0C4A6E'],
+          ['CardReader', 172, 54, 112, 34, '#FFFFFF', '#D97706', '#78350F'],
+          ['BarScanner', 172, 134, 112, 34, '#FFFFFF', '#D97706', '#78350F'],
+          ['BookManage', 324, 46, 152, 32, '#CCFBF1', '#0D9488', '#134E4A'],
+          ['Book', 320, 96, 74, 30, '#FFFFFF', '#0D9488', '#134E4A'],
+          ['Reader', 406, 96, 74, 30, '#FFFFFF', '#0D9488', '#134E4A'],
+          ['BorrowRecord', 318, 146, 82, 30, '#FFFFFF', '#0D9488', '#134E4A'],
+          ['FineRecord', 406, 146, 76, 30, '#FFFFFF', '#0D9488', '#134E4A'],
+          ['SQLPersistence', 516, 62, 120, 36, '#FFFFFF', '#7C3AED', '#4C1D95'],
+          ['RecordDB', 516, 138, 120, 36, '#EDE9FE', '#7C3AED', '#4C1D95'],
+        ]
+          .map(
+            ([name, x, y, w, h, bg, bd, tx]) =>
+              `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${bg}" stroke="${bd}" stroke-width="1.5"/>
+               <rect x="${x + w - 13}" y="${y + 4}" width="8" height="8" fill="${bg}" stroke="${bd}" stroke-width="1"/>
+               <rect x="${x + w - 15}" y="${y + 6}" width="3" height="1.5" fill="${bd}"/>
+               <rect x="${x + w - 15}" y="${y + 9}" width="3" height="1.5" fill="${bd}"/>
+               <text x="${x + w / 2 - 4}" y="${y + h / 2 + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="${tx}">${name}</text>`,
+          )
+          .join('')}
+
+        <!-- Dependency arrows -->
+        <path d="M136,71 L154,71 L154,110 L300,110 L300,62 L322,62" fill="none" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#open-arr)"/>
+        <path d="M136,151 L154,151 L154,110" fill="none" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,3"/>
+        <line x1="284" y1="66" x2="322" y2="66" stroke="#B45309" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#open-arr)"/>
+        <path d="M284,151 L298,151 L298,74 L322,74" fill="none" stroke="#B45309" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#open-arr)"/>
+
+        <!-- Inside Business -->
+        <line x1="364" y1="78" x2="357" y2="94" stroke="#0F766E" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#open-arr)"/>
+        <line x1="436" y1="78" x2="443" y2="94" stroke="#0F766E" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#open-arr)"/>
+        <line x1="357" y1="126" x2="357" y2="144" stroke="#0F766E" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#open-arr)"/>
+        <line x1="443" y1="126" x2="443" y2="144" stroke="#0F766E" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#open-arr)"/>
+
+        <!-- Business -> Persistence -->
+        <line x1="476" y1="62" x2="514" y2="76" stroke="#6D28D9" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#open-arr)"/>
+        <line x1="482" y1="112" x2="514" y2="86" stroke="#6D28D9" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#open-arr)"/>
+        <line x1="576" y1="98" x2="576" y2="136" stroke="#6D28D9" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#open-arr)"/>
+        <text x="576" y="198" text-anchor="middle" font-size="10" fill="#6D28D9">虚线箭头表示依赖关系</text>
+        `,
+      ),
+    },
+  ],
+
+  'ch3-sa-dfd': [
+    {
+      id: 'diag-dfd-symbols-rules',
+      title: '数据流程图（DFD）四大图形符号与避坑规则图解',
+      caption: '上：外部实体 / 加工 P / 数据存储 D / 数据流 F 四大符号；下：数据流必须经过加工，严禁实体与存储直连',
+      svg: svgWrap(
+        660,
+        244,
+        `
+        <text x="16" y="22" font-size="12" font-weight="800" fill="#0369A1">① DFD 四大图形符号速查</text>
+
+        <!-- 1. External Entity -->
+        <rect x="14" y="32" width="150" height="86" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <rect x="44" y="44" width="90" height="34" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+        <text x="89" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">教师 / 院系</text>
+        <text x="89" y="96" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E293B">矩形：外部实体</text>
+        <text x="89" y="111" text-anchor="middle" font-size="10" fill="#64748B">数据来源或去向</text>
+
+        <!-- 2. Process -->
+        <rect x="174" y="32" width="150" height="86" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <rect x="202" y="42" width="94" height="38" rx="9" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8"/>
+        <line x1="202" y1="57" x2="296" y2="57" stroke="#0284C7" stroke-width="1.1"/>
+        <text x="249" y="53" text-anchor="middle" font-size="10" font-weight="700" fill="#0369A1">P1</text>
+        <text x="249" y="73" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0C4A6E">成绩输入</text>
+        <text x="249" y="96" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E293B">圆角框/圆：加工 P</text>
+        <text x="249" y="111" text-anchor="middle" font-size="10" fill="#64748B">对数据进行变换处理</text>
+
+        <!-- 3. Data Store -->
+        <rect x="334" y="32" width="150" height="86" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <path d="M456,44 L362,44 L362,78 L456,78" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+        <line x1="388" y1="44" x2="388" y2="78" stroke="#D97706" stroke-width="1.3"/>
+        <text x="375" y="65" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B45309">D1</text>
+        <text x="422" y="65" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350F">成绩簿</text>
+        <text x="409" y="96" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E293B">右开口框：存储 D</text>
+        <text x="409" y="111" text-anchor="middle" font-size="10" fill="#64748B">静止保存的数据文件</text>
+
+        <!-- 4. Data Flow -->
+        <rect x="494" y="32" width="152" height="86" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <line x1="514" y1="62" x2="622" y2="62" stroke="#0F766E" stroke-width="2" marker-end="url(#arr-teal)"/>
+        <text x="568" y="53" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">成绩单 F1</text>
+        <text x="570" y="96" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E293B">箭头：数据流 F</text>
+        <text x="570" y="111" text-anchor="middle" font-size="10" fill="#64748B">必须标注名称(名词)</text>
+
+        <!-- Bottom: Valid vs Invalid Rules -->
+        <text x="16" y="138" font-size="12" font-weight="800" fill="#0369A1">② 大题画图必查规则（父子图平衡 + 严禁直连）</text>
+
+        <!-- Valid -->
+        <rect x="14" y="148" width="310" height="82" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1.4"/>
+        <text x="26" y="167" font-size="11.5" font-weight="800" fill="#047857">✅ 正确：数据流必须经过加工 P</text>
+        <rect x="26" y="178" width="60" height="28" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+        <text x="56" y="196" text-anchor="middle" font-size="11" font-weight="700">实体</text>
+        <line x1="86" y1="192" x2="122" y2="192" stroke="#059669" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+        <rect x="126" y="176" width="68" height="32" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+        <text x="160" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="#0C4A6E">P 加工</text>
+        <line x1="194" y1="192" x2="230" y2="192" stroke="#059669" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+        <path d="M310,178 L234,178 L234,206 L310,206" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+        <text x="272" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="#78350F">D 存储</text>
+        <text x="169" y="222" text-anchor="middle" font-size="10" fill="#065F46">平衡原则：子图外部输入/输出必须与父图严格一致</text>
+
+        <!-- Invalid -->
+        <rect x="336" y="148" width="310" height="82" rx="6" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1.4"/>
+        <text x="348" y="167" font-size="11.5" font-weight="800" fill="#BE123C">❌ 错误：严禁绕过加工直接相连</text>
+        <rect x="352" y="178" width="64" height="28" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+        <text x="384" y="196" text-anchor="middle" font-size="11" font-weight="700">实体</text>
+        <line x1="416" y1="192" x2="550" y2="192" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arr-red)"/>
+        <text x="484" y="187" text-anchor="middle" font-size="14" font-weight="800" fill="#DC2626">✕</text>
+        <path d="M630,178 L554,178 L554,206 L630,206" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+        <text x="592" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="#78350F">D 存储</text>
+        <text x="491" y="222" text-anchor="middle" font-size="10" fill="#9F1239">实体↔实体、存储↔存储、实体↔存储 均禁止直连</text>
+        `,
+      ),
+    },
+  ],
+
   'ch3-sa-dfd-case': [
     {
       id: 'diag-dfd-levels',
@@ -248,18 +500,18 @@ const DIAGRAMS_BY_NODE = {
         <!-- P2, P3, P4 -->
         <rect x="394" y="141" width="112" height="32" rx="7" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
         <text x="450" y="162" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0C4A6E">P2 重修处理</text>
-        <line x1="506" y1="157" x2="584" y2="157" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
-        <text x="615" y="161" font-size="11" font-weight="700" fill="#0F766E">F5 重修通知</text>
+        <line x1="506" y1="157" x2="574" y2="157" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+        <text x="582" y="161" font-size="11" font-weight="700" fill="#0F766E">F5 重修通知</text>
 
         <rect x="394" y="180" width="112" height="32" rx="7" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
         <text x="450" y="201" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0C4A6E">P3 留级处理</text>
-        <line x1="506" y1="196" x2="584" y2="196" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
-        <text x="615" y="200" font-size="11" font-weight="700" fill="#0F766E">F6 留级通知</text>
+        <line x1="506" y1="196" x2="574" y2="196" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+        <text x="582" y="200" font-size="11" font-weight="700" fill="#0F766E">F6 留级通知</text>
 
         <rect x="394" y="218" width="112" height="32" rx="7" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
         <text x="450" y="239" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0C4A6E">P4 成绩统计</text>
-        <line x1="506" y1="234" x2="584" y2="234" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
-        <text x="615" y="238" font-size="11" font-weight="700" fill="#0F766E">F7 统计表</text>
+        <line x1="506" y1="234" x2="574" y2="234" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+        <text x="582" y="238" font-size="11" font-weight="700" fill="#0F766E">F7 统计表</text>
 
         <line x1="16" y1="264" x2="664" y2="264" stroke="#E2E8F0" stroke-dasharray="4,4"/>
 
@@ -291,7 +543,184 @@ const DIAGRAMS_BY_NODE = {
     },
   ],
 
+  'ch3-sa-dd': [
+    {
+      id: 'diag-dd-cards',
+      title: '数据字典（DD）四大卡片结构与速记链',
+      caption: '数据字典为 DFD 中每个要素提供精确定义：流 → 存 → 处 → 最小数据元素',
+      svg: svgWrap(
+        640,
+        178,
+        `
+        ${[
+          ['① 数据流卡', 14, '#E0F2FE', '#0284C7', '#0C4A6E', ['名称 / 编号 (F1)', '来源 → 去向', '数据结构组成', '流通量与峰值']],
+          ['② 数据存储卡', 172, '#FEF3C7', '#D97706', '#78350F', ['名称 / 编号 (D1)', '流入 / 流出数据流', '存储组成结构', '存取方式与容量']],
+          ['③ 数据处理卡', 330, '#ECFDF5', '#059669', '#064E3B', ['加工名 / 编号 (P1)', '输入数据流', '输出数据流', '加工处理逻辑']],
+          ['④ 数据元素卡', 488, '#F5F3FF', '#7C3AED', '#4C1D95', ['最小不可分单元', '数据类型 / 长度', '取值范围与格式', '示例：学号、成绩']],
+        ]
+          .map(
+            ([title, x, bg, bd, tx, items]) => `
+              <rect x="${x}" y="16" width="138" height="114" rx="6" fill="#FFFFFF" stroke="${bd}" stroke-width="1.5"/>
+              <rect x="${x}" y="16" width="138" height="26" rx="6" fill="${bg}" stroke="${bd}" stroke-width="1.5"/>
+              <text x="${x + 69}" y="33" text-anchor="middle" font-size="11.5" font-weight="800" fill="${tx}">${title}</text>
+              ${items
+                .map(
+                  (line, i) =>
+                    `<text x="${x + 10}" y="${59 + i * 18}" font-size="10.5" fill="#334155">• ${line}</text>`,
+                )
+                .join('')}
+            `,
+          )
+          .join('')}
+
+        <line x1="152" y1="72" x2="170" y2="72" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="310" y1="72" x2="328" y2="72" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="468" y1="72" x2="486" y2="72" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+
+        <rect x="14" y="142" width="612" height="24" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+        <text x="320" y="158" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">速记链：数据流向（流卡）→ 存起来（存储卡）→ 怎么加工（处理卡）→ 最小单元（元素卡）</text>
+        `,
+      ),
+    },
+  ],
+
+  'ch3-sa-er': [
+    {
+      id: 'diag-er-symbols',
+      title: 'E-R 图三大基本符号与 1:1 / 1:n / m:n 联系图解',
+      caption: '矩形=实体、椭圆=属性（主码加下划线）、菱形=联系；记住 1:n 合并到 n 端，m:n 单独建表',
+      svg: svgWrap(
+        640,
+        214,
+        `
+        <text x="16" y="22" font-size="12" font-weight="800" fill="#0369A1">① E-R 图三大基本符号</text>
+        <!-- Entity -->
+        <rect x="16" y="32" width="194" height="72" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <rect x="65" y="42" width="96" height="32" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+        <text x="113" y="63" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E3A8A">学生</text>
+        <text x="113" y="94" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">矩形 = 实体（客观对象）</text>
+
+        <!-- Attribute -->
+        <rect x="223" y="32" width="194" height="72" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <ellipse cx="280" cy="58" rx="34" ry="16" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+        <text x="280" y="62" text-anchor="middle" font-size="11.5" font-weight="700" text-decoration="underline" fill="#064E3B">学号</text>
+        <ellipse cx="362" cy="58" rx="34" ry="16" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+        <text x="362" y="62" text-anchor="middle" font-size="11.5" font-weight="700" fill="#064E3B">姓名</text>
+        <text x="320" y="94" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">椭圆 = 属性（下划线为主码）</text>
+
+        <!-- Relationship -->
+        <rect x="430" y="32" width="194" height="72" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <polygon points="527,39 567,58 527,77 487,58" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+        <text x="527" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#78350F">选修</text>
+        <text x="527" y="94" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">菱形 = 实体间联系</text>
+
+        <!-- Bottom: 3 Cardinalities -->
+        <text x="16" y="126" font-size="12" font-weight="800" fill="#0369A1">② 三种联系基数类型</text>
+
+        <!-- 1:1 -->
+        <rect x="16" y="136" width="194" height="66" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+        <text x="113" y="152" text-anchor="middle" font-size="11" font-weight="800" fill="#059669">一对一（1 : 1）</text>
+        <rect x="26" y="162" width="44" height="24" rx="2" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>
+        <text x="48" y="178" text-anchor="middle" font-size="11" font-weight="700">班级</text>
+        <line x1="70" y1="174" x2="90" y2="174" stroke="#334155" stroke-width="1.4"/>
+        <text x="79" y="169" text-anchor="middle" font-size="10" font-weight="800" fill="#DC2626">1</text>
+        <polygon points="113,160 136,174 113,188 90,174" fill="#FFFBEB" stroke="#D97706" stroke-width="1.3"/>
+        <text x="113" y="178" text-anchor="middle" font-size="10.5" font-weight="700">班长</text>
+        <line x1="136" y1="174" x2="156" y2="174" stroke="#334155" stroke-width="1.4"/>
+        <text x="146" y="169" text-anchor="middle" font-size="10" font-weight="800" fill="#DC2626">1</text>
+        <rect x="156" y="162" width="44" height="24" rx="2" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>
+        <text x="178" y="178" text-anchor="middle" font-size="11" font-weight="700">学生</text>
+
+        <!-- 1:n -->
+        <rect x="223" y="136" width="194" height="66" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+        <text x="320" y="152" text-anchor="middle" font-size="11" font-weight="800" fill="#0284C7">一对多（1 : n）</text>
+        <rect x="233" y="162" width="44" height="24" rx="2" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>
+        <text x="255" y="178" text-anchor="middle" font-size="11" font-weight="700">院系</text>
+        <line x1="277" y1="174" x2="297" y2="174" stroke="#334155" stroke-width="1.4"/>
+        <text x="286" y="169" text-anchor="middle" font-size="10" font-weight="800" fill="#DC2626">1</text>
+        <polygon points="320,160 343,174 320,188 297,174" fill="#FFFBEB" stroke="#D97706" stroke-width="1.3"/>
+        <text x="320" y="178" text-anchor="middle" font-size="10.5" font-weight="700">开设</text>
+        <line x1="343" y1="174" x2="363" y2="174" stroke="#334155" stroke-width="1.4"/>
+        <text x="353" y="169" text-anchor="middle" font-size="10" font-weight="800" fill="#DC2626">n</text>
+        <rect x="363" y="162" width="44" height="24" rx="2" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>
+        <text x="385" y="178" text-anchor="middle" font-size="11" font-weight="700">课程</text>
+
+        <!-- m:n -->
+        <rect x="430" y="136" width="194" height="66" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+        <text x="527" y="152" text-anchor="middle" font-size="11" font-weight="800" fill="#BE123C">多对多（m : n）</text>
+        <rect x="440" y="162" width="44" height="24" rx="2" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>
+        <text x="462" y="178" text-anchor="middle" font-size="11" font-weight="700">学生</text>
+        <line x1="484" y1="174" x2="504" y2="174" stroke="#334155" stroke-width="1.4"/>
+        <text x="493" y="169" text-anchor="middle" font-size="10" font-weight="800" fill="#DC2626">m</text>
+        <polygon points="527,160 550,174 527,188 504,174" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.4"/>
+        <text x="527" y="178" text-anchor="middle" font-size="10.5" font-weight="700" fill="#881337">选修</text>
+        <line x1="550" y1="174" x2="570" y2="174" stroke="#334155" stroke-width="1.4"/>
+        <text x="560" y="169" text-anchor="middle" font-size="10" font-weight="800" fill="#DC2626">n</text>
+        <rect x="570" y="162" width="44" height="24" rx="2" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>
+        <text x="592" y="178" text-anchor="middle" font-size="11" font-weight="700">课程</text>
+        `,
+      ),
+    },
+  ],
+
   'ch3-sa-er-case': [
+    {
+      id: 'diag-er-course',
+      title: 'E-R 图案例 1 答案：教学选课概念模型',
+      caption: '系(1)-开设-(n)课程、教师(1)-讲授-(n)课程、学生(m)-选修-(n)课程（带联系属性：成绩）',
+      svg: svgWrap(
+        600,
+        202,
+        `
+        <!-- 系 -->
+        <rect x="34" y="24" width="84" height="36" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+        <text x="76" y="47" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A">系</text>
+
+        <!-- 开设 -->
+        <line x1="118" y1="42" x2="168" y2="42" stroke="#334155" stroke-width="1.5"/>
+        <text x="142" y="35" text-anchor="middle" font-size="11" font-weight="800" fill="#DC2626">1</text>
+        <polygon points="208,22 248,42 208,62 168,42" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+        <text x="208" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#78350F">开设</text>
+        <line x1="248" y1="42" x2="294" y2="80" stroke="#334155" stroke-width="1.5"/>
+        <text x="278" y="56" font-size="11" font-weight="800" fill="#DC2626">n</text>
+
+        <!-- 教师 -->
+        <rect x="34" y="124" width="84" height="36" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+        <text x="76" y="147" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A">教师</text>
+
+        <!-- 讲授 -->
+        <line x1="118" y1="142" x2="168" y2="142" stroke="#334155" stroke-width="1.5"/>
+        <text x="142" y="135" text-anchor="middle" font-size="11" font-weight="800" fill="#DC2626">1</text>
+        <polygon points="208,122 248,142 208,162 168,142" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+        <text x="208" y="147" text-anchor="middle" font-size="12" font-weight="700" fill="#78350F">讲授</text>
+        <line x1="248" y1="142" x2="294" y2="108" stroke="#334155" stroke-width="1.5"/>
+        <text x="278" y="136" font-size="11" font-weight="800" fill="#DC2626">n</text>
+
+        <!-- 课程 (center) -->
+        <rect x="294" y="74" width="90" height="38" rx="3" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+        <text x="339" y="98" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1E3A8A">课程</text>
+
+        <!-- 选修 (m:n) -->
+        <line x1="384" y1="93" x2="416" y2="93" stroke="#334155" stroke-width="1.5"/>
+        <text x="400" y="86" text-anchor="middle" font-size="11" font-weight="800" fill="#DC2626">n</text>
+        <polygon points="454,73 492,93 454,113 416,93" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.8"/>
+        <text x="454" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="#881337">选修</text>
+        <line x1="492" y1="93" x2="518" y2="93" stroke="#334155" stroke-width="1.5"/>
+        <text x="505" y="86" text-anchor="middle" font-size="11" font-weight="800" fill="#DC2626">m</text>
+
+        <!-- 成绩属性 -->
+        <line x1="454" y1="113" x2="454" y2="136" stroke="#64748B" stroke-width="1.4"/>
+        <ellipse cx="454" cy="150" rx="32" ry="14" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+        <text x="454" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065F46">成绩</text>
+
+        <!-- 学生 -->
+        <rect x="518" y="74" width="66" height="38" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+        <text x="551" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A">学生</text>
+
+        <text x="300" y="188" text-anchor="middle" font-size="10.5" fill="#475569">转关系模式：课程(课程号, 课程名, 系号, 教师号)；选修(学号, 课程号, 成绩) 单独建表</text>
+        `,
+      ),
+    },
     {
       id: 'diag-er-warehouse',
       title: 'E-R 图案例 2 答案：仓库-零件-供应商-项目-职工概念模型',
@@ -365,6 +794,57 @@ const DIAGRAMS_BY_NODE = {
     },
   ],
 
+  'ch3-sa-std': [
+    {
+      id: 'diag-std-symbols',
+      title: '状态转换图（STD）核心符号与三栏状态框图解',
+      caption: '实心黑点 ● 为初态，圆角矩形为中间状态（考试可只写状态名），带标箭头为状态转移，同心圆 ◉ 为终态',
+      svg: svgWrap(
+        640,
+        160,
+        `
+        <!-- Initial -->
+        <rect x="14" y="16" width="84" height="128" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <circle cx="56" cy="64" r="11" fill="#0F172A"/>
+        <text x="56" y="106" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F172A">初始状态</text>
+        <text x="56" y="124" text-anchor="middle" font-size="10" fill="#64748B">每图最多 1 个</text>
+
+        <!-- Arrow 1 -->
+        <line x1="98" y1="64" x2="132" y2="64" stroke="#334155" stroke-width="1.8" marker-end="url(#arr)"/>
+
+        <!-- 3-compartment State -->
+        <rect x="136" y="20" width="166" height="104" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8"/>
+        <line x1="136" y1="48" x2="302" y2="48" stroke="#0284C7" stroke-width="1.2"/>
+        <line x1="136" y1="78" x2="302" y2="78" stroke="#0284C7" stroke-width="1.2"/>
+        <text x="219" y="39" text-anchor="middle" font-size="12" font-weight="800" fill="#0C4A6E">状态名（如：部分预订）</text>
+        <text x="146" y="67" font-size="10.5" fill="#1E293B">状态变量：预订数 &lt; 总座数</text>
+        <text x="146" y="96" font-size="10.5" fill="#0F766E">entry / 记录预订日志</text>
+        <text x="146" y="114" font-size="10.5" fill="#0F766E">do / 等待继续预订或退订</text>
+        <text x="219" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">完整状态框（简法只写状态名）</text>
+
+        <!-- Transition Arrow -->
+        <line x1="302" y1="64" x2="454" y2="64" stroke="#0F766E" stroke-width="2" marker-end="url(#arr-teal)"/>
+        <rect x="314" y="34" width="130" height="22" rx="4" fill="#FEF3C7" stroke="#F59E0B"/>
+        <text x="379" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350F">事件 [条件] / 动作</text>
+        <text x="379" y="84" text-anchor="middle" font-size="10" fill="#475569">例：预订[满座]/发通知</text>
+        <text x="379" y="106" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F766E">状态转移</text>
+
+        <!-- Next simple state -->
+        <rect x="458" y="44" width="70" height="40" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+        <text x="493" y="69" text-anchor="middle" font-size="12" font-weight="700" fill="#064E3B">终前态</text>
+        <line x1="528" y1="64" x2="554" y2="64" stroke="#334155" stroke-width="1.8" marker-end="url(#arr)"/>
+
+        <!-- Final -->
+        <rect x="556" y="16" width="72" height="128" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <circle cx="592" cy="64" r="11" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+        <circle cx="592" cy="64" r="6" fill="#0F172A"/>
+        <text x="592" y="106" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F172A">终止状态</text>
+        <text x="592" y="124" text-anchor="middle" font-size="10" fill="#64748B">可有多个</text>
+        `,
+      ),
+    },
+  ],
+
   'ch3-sa-std-case': [
     {
       id: 'diag-std-flight',
@@ -414,13 +894,131 @@ const DIAGRAMS_BY_NODE = {
         <text x="338" y="167" text-anchor="middle" font-size="13" font-weight="700" fill="#881337">预订关闭</text>
 
         <!-- End -->
-        <line x1="338" y1="182" x2="338" y2="195" stroke="#334155" stroke-width="1.5"/>
-        <circle cx="568" cy="192" r="10" fill="none" stroke="#0F172A" stroke-width="1.8" opacity="0"/>
-        <line x1="388" y1="162" x2="388" y2="162"/>
-        <line x1="288" y1="172" x2="246" y2="190" stroke="none"/>
-        <line x1="338" y1="182" x2="338" y2="188" stroke="none"/>
-        <circle cx="338" cy="198" r="9" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
-        <circle cx="338" cy="198" r="5" fill="#0F172A"/>
+        <line x1="338" y1="182" x2="338" y2="188" stroke="#334155" stroke-width="1.5"/>
+        <circle cx="338" cy="197" r="9" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
+        <circle cx="338" cy="197" r="5" fill="#0F172A"/>
+        `,
+      ),
+    },
+    {
+      id: 'diag-std-vehicle',
+      title: '状态转换图（STD）案例 2：车辆静止与复合状态「行驶」',
+      caption: '复合状态「行驶」内部嵌套并发/切换子状态（方向：前进/后退；速度：低速/高速），虚线分隔正交子区域',
+      svg: svgWrap(
+        620,
+        196,
+        `
+        <!-- Start -->
+        <circle cx="28" cy="96" r="8" fill="#0F172A"/>
+        <line x1="36" y1="96" x2="66" y2="96" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+
+        <!-- 静止 -->
+        <rect x="70" y="74" width="78" height="44" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8"/>
+        <text x="109" y="101" text-anchor="middle" font-size="13" font-weight="800" fill="#0C4A6E">静止</text>
+
+        <!-- 静止 <-> 行驶 -->
+        <path d="M148,84 L214,84" fill="none" stroke="#059669" stroke-width="1.7" marker-end="url(#arr-teal)"/>
+        <text x="181" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">启动/加速</text>
+        <path d="M216,108 L150,108" fill="none" stroke="#DC2626" stroke-width="1.7" marker-end="url(#arr-red)"/>
+        <text x="181" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#DC2626">刹车停止</text>
+
+        <!-- Composite State: 行驶 -->
+        <rect x="218" y="18" width="322" height="160" rx="12" fill="#F8FAFC" stroke="#7C3AED" stroke-width="2"/>
+        <path d="M218,46 L540,46" stroke="#7C3AED" stroke-width="1.4"/>
+        <text x="379" y="37" text-anchor="middle" font-size="12.5" font-weight="800" fill="#4C1D95">复合状态：行驶</text>
+
+        <!-- Upper orthogonal region: 前进 <-> 后退 -->
+        <circle cx="242" cy="78" r="5" fill="#0F172A"/>
+        <line x1="247" y1="78" x2="270" y2="78" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+        <rect x="274" y="61" width="76" height="32" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+        <text x="312" y="81" text-anchor="middle" font-size="12" font-weight="700" fill="#064E3B">前进</text>
+        <path d="M350,71 L430,71" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+        <text x="390" y="65" text-anchor="middle" font-size="10" fill="#475569">挂倒挡</text>
+        <path d="M432,83 L352,83" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+        <text x="390" y="96" text-anchor="middle" font-size="10" fill="#475569">挂前进挡</text>
+        <rect x="434" y="61" width="76" height="32" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+        <text x="472" y="81" text-anchor="middle" font-size="12" font-weight="700" fill="#78350F">后退</text>
+
+        <!-- Dashed separator -->
+        <line x1="224" y1="110" x2="534" y2="110" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5,4"/>
+
+        <!-- Lower orthogonal region: 低速 <-> 高速 -->
+        <circle cx="242" cy="144" r="5" fill="#0F172A"/>
+        <line x1="247" y1="144" x2="270" y2="144" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+        <rect x="274" y="128" width="76" height="32" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+        <text x="312" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">低速</text>
+        <path d="M350,138 L430,138" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+        <text x="390" y="132" text-anchor="middle" font-size="10" fill="#475569">加速</text>
+        <path d="M432,150 L352,150" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+        <text x="390" y="164" text-anchor="middle" font-size="10" fill="#475569">减速</text>
+        <rect x="434" y="128" width="76" height="32" rx="8" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.5"/>
+        <text x="472" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="#881337">高速</text>
+
+        <!-- Exit to Final -->
+        <line x1="109" y1="118" x2="109" y2="164" stroke="#64748B" stroke-width="1.5"/>
+        <path d="M109,164 L109,182 L584,182 L584,108" fill="none" stroke="#64748B" stroke-width="1.4" marker-end="url(#arr)"/>
+        <text x="580" y="78" text-anchor="middle" font-size="10.5" fill="#475569">熄火</text>
+        <circle cx="584" cy="96" r="9" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
+        <circle cx="584" cy="96" r="5" fill="#0F172A"/>
+        `,
+      ),
+    },
+  ],
+
+  'ch3-ooa-actor': [
+    {
+      id: 'diag-ooa-actor',
+      title: 'UML 参与者（Actor）符号、泛化继承与识别 5 途径',
+      caption: '参与者泛化使用实线空心三角箭头（子角色 ──▷ 父角色），子角色继承父角色的全部用例权限',
+      svg: svgWrap(
+        640,
+        196,
+        `
+        <!-- Left: Actor Generalization -->
+        <rect x="14" y="14" width="326" height="168" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <text x="177" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#0C4A6E">参与者泛化关系（子 ──▷ 父）</text>
+
+        <!-- Helper-inlined stick figures -->
+        ${[
+          ['本科生', 64, 52, '#2563EB'],
+          ['研究生', 64, 126, '#2563EB'],
+          ['学生', 184, 88, '#0F766E'],
+          ['读者', 292, 88, '#7C3AED'],
+        ]
+          .map(
+            ([name, cx, cy, col]) => `
+              <circle cx="${cx}" cy="${cy}" r="8" fill="#FFFFFF" stroke="${col}" stroke-width="1.6"/>
+              <line x1="${cx}" y1="${cy + 8}" x2="${cx}" y2="${cy + 26}" stroke="${col}" stroke-width="1.6"/>
+              <line x1="${cx - 11}" y1="${cy + 15}" x2="${cx + 11}" y2="${cy + 15}" stroke="${col}" stroke-width="1.6"/>
+              <line x1="${cx}" y1="${cy + 26}" x2="${cx - 9}" y2="${cy + 38}" stroke="${col}" stroke-width="1.6"/>
+              <line x1="${cx}" y1="${cy + 26}" x2="${cx + 9}" y2="${cy + 38}" stroke="${col}" stroke-width="1.6"/>
+              <text x="${cx}" y="${cy + 51}" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">${name}</text>
+            `,
+          )
+          .join('')}
+
+        <line x1="82" y1="68" x2="164" y2="98" stroke="#334155" stroke-width="1.6" marker-end="url(#tri-open)"/>
+        <line x1="82" y1="140" x2="164" y2="112" stroke="#334155" stroke-width="1.6" marker-end="url(#tri-open)"/>
+        <line x1="204" y1="104" x2="272" y2="104" stroke="#334155" stroke-width="1.6" marker-end="url(#tri-open)"/>
+
+        <!-- Right: 5 Ways to Identify Actors -->
+        <rect x="352" y="14" width="274" height="168" rx="8" fill="#F0F9FF" stroke="#BAE6FD"/>
+        <text x="489" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#0369A1">快速识别参与者的 5 大途径</text>
+        ${[
+          ['① 直接用户', '读者、学生、客户', 46],
+          ['② 维护/管理员', '图书管理员、系统运维', 73],
+          ['③ 外部系统/设备', '读卡器、支付宝/短信网关', 100],
+          ['④ 时间与环境条件', '定时触发超期催还提醒', 127],
+          ['⑤ 需求文档找主语', '“谁”向系统发起交互', 154],
+        ]
+          .map(
+            ([k, v, y]) => `
+              <rect x="364" y="${y}" width="250" height="22" rx="4" fill="#FFFFFF" stroke="#E0F2FE"/>
+              <text x="372" y="${y + 15}" font-size="11" font-weight="800" fill="#0284C7">${k}</text>
+              <text x="478" y="${y + 15}" font-size="10.5" fill="#334155">${v}</text>
+            `,
+          )
+          .join('')}
         `,
       ),
     },
@@ -718,6 +1316,81 @@ const DIAGRAMS_BY_NODE = {
     },
   ],
 
+  'ch4-arch-hipo': [
+    {
+      id: 'diag-hipo-structure',
+      title: 'HIPO 图完整图解：H 图（层次结构图）+ IPO 图（输入/处理/输出卡）',
+      caption: 'H 图由各级 DFD 映射生成系统层次结构；IPO 图逐个描述每个模块的输入、处理逻辑与输出',
+      svg: svgWrap(
+        660,
+        222,
+        `
+        <!-- Left: H-Chart -->
+        <rect x="12" y="14" width="312" height="194" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <text x="168" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#1E3A8A">① H 图（层次结构图 ← DFD 映射）</text>
+
+        <rect x="108" y="46" width="120" height="28" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+        <text x="168" y="64" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E3A8A">0.0 成绩管理系统</text>
+
+        <path d="M168,74 L168,86 L64,86 L64,98" fill="none" stroke="#334155" stroke-width="1.4"/>
+        <line x1="168" y1="86" x2="168" y2="98" stroke="#334155" stroke-width="1.4"/>
+        <path d="M168,86 L272,86 L272,98" fill="none" stroke="#334155" stroke-width="1.4"/>
+
+        <rect x="22" y="98" width="84" height="28" rx="4" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+        <text x="64" y="116" text-anchor="middle" font-size="10.5" font-weight="700">1.0 成绩输入</text>
+
+        <rect x="124" y="98" width="88" height="28" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.7"/>
+        <text x="168" y="116" text-anchor="middle" font-size="10.5" font-weight="800" fill="#78350F">2.0 重修处理</text>
+
+        <rect x="230" y="98" width="84" height="28" rx="4" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+        <text x="272" y="116" text-anchor="middle" font-size="10.5" font-weight="700">3.0 成绩统计</text>
+
+        <path d="M168,126 L168,142 L116,142 L116,154" fill="none" stroke="#D97706" stroke-width="1.4"/>
+        <path d="M168,142 L222,142 L222,154" fill="none" stroke="#D97706" stroke-width="1.4"/>
+
+        <rect x="64" y="154" width="104" height="28" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+        <text x="116" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350F">2.1 确定重修名单</text>
+
+        <rect x="176" y="154" width="96" height="28" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+        <text x="224" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350F">2.2 打印通知</text>
+
+        <text x="168" y="198" text-anchor="middle" font-size="10" fill="#64748B">顶层/一/二级 DFD 一一对应为 H 图各层模块</text>
+
+        <!-- Connector -->
+        <line x1="324" y1="112" x2="342" y2="112" stroke="#0F766E" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+        <!-- Right: IPO Card -->
+        <rect x="346" y="14" width="302" height="194" rx="8" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6"/>
+        <rect x="346" y="14" width="302" height="44" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6"/>
+        <text x="497" y="32" text-anchor="middle" font-size="12" font-weight="800" fill="#0F766E">② IPO 图（模块 2.1 详细说明卡）</text>
+        <text x="358" y="49" font-size="10" fill="#334155">系统：成绩管理 | 调用者：2.0 | 被调用：无</text>
+
+        <!-- 3 columns: I / P / O -->
+        <rect x="356" y="68" width="84" height="126" rx="5" fill="#EFF6FF" stroke="#3B82F6"/>
+        <text x="398" y="85" text-anchor="middle" font-size="11" font-weight="800" fill="#1D4ED8">Input 输入</text>
+        <text x="398" y="112" text-anchor="middle" font-size="10.5" fill="#1E293B">D1 成绩簿</text>
+        <text x="398" y="132" text-anchor="middle" font-size="10" fill="#475569">(学号, 课程,</text>
+        <text x="398" y="148" text-anchor="middle" font-size="10" fill="#475569">总评成绩)</text>
+
+        <rect x="454" y="68" width="88" height="126" rx="5" fill="#ECFDF5" stroke="#10B981"/>
+        <text x="498" y="85" text-anchor="middle" font-size="11" font-weight="800" fill="#047857">Process 处理</text>
+        <text x="498" y="112" text-anchor="middle" font-size="10.5" fill="#1E293B">1. 读成绩记录</text>
+        <text x="498" y="132" text-anchor="middle" font-size="10.5" fill="#1E293B">2. 判成绩&lt;60</text>
+        <text x="498" y="152" text-anchor="middle" font-size="10.5" fill="#1E293B">3. 汇总名单</text>
+
+        <rect x="556" y="68" width="82" height="126" rx="5" fill="#FEF3C7" stroke="#D97706"/>
+        <text x="597" y="85" text-anchor="middle" font-size="11" font-weight="800" fill="#B45309">Output 输出</text>
+        <text x="597" y="112" text-anchor="middle" font-size="10.5" fill="#1E293B">D2 重修名单</text>
+        <text x="597" y="132" text-anchor="middle" font-size="10" fill="#475569">(按院系归类</text>
+        <text x="597" y="148" text-anchor="middle" font-size="10" fill="#475569">不及格清单)</text>
+
+        <line x1="440" y1="130" x2="452" y2="130" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="542" y1="130" x2="554" y2="130" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+        `,
+      ),
+    },
+  ],
+
   'ch4-arch-ood': [
     {
       id: 'diag-uml-class',
@@ -819,6 +1492,96 @@ const DIAGRAMS_BY_NODE = {
   ],
 
   'ch4-detail-flow': [
+    {
+      id: 'diag-flowchart-5ctrl',
+      title: '程序流程图五种基本控制结构对比（特别区分 WHILE 与 UNTIL）',
+      caption: 'DO-WHILE 先判条件再执行（T 进循环、F 退出）；DO-UNTIL 先执行再判条件（F 回循环、T 退出）',
+      svg: svgWrap(
+        660,
+        196,
+        `
+        <!-- 1. Sequence -->
+        <rect x="12" y="12" width="114" height="172" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <line x1="69" y1="22" x2="69" y2="38" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+        <rect x="39" y="40" width="60" height="28" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+        <text x="69" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">A</text>
+        <line x1="69" y1="68" x2="69" y2="88" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+        <rect x="39" y="90" width="60" height="28" rx="3" fill="#E0F2FE" stroke="#2563EB" stroke-width="1.5"/>
+        <text x="69" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">B</text>
+        <line x1="69" y1="118" x2="69" y2="140" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="69" y="166" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E293B">① 顺序型</text>
+
+        <!-- 2. IF Selection -->
+        <rect x="136" y="12" width="124" height="172" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <line x1="198" y1="20" x2="198" y2="32" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+        <polygon points="198,34 228,52 198,70 168,52" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+        <text x="198" y="56" text-anchor="middle" font-size="11.5" font-weight="800" fill="#064E3B">P</text>
+        <path d="M168,52 L156,52 L156,82" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+        <text x="155" y="47" font-size="10" font-weight="800" fill="#059669">T</text>
+        <path d="M228,52 L240,52 L240,82" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+        <text x="234" y="47" font-size="10" font-weight="800" fill="#DC2626">F</text>
+        <rect x="142" y="84" width="32" height="24" rx="3" fill="#FFFFFF" stroke="#059669" stroke-width="1.4"/>
+        <text x="158" y="100" text-anchor="middle" font-size="11.5" font-weight="700">A</text>
+        <rect x="222" y="84" width="32" height="24" rx="3" fill="#FFFFFF" stroke="#059669" stroke-width="1.4"/>
+        <text x="238" y="100" text-anchor="middle" font-size="11.5" font-weight="700">B</text>
+        <path d="M158,108 L158,126 L238,126 L238,108" fill="none" stroke="#334155" stroke-width="1.4"/>
+        <line x1="198" y1="126" x2="198" y2="144" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+        <text x="198" y="166" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E293B">② 选择型 (IF)</text>
+
+        <!-- 3. DO-WHILE -->
+        <rect x="270" y="12" width="124" height="172" rx="6" fill="#FFFBEB" stroke="#F59E0B"/>
+        <line x1="336" y1="20" x2="336" y2="34" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+        <polygon points="336,36 368,54 336,72 304,54" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/>
+        <text x="336" y="58" text-anchor="middle" font-size="11.5" font-weight="800" fill="#78350F">P</text>
+        <line x1="336" y1="72" x2="336" y2="92" stroke="#059669" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+        <text x="346" y="85" font-size="10" font-weight="800" fill="#059669">T</text>
+        <rect x="312" y="94" width="48" height="24" rx="3" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5"/>
+        <text x="336" y="110" text-anchor="middle" font-size="11.5" font-weight="700">S</text>
+        <!-- Loop back -->
+        <path d="M336,118 L336,130 L286,130 L286,28 L333,28" fill="none" stroke="#D97706" stroke-width="1.5" marker-end="url(#arr)"/>
+        <!-- Exit F -->
+        <path d="M368,54 L384,54 L384,142" fill="none" stroke="#DC2626" stroke-width="1.5" marker-end="url(#arr-red)"/>
+        <text x="377" y="48" font-size="10" font-weight="800" fill="#DC2626">F</text>
+        <text x="332" y="160" text-anchor="middle" font-size="11" font-weight="800" fill="#92400E">③ DO-WHILE</text>
+        <text x="332" y="175" text-anchor="middle" font-size="9.5" fill="#B45309">先判后做(至少0次)</text>
+
+        <!-- 4. DO-UNTIL -->
+        <rect x="404" y="12" width="124" height="172" rx="6" fill="#FFF1F2" stroke="#F43F5E"/>
+        <line x1="470" y1="20" x2="470" y2="36" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+        <rect x="446" y="38" width="48" height="24" rx="3" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.5"/>
+        <text x="470" y="54" text-anchor="middle" font-size="11.5" font-weight="700">S</text>
+        <line x1="470" y1="62" x2="470" y2="80" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+        <polygon points="470,82 502,100 470,118 438,100" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.6"/>
+        <text x="470" y="104" text-anchor="middle" font-size="11.5" font-weight="800" fill="#881337">P</text>
+        <!-- Loop back F -->
+        <path d="M438,100 L418,100 L418,30 L467,30" fill="none" stroke="#DC2626" stroke-width="1.6" marker-end="url(#arr-red)"/>
+        <text x="427" y="94" font-size="10" font-weight="800" fill="#DC2626">F</text>
+        <!-- Exit T -->
+        <line x1="470" y1="118" x2="470" y2="142" stroke="#059669" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+        <text x="480" y="132" font-size="10" font-weight="800" fill="#059669">T</text>
+        <text x="466" y="160" text-anchor="middle" font-size="11" font-weight="800" fill="#9F1239">④ DO-UNTIL</text>
+        <text x="466" y="175" text-anchor="middle" font-size="9.5" fill="#BE123C">先做后判(F继续T出)</text>
+
+        <!-- 5. CASE -->
+        <rect x="538" y="12" width="110" height="172" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <line x1="593" y1="20" x2="593" y2="32" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+        <polygon points="593,34 624,52 593,70 562,52" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5"/>
+        <text x="593" y="56" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4C1D95">CASE</text>
+        <path d="M562,52 L552,52 L552,84" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#arr)"/>
+        <line x1="593" y1="70" x2="593" y2="84" stroke="#334155" stroke-width="1.3" marker-end="url(#arr)"/>
+        <path d="M624,52 L634,52 L634,84" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#arr)"/>
+        <rect x="543" y="86" width="22" height="22" rx="3" fill="#FFFFFF" stroke="#7C3AED"/>
+        <text x="554" y="101" text-anchor="middle" font-size="10" font-weight="700">A1</text>
+        <rect x="582" y="86" width="22" height="22" rx="3" fill="#FFFFFF" stroke="#7C3AED"/>
+        <text x="593" y="101" text-anchor="middle" font-size="10" font-weight="700">A2</text>
+        <rect x="621" y="86" width="22" height="22" rx="3" fill="#FFFFFF" stroke="#7C3AED"/>
+        <text x="632" y="101" text-anchor="middle" font-size="10" font-weight="700">An</text>
+        <path d="M554,108 L554,126 L632,126 L632,108" fill="none" stroke="#334155" stroke-width="1.3"/>
+        <line x1="593" y1="108" x2="593" y2="142" stroke="#334155" stroke-width="1.3" marker-end="url(#arr)"/>
+        <text x="593" y="166" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E293B">⑤ CASE 多分支</text>
+        `,
+      ),
+    },
     {
       id: 'diag-flowchart-ex3357',
       title: '程序流程图试题标准答案（视频 33:57 伪码画流程图）',
@@ -951,9 +1714,173 @@ const DIAGRAMS_BY_NODE = {
         `,
       ),
     },
+    {
+      id: 'diag-pad-structures',
+      title: '问题分析图（PAD）五种基本控制结构二维树形图',
+      caption: 'PAD 图以左侧竖线为主干自上而下顺序执行，向右逐层展开嵌套结构，支持递归且易直接转为代码',
+      svg: svgWrap(
+        660,
+        164,
+        `
+        <!-- 1. Sequence -->
+        <rect x="12" y="12" width="114" height="140" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <line x1="34" y1="28" x2="34" y2="112" stroke="#2563EB" stroke-width="2.2"/>
+        <rect x="34" y="34" width="66" height="28" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+        <text x="67" y="53" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">A</text>
+        <rect x="34" y="76" width="66" height="28" fill="#E0F2FE" stroke="#2563EB" stroke-width="1.6"/>
+        <text x="67" y="95" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">B</text>
+        <text x="69" y="138" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">① 顺序型</text>
+
+        <!-- 2. Selection -->
+        <rect x="136" y="12" width="126" height="140" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <path d="M148,46 L202,46 L190,68 L202,90 L148,90 Z" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+        <text x="171" y="72" text-anchor="middle" font-size="12" font-weight="800" fill="#064E3B">P</text>
+        <line x1="202" y1="46" x2="218" y2="46" stroke="#059669" stroke-width="1.5"/>
+        <line x1="202" y1="90" x2="218" y2="90" stroke="#059669" stroke-width="1.5"/>
+        <text x="208" y="41" font-size="9.5" font-weight="800" fill="#059669">T</text>
+        <text x="208" y="85" font-size="9.5" font-weight="800" fill="#DC2626">F</text>
+        <rect x="218" y="32" width="32" height="28" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+        <text x="234" y="51" text-anchor="middle" font-size="12" font-weight="700">A</text>
+        <rect x="218" y="76" width="32" height="28" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+        <text x="234" y="95" text-anchor="middle" font-size="12" font-weight="700">B</text>
+        <text x="199" y="138" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">② 选择型</text>
+
+        <!-- 3. WHILE -->
+        <rect x="272" y="12" width="122" height="140" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <rect x="282" y="48" width="58" height="40" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/>
+        <line x1="333" y1="48" x2="333" y2="88" stroke="#D97706" stroke-width="1.6"/>
+        <text x="307" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="#78350F">WHILE P</text>
+        <line x1="340" y1="68" x2="354" y2="68" stroke="#D97706" stroke-width="1.6"/>
+        <rect x="354" y="50" width="30" height="36" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5"/>
+        <text x="369" y="73" text-anchor="middle" font-size="12" font-weight="700">S</text>
+        <text x="333" y="138" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">③ WHILE型</text>
+
+        <!-- 4. UNTIL -->
+        <rect x="404" y="12" width="122" height="140" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <rect x="414" y="48" width="58" height="40" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.6"/>
+        <line x1="421" y1="48" x2="421" y2="88" stroke="#E11D48" stroke-width="1.6"/>
+        <text x="446" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="#881337">UNTIL P</text>
+        <line x1="472" y1="68" x2="486" y2="68" stroke="#E11D48" stroke-width="1.6"/>
+        <rect x="486" y="50" width="30" height="36" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.5"/>
+        <text x="501" y="73" text-anchor="middle" font-size="12" font-weight="700">S</text>
+        <text x="465" y="138" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">④ UNTIL型</text>
+
+        <!-- 5. CASE -->
+        <rect x="536" y="12" width="112" height="140" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <path d="M546,32 L592,32 L584,48 L592,68 L584,88 L592,104 L546,104 Z" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+        <text x="567" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4C1D95">CASE</text>
+        <line x1="592" y1="36" x2="606" y2="36" stroke="#7C3AED" stroke-width="1.4"/>
+        <line x1="592" y1="68" x2="606" y2="68" stroke="#7C3AED" stroke-width="1.4"/>
+        <line x1="592" y1="100" x2="606" y2="100" stroke="#7C3AED" stroke-width="1.4"/>
+        <rect x="606" y="25" width="32" height="22" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.4"/>
+        <text x="622" y="40" text-anchor="middle" font-size="10.5" font-weight="700">A1</text>
+        <rect x="606" y="57" width="32" height="22" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.4"/>
+        <text x="622" y="72" text-anchor="middle" font-size="10.5" font-weight="700">A2</text>
+        <rect x="606" y="89" width="32" height="22" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.4"/>
+        <text x="622" y="104" text-anchor="middle" font-size="10.5" font-weight="700">An</text>
+        <text x="592" y="138" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">⑤ CASE多分支</text>
+        `,
+      ),
+    },
   ],
 
   'ch4-detail-dt': [
+    {
+      id: 'diag-decision-table',
+      title: '判定表四象限标准结构与化简（合并无关项 "-"）图解',
+      caption: '左半区为桩（条件桩/动作桩），右半区为项（条件项/动作项）；相同动作且仅单个条件取值相反的两列可合并为 "-"',
+      svg: svgWrap(
+        660,
+        214,
+        `
+        <!-- Quadrant headers -->
+        <rect x="16" y="14" width="176" height="26" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.4"/>
+        <text x="104" y="31" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E3A8A">① 条件桩（Condition Stub）</text>
+
+        <rect x="192" y="14" width="236" height="26" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.4"/>
+        <text x="310" y="31" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0C4A6E">② 条件项（原始 4 规则）</text>
+
+        <rect x="444" y="14" width="200" height="26" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+        <text x="544" y="31" text-anchor="middle" font-size="11.5" font-weight="800" fill="#78350F">化简后（合并无关项 "-"）</text>
+
+        <!-- Conditions rows -->
+        <rect x="16" y="40" width="176" height="28" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <text x="26" y="58" font-size="11" font-weight="700" fill="#0F172A">C1: 里程 ≥ 1000km</text>
+        <rect x="16" y="68" width="176" height="28" fill="#FFFFFF" stroke="#CBD5E1"/>
+        <text x="26" y="86" font-size="11" font-weight="700" fill="#0F172A">C2: 时间 ≥ 4小时</text>
+
+        ${[
+          ['R1', 'Y', 'Y', 192],
+          ['R2', 'Y', 'N', 251],
+          ['R3', 'N', 'Y', 310],
+          ['R4', 'N', 'N', 369],
+        ]
+          .map(
+            ([, v1, v2, x]) => `
+              <rect x="${x}" y="40" width="59" height="28" fill="#F8FAFC" stroke="#CBD5E1"/>
+              <text x="${x + 29.5}" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="${v1 === 'Y' ? '#059669' : '#DC2626'}">${v1}</text>
+              <rect x="${x}" y="68" width="59" height="28" fill="#FFFFFF" stroke="#CBD5E1"/>
+              <text x="${x + 29.5}" y="86" text-anchor="middle" font-size="11.5" font-weight="700" fill="${v2 === 'Y' ? '#059669' : '#DC2626'}">${v2}</text>
+            `,
+          )
+          .join('')}
+
+        <!-- Divider thick line -->
+        <line x1="16" y1="98" x2="428" y2="98" stroke="#1E293B" stroke-width="2.2"/>
+        <line x1="444" y1="98" x2="644" y2="98" stroke="#1E293B" stroke-width="2.2"/>
+
+        <!-- Action rows -->
+        <rect x="16" y="100" width="176" height="28" fill="#ECFDF5" stroke="#CBD5E1"/>
+        <text x="26" y="118" font-size="11" font-weight="700" fill="#065F46">③ 动作桩：A1 免费餐茶</text>
+        <rect x="16" y="128" width="176" height="28" fill="#F0FDF4" stroke="#CBD5E1"/>
+        <text x="26" y="146" font-size="11" font-weight="700" fill="#065F46">A2 送小礼物</text>
+        <rect x="16" y="156" width="176" height="28" fill="#FFF1F2" stroke="#CBD5E1"/>
+        <text x="26" y="174" font-size="11" font-weight="700" fill="#9F1239">A3 不供应餐饮</text>
+
+        ${[
+          ['✓', '✓', '', 192],
+          ['✓', '', '', 251],
+          ['✓', '', '', 310],
+          ['', '', '✓', 369],
+        ]
+          .map(
+            ([a1, a2, a3, x]) => `
+              <rect x="${x}" y="100" width="59" height="28" fill="#FFFFFF" stroke="#CBD5E1"/>
+              <text x="${x + 29.5}" y="119" text-anchor="middle" font-size="13" font-weight="800" fill="#059669">${a1}</text>
+              <rect x="${x}" y="128" width="59" height="28" fill="#F8FAFC" stroke="#CBD5E1"/>
+              <text x="${x + 29.5}" y="147" text-anchor="middle" font-size="13" font-weight="800" fill="#D97706">${a2}</text>
+              <rect x="${x}" y="156" width="59" height="28" fill="#FFFFFF" stroke="#CBD5E1"/>
+              <text x="${x + 29.5}" y="175" text-anchor="middle" font-size="13" font-weight="800" fill="#DC2626">${a3}</text>
+            `,
+          )
+          .join('')}
+
+        <!-- Simplified table on right (example showing merge concept) -->
+        ${[
+          ['Y', 'Y', '✓', '✓', '', 444, '#FFFFFF'],
+          ['-', 'Y/N', '✓', '', '', 510, '#FFFBEB'],
+          ['N', 'N', '', '', '✓', 577, '#FFFFFF'],
+        ]
+          .map(
+            ([c1, c2, a1, a2, a3, x, bg]) => `
+              <rect x="${x}" y="40" width="67" height="28" fill="${bg}" stroke="#CBD5E1"/>
+              <text x="${x + 33.5}" y="58" text-anchor="middle" font-size="11.5" font-weight="800" fill="${c1 === '-' ? '#D97706' : '#0F172A'}">${c1}</text>
+              <rect x="${x}" y="68" width="67" height="28" fill="${bg}" stroke="#CBD5E1"/>
+              <text x="${x + 33.5}" y="86" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">${c2}</text>
+              <rect x="${x}" y="100" width="67" height="28" fill="${bg}" stroke="#CBD5E1"/>
+              <text x="${x + 33.5}" y="119" text-anchor="middle" font-size="13" font-weight="800" fill="#059669">${a1}</text>
+              <rect x="${x}" y="128" width="67" height="28" fill="${bg}" stroke="#CBD5E1"/>
+              <text x="${x + 33.5}" y="147" text-anchor="middle" font-size="13" font-weight="800" fill="#D97706">${a2}</text>
+              <rect x="${x}" y="156" width="67" height="28" fill="${bg}" stroke="#CBD5E1"/>
+              <text x="${x + 33.5}" y="175" text-anchor="middle" font-size="13" font-weight="800" fill="#DC2626">${a3}</text>
+            `,
+          )
+          .join('')}
+
+        <text x="330" y="203" text-anchor="middle" font-size="10.5" fill="#475569">④ 动作项标“✓”执行；如两规则动作完全相同且仅 1 个条件互补（如 Y/N），可合并并将该条件记为“-”（无关项）</text>
+        `,
+      ),
+    },
     {
       id: 'diag-decision-tree',
       title: '判定树例题答案（航空服务策略判定树）',
@@ -1228,6 +2155,94 @@ const DIAGRAMS_BY_NODE = {
 
   'ch5-bb-ceg': [
     {
+      id: 'diag-ceg-symbols',
+      title: '因果图 4 大基本逻辑符号 & 5 大约束符号（E / I / O / R / M）速查图',
+      caption: '上：恒等 / 非(~) / 或(∨) / 与(∧)；下：必背五种约束（输入端 E/I/O/R，输出端 M 强制屏蔽）',
+      svg: svgWrap(
+        660,
+        220,
+        `
+        <text x="16" y="20" font-size="12" font-weight="800" fill="#1E3A8A">① 4 种基本逻辑关系符号（0=不出现，1=出现）</text>
+
+        <!-- Identity -->
+        <rect x="14" y="28" width="150" height="70" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <circle cx="44" cy="58" r="13" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+        <text x="44" y="62" text-anchor="middle" font-size="11" font-weight="700">c1</text>
+        <line x1="57" y1="58" x2="115" y2="58" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+        <circle cx="132" cy="58" r="13" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+        <text x="132" y="62" text-anchor="middle" font-size="11" font-weight="700">e1</text>
+        <text x="89" y="90" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">恒等：c1=1 ⇒ e1=1</text>
+
+        <!-- NOT -->
+        <rect x="174" y="28" width="150" height="70" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <circle cx="204" cy="58" r="13" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+        <text x="204" y="62" text-anchor="middle" font-size="11" font-weight="700">c1</text>
+        <line x1="217" y1="58" x2="275" y2="58" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+        <text x="247" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="#DC2626">~</text>
+        <circle cx="292" cy="58" r="13" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.5"/>
+        <text x="292" y="62" text-anchor="middle" font-size="11" font-weight="700">e1</text>
+        <text x="249" y="90" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">非 (~)：c1=0 ⇒ e1=1</text>
+
+        <!-- OR -->
+        <rect x="334" y="28" width="150" height="70" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <circle cx="360" cy="45" r="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+        <text x="360" y="49" text-anchor="middle" font-size="9.5" font-weight="700">c1</text>
+        <circle cx="360" cy="70" r="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+        <text x="360" y="74" text-anchor="middle" font-size="9.5" font-weight="700">c2</text>
+        <line x1="370" y1="46" x2="438" y2="57" stroke="#334155" stroke-width="1.4"/>
+        <line x1="370" y1="69" x2="438" y2="59" stroke="#334155" stroke-width="1.4"/>
+        <path d="M402,44 Q412,58 402,72" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+        <text x="392" y="62" font-size="11.5" font-weight="800" fill="#0F766E">∨</text>
+        <circle cx="452" cy="58" r="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+        <text x="452" y="62" text-anchor="middle" font-size="10.5" font-weight="700">e1</text>
+        <text x="409" y="90" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">或 (∨)：任一为 1</text>
+
+        <!-- AND -->
+        <rect x="494" y="28" width="152" height="70" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <circle cx="520" cy="45" r="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+        <text x="520" y="49" text-anchor="middle" font-size="9.5" font-weight="700">c1</text>
+        <circle cx="520" cy="70" r="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+        <text x="520" y="74" text-anchor="middle" font-size="9.5" font-weight="700">c2</text>
+        <line x1="530" y1="46" x2="598" y2="57" stroke="#334155" stroke-width="1.4"/>
+        <line x1="530" y1="69" x2="598" y2="59" stroke="#334155" stroke-width="1.4"/>
+        <path d="M562,44 Q552,58 562,72" fill="none" stroke="#059669" stroke-width="1.6"/>
+        <text x="572" y="62" font-size="11.5" font-weight="800" fill="#059669">∧</text>
+        <circle cx="612" cy="58" r="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+        <text x="612" y="62" text-anchor="middle" font-size="10.5" font-weight="700">e1</text>
+        <text x="570" y="90" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">与 (∧)：同时为 1</text>
+
+        <!-- 5 Constraints -->
+        <text x="16" y="118" font-size="12" font-weight="800" fill="#9F1239">② 5 种约束符号（输入端 E / I / O / R · 输出端 M）</text>
+        ${[
+          ['E 互斥', '至多 1 个为 1', '不能同为 1', 14, '#FFF1F2', '#DC2626', 'arc'],
+          ['I 包含', '至少 1 个为 1', '不能同为 0', 142, '#ECFDF5', '#059669', 'arc'],
+          ['O 唯一', '有且仅 1 个为 1', '必须二选一', 270, '#EFF6FF', '#2563EB', 'arc'],
+          ['R 要求', 'a=1 则必 b=1', '有向虚线 a→b', 398, '#FEF3C7', '#D97706', 'arrow'],
+          ['M 屏蔽', 'a=1 则必 b=0', '输出端屏蔽', 526, '#F5F3FF', '#7C3AED', 'arrow'],
+        ]
+          .map(
+            ([name, desc, sub, x, bg, col, kind]) => `
+              <rect x="${x}" y="126" width="120" height="82" rx="6" fill="${bg}" stroke="${col}" stroke-width="1.4"/>
+              <circle cx="${x + 30}" cy="146" r="7" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+              <text x="${x + 30}" y="149" text-anchor="middle" font-size="8.5" font-weight="700">a</text>
+              <circle cx="${x + 30}" cy="176" r="7" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+              <text x="${x + 30}" y="179" text-anchor="middle" font-size="8.5" font-weight="700">b</text>
+              ${
+                kind === 'arc'
+                  ? `<path d="M${x + 23},150 Q${x + 11},161 ${x + 23},172" fill="none" stroke="${col}" stroke-width="1.6" stroke-dasharray="3,2"/>`
+                  : `<line x1="${x + 30}" y1="153" x2="${x + 30}" y2="167" stroke="${col}" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#arr)"/>`
+              }
+              <text x="${x + 12}" y="165" font-size="11" font-weight="800" fill="${col}">${name[0]}</text>
+              <text x="${x + 76}" y="149" text-anchor="middle" font-size="11.5" font-weight="800" fill="${col}">${name}</text>
+              <text x="${x + 76}" y="167" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E293B">${desc}</text>
+              <text x="${x + 76}" y="184" text-anchor="middle" font-size="9.5" fill="#475569">${sub}</text>
+            `,
+          )
+          .join('')}
+        `,
+      ),
+    },
+    {
       id: 'diag-ceg-case',
       title: '因果图经典例题答案（首字符 #/* 且次字符为数字 → 修改文件）',
       caption: 'c1 与 c2 间加互斥约束 E，经 ∨ 得中间结点 11；再转 8 列判定表（前 2 列因 E 约束不可能，得 6 条用例）',
@@ -1369,6 +2384,56 @@ const DIAGRAMS_BY_NODE = {
     },
   ],
 
+  'ch5-wb-cov': [
+    {
+      id: 'diag-wb-coverage-hierarchy',
+      title: '白盒六大逻辑覆盖标准：强弱阶梯与包含关系图',
+      caption: '由弱到强：语句 < 判定 < 条件 < 判定/条件 < 条件组合 < 路径；高频坑：条件覆盖不一定满足判定覆盖！',
+      svg: svgWrap(
+        660,
+        220,
+        `
+        <!-- Ascending arrow on left -->
+        <line x1="28" y1="196" x2="28" y2="26" stroke="#0F766E" stroke-width="2.5" marker-end="url(#arr-teal)"/>
+        <text x="15" y="198" font-size="10.5" font-weight="800" fill="#64748B">弱</text>
+        <text x="15" y="28" font-size="10.5" font-weight="800" fill="#0F766E">强</text>
+
+        ${[
+          ['6. 路径覆盖（最强）', '每条可能执行路径至少走 1 次', 20, '#D1FAE5', '#059669', '#064E3B', 380],
+          ['5. 条件组合覆盖', '每个判定内所有单条件取值组合全覆盖', 50, '#ECFDF5', '#10B981', '#065F46', 350],
+          ['4. 判定 / 条件覆盖', '同时满足判定覆盖 + 条件覆盖', 80, '#E0F2FE', '#0284C7', '#0C4A6E', 320],
+          ['3. 条件覆盖', '每个判定中每个单条件取 T / F 各 1 次', 110, '#FEF3C7', '#D97706', '#78350F', 290],
+          ['2. 判定覆盖（分支）', '每个判定的 T / F 分支至少走 1 次', 140, '#FFEDD5', '#EA580C', '#7C2D12', 260],
+          ['1. 语句覆盖（最弱）', '每条可执行语句至少执行 1 次', 170, '#FFF1F2', '#E11D48', '#881337', 230],
+        ]
+          .map(
+            ([name, desc, y, bg, bd, tx, w]) => `
+              <rect x="46" y="${y}" width="${w}" height="24" rx="5" fill="${bg}" stroke="${bd}" stroke-width="1.5"/>
+              <text x="56" y="${y + 16}" font-size="11.5" font-weight="800" fill="${tx}">${name}</text>
+              <text x="${46 + w - 8}" y="${y + 16}" text-anchor="end" font-size="10" fill="#334155">${desc}</text>
+            `,
+          )
+          .join('')}
+
+        <!-- Warning callout box on right -->
+        <rect x="444" y="24" width="202" height="170" rx="8" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1.5"/>
+        <text x="545" y="46" text-anchor="middle" font-size="12" font-weight="800" fill="#BE123C">★ 高频必考易错关系</text>
+
+        <rect x="456" y="58" width="178" height="44" rx="5" fill="#FFFFFF" stroke="#FDA4AF"/>
+        <text x="545" y="76" text-anchor="middle" font-size="11" font-weight="800" fill="#DC2626">条件覆盖 ⇏ 判定覆盖</text>
+        <text x="545" y="93" text-anchor="middle" font-size="10" fill="#475569">单条件全真假但判定结果可恒同</text>
+
+        <rect x="456" y="110" width="178" height="36" rx="5" fill="#FFFFFF" stroke="#BAE6FD"/>
+        <text x="545" y="126" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369A1">条件组合 ⇒ 判定/条件 ⇒ 判定 ⇒ 语句</text>
+        <text x="545" y="140" text-anchor="middle" font-size="9.5" fill="#475569">满足前者必然自动满足后者</text>
+
+        <rect x="456" y="154" width="178" height="30" rx="5" fill="#ECFDF5" stroke="#6EE7B7"/>
+        <text x="545" y="173" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065F46">大题必填：输入数据 + 预期输出</text>
+        `,
+      ),
+    },
+  ],
+
   'ch5-wb-ex': [
     {
       id: 'diag-wb-coverage-ex',
@@ -1440,6 +2505,93 @@ const DIAGRAMS_BY_NODE = {
       ),
     },
   ],
+
+  'ch6-plan': [
+    {
+      id: 'diag-pm-gantt-pert',
+      title: '进度管理工具双图对比：甘特图（Gantt）vs 网络工程图（PERT / CPM）',
+      caption: '左：甘特图直观展示起止时间与进度条；右：工程网络图清晰表达前后依赖并标出关键路径（最长路径 = 总工期）',
+      svg: svgWrap(
+        660,
+        214,
+        `
+        <!-- Left: Gantt Chart -->
+        <rect x="12" y="14" width="308" height="186" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <text x="166" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#0F766E">① 甘特图（进度直观 · 依赖不清）</text>
+
+        <!-- Grid -->
+        ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+          .map(
+            (w) => `
+              <line x1="${64 + (w - 1) * 22}" y1="46" x2="${64 + (w - 1) * 22}" y2="164" stroke="#E2E8F0" stroke-width="1"/>
+              <text x="${75 + (w - 1) * 22}" y="58" text-anchor="middle" font-size="9.5" fill="#64748B">W${w}</text>
+            `,
+          )
+          .join('')}
+        <line x1="64" y1="64" x2="306" y2="64" stroke="#CBD5E1"/>
+
+        <!-- Bars -->
+        <text x="20" y="83" font-size="10.5" font-weight="700" fill="#1E293B">A 需求</text>
+        <rect x="64" y="70" width="44" height="18" rx="4" fill="#38BDF8"/>
+        <text x="86" y="83" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">2周</text>
+
+        <text x="20" y="109" font-size="10.5" font-weight="700" fill="#1E293B">B 设计</text>
+        <rect x="108" y="96" width="66" height="18" rx="4" fill="#10B981"/>
+        <text x="141" y="109" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">3周</text>
+
+        <text x="20" y="135" font-size="10.5" font-weight="700" fill="#1E293B">C 编码</text>
+        <rect x="174" y="122" width="88" height="18" rx="4" fill="#F59E0B"/>
+        <text x="218" y="135" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">4周</text>
+
+        <text x="20" y="161" font-size="10.5" font-weight="700" fill="#1E293B">D 测试</text>
+        <rect x="262" y="148" width="44" height="18" rx="4" fill="#8B5CF6"/>
+        <text x="284" y="161" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">2周</text>
+
+        <text x="166" y="188" text-anchor="middle" font-size="10" fill="#475569">横轴为时间，条形长度表示任务持续周期</text>
+
+        <!-- Right: PERT / CPM Network -->
+        <rect x="334" y="14" width="314" height="186" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <text x="491" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#9F1239">② 网络工程图（依赖清晰 · 算关键路径）</text>
+
+        <!-- Nodes -->
+        ${[
+          ['①', 368, 108],
+          ['②', 442, 108],
+          ['③', 518, 72],
+          ['④', 518, 144],
+          ['⑤', 606, 108],
+        ]
+          .map(
+            ([lbl, cx, cy]) => `
+              <circle cx="${cx}" cy="${cy}" r="15" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+              <text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="12" font-weight="800" fill="#0F172A">${lbl}</text>
+            `,
+          )
+          .join('')}
+
+        <!-- Critical Path (Red): 1->2->3->5 (2+4+5=11) -->
+        <line x1="383" y1="108" x2="425" y2="108" stroke="#DC2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
+        <text x="404" y="99" text-anchor="middle" font-size="10.5" font-weight="800" fill="#DC2626">A(2)</text>
+
+        <line x1="455" y1="100" x2="502" y2="78" stroke="#DC2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
+        <text x="472" y="81" text-anchor="middle" font-size="10.5" font-weight="800" fill="#DC2626">B(4)</text>
+
+        <line x1="533" y1="78" x2="590" y2="101" stroke="#DC2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
+        <text x="568" y="81" text-anchor="middle" font-size="10.5" font-weight="800" fill="#DC2626">D(5)</text>
+
+        <!-- Non-critical Path: 2->4->5 (3+2=5) -->
+        <line x1="455" y1="116" x2="502" y2="138" stroke="#64748B" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="472" y="142" text-anchor="middle" font-size="10.5" fill="#475569">C(3)</text>
+
+        <line x1="533" y1="138" x2="590" y2="115" stroke="#64748B" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="568" y="142" text-anchor="middle" font-size="10.5" fill="#475569">E(2)</text>
+
+        <rect x="352" y="168" width="278" height="22" rx="4" fill="#FFF1F2" stroke="#FDA4AF"/>
+        <text x="491" y="183" text-anchor="middle" font-size="10.5" font-weight="800" fill="#BE123C">红线关键路径 ①→②→③→⑤ = 2+4+5 = 11 周（决定总工期）</text>
+        `,
+      ),
+    },
+  ],
 };
 
 function attachDiagrams(node) {
@@ -1456,6 +2608,6 @@ function attachDiagrams(node) {
 
 const seed = JSON.parse(fs.readFileSync(seedPath, 'utf8'));
 const attached = attachDiagrams(seed.root);
-seed.version = '1.1.0';
+seed.version = '1.2.0';
 fs.writeFileSync(seedPath, `${JSON.stringify(seed, null, 2)}\n`, 'utf8');
 console.log(`Attached ${attached} SVG diagrams across ${Object.keys(DIAGRAMS_BY_NODE).length} nodes -> ${seedPath}`);
