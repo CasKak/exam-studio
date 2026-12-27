@@ -3,12 +3,16 @@ import type {
   BundleSource,
   ChapterStat,
   Course,
+  CourseMindMap,
   CourseSummary,
   Difficulty,
   ExamBlueprint,
   ExamSession,
   ExamSessionDetail,
   ImportParseResult,
+  MindMapMasteryStatus,
+  MindMapNode,
+  MindMapNodeState,
   PaperGenerationRequest,
   PaperPreviewResult,
   ParsedQuestionDraft,
@@ -70,6 +74,53 @@ export const api = {
     request<{ ok: boolean }>(`/api/courses/${courseId}/banks/${bankId}`, { method: 'DELETE' }),
   listChapters: (courseId: string) =>
     request<{ chapters: ChapterStat[] }>(`/api/courses/${courseId}/chapters`),
+
+  // Mind Maps
+  listMindMaps: (courseId: string) =>
+    request<{ mindmaps: CourseMindMap[] }>(`/api/courses/${courseId}/mindmaps`),
+  getMindMapAiPrompts: (courseId: string) =>
+    request<{ markdownPrompt: string; jsonPrompt: string; chapters: string[] }>(
+      `/api/courses/${courseId}/mindmaps/ai-prompt`,
+    ),
+  generateMindMapFromBank: (courseId: string, title?: string) =>
+    request<{ mindmap: CourseMindMap }>(`/api/courses/${courseId}/mindmaps/generate-from-bank`, {
+      method: 'POST',
+      body: JSON.stringify({ title }),
+    }),
+  getMindMap: (courseId: string, mapId: string) =>
+    request<{ mindmap: CourseMindMap }>(`/api/courses/${courseId}/mindmaps/${mapId}`),
+  createMindMap: (
+    courseId: string,
+    body: {
+      title: string;
+      description?: string;
+      sourceLabel?: string;
+      videoUrl?: string;
+      root?: MindMapNode;
+      markdown?: string;
+    },
+  ) =>
+    request<{ mindmap: CourseMindMap }>(`/api/courses/${courseId}/mindmaps`, {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  deleteMindMap: (courseId: string, mapId: string) =>
+    request<{ ok: boolean }>(`/api/courses/${courseId}/mindmaps/${mapId}`, { method: 'DELETE' }),
+  updateMindMapNodeState: (
+    courseId: string,
+    mapId: string,
+    nodeId: string,
+    body: { status?: MindMapMasteryStatus; note?: string },
+  ) =>
+    request<{ state: MindMapNodeState }>(
+      `/api/courses/${courseId}/mindmaps/${mapId}/nodes/${encodeURIComponent(nodeId)}/state`,
+      { method: 'PUT', body: JSON.stringify(body) },
+    ),
+  resetMindMapStates: (courseId: string, mapId: string) =>
+    request<{ ok: boolean; clearedCount: number }>(
+      `/api/courses/${courseId}/mindmaps/${mapId}/reset-states`,
+      { method: 'POST' },
+    ),
 
   // Questions
   listQuestions: (params: {

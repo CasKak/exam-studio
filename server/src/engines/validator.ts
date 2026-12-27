@@ -255,6 +255,8 @@ export interface ValidatedBackup {
   exam_items: Array<Record<string, unknown>>;
   wrong_book: Array<Record<string, unknown>>;
   app_settings: Array<Record<string, unknown>>;
+  course_mindmaps: Array<Record<string, unknown>>;
+  mindmap_node_states: Array<Record<string, unknown>>;
 }
 
 export function validateBackupPayload(
@@ -478,6 +480,46 @@ export function validateBackupPayload(
     parseJsonStringField(r.value_json, 'value_json', label);
   });
 
+  // 8. Validate optional course_mindmaps & mindmap_node_states (backward-compatible)
+  const rawMindMaps = Array.isArray(obj.course_mindmaps) ? obj.course_mindmaps : [];
+  const rawMindMapStates = Array.isArray(obj.mindmap_node_states) ? obj.mindmap_node_states : [];
+  const mindMapIds = new Set<string>();
+  const validMasteryStatuses = new Set(['unseen', 'learning', 'mastered']);
+
+  const courseMindMaps: Array<Record<string, unknown>> = [];
+  rawMindMaps.forEach((raw, idx) => {
+    const label = `course_mindmaps[${idx}]`;
+    const r = requirePlainRow(raw, 'course_mindmaps', idx);
+    const id = requireNonEmptyId(r, 'id', label);
+    const cid = requireNonEmptyId(r, 'course_id', label);
+    if (mindMapIds.has(id)) throw new HttpValidationError(`备份校验失败：course_mindmaps 存在重复主键 ${id}。`, 422);
+    if (!courseIds.has(cid)) {
+      throw new HttpValidationError(`备份校验失败：${label} 引用了不存在的课程 ${cid}。`, 422);
+    }
+    parseJsonStringField(r.tree_json, 'tree_json', label);
+    mindMapIds.add(id);
+    courseMindMaps.push(r);
+  });
+
+  const mindMapNodeStates: Array<Record<string, unknown>> = [];
+  rawMindMapStates.forEach((raw, idx) => {
+    const label = `mindmap_node_states[${idx}]`;
+    const r = requirePlainRow(raw, 'mindmap_node_states', idx);
+    const cid = requireNonEmptyId(r, 'course_id', label);
+    const mid = requireNonEmptyId(r, 'map_id', label);
+    requireNonEmptyId(r, 'node_id', label);
+    if (!courseIds.has(cid)) {
+      throw new HttpValidationError(`备份校验失败：${label} 引用了不存在的课程 ${cid}。`, 422);
+    }
+    if (!mindMapIds.has(mid)) {
+      throw new HttpValidationError(`备份校验失败：${label} 引用了不存在的导图 ${mid}。`, 422);
+    }
+    if (r.status !== undefined && !validMasteryStatuses.has(String(r.status))) {
+      throw new HttpValidationError(`备份校验失败：${label} 的掌握状态无效。`, 422);
+    }
+    mindMapNodeStates.push(r);
+  });
+
   return {
     version: obj.version,
     courses,
@@ -487,5 +529,7 @@ export function validateBackupPayload(
     exam_items: items,
     wrong_book: wrongBook,
     app_settings: settings,
+    course_mindmaps: courseMindMaps,
+    mindmap_node_states: mindMapNodeStates,
   };
 }

@@ -1,9 +1,9 @@
 {
-  "version": "1.3.0",
+  "version": "1.5.0",
   "course": {
     "code": "SE-2026",
     "name": "软件工程",
-    "description": "预置《软件工程》核心题库（共 728 题），整合课堂测验题库（150 题）、期末考核大纲题库（117 题，含 14 道往年 A 卷与 10 张高清矢量参考图）、整合补充题库（421 题）与 2403 原版选项补充题库（40 题，经去重与 OCR 校正），并内置按 16 章考纲 100 分权重设计的精编模拟卷。",
+    "description": "预置《软件工程》核心题库（共 808 题），整合课堂测验题库（150 题）、期末考核大纲题库（117 题，含往年 A 卷整理）、整合补充题库（421 题）、2403 课堂测验原版选项补充（40 题）、高频名词解释大全（50 题）与高频必背简答专项库（30 题）。",
     "color": "#2563EB",
     "isBuiltin": true
   },
@@ -30,6 +30,18 @@
       "key": "quiz_2403",
       "name": "2403 课堂测验原版选项补充（40 题）",
       "description": "经与 2404 课堂测验 150 题逐题核验去重（110 题完全重复已过滤），保留 2403 题库中 40 道具有不同原始选项与干扰项的高价值单选题，已修复 OCR 错字并按 16 章教材目录归类。",
+      "sourceType": "seed"
+    },
+    {
+      "key": "term_defs_bank",
+      "name": "高频名词解释大全（50 题）",
+      "description": "按 16 章教材与 100 分考纲权重全面整理的高频必背名词解释，覆盖软件工程全生命周期核心术语",
+      "sourceType": "seed"
+    },
+    {
+      "key": "memo_short_bank",
+      "name": "高频必背简答与记忆专项库（30 题）",
+      "description": "按 16 章教材划重点与 100 分权重整理的全面记忆型简答题库，每题附分点标准答案与记忆口诀",
       "sourceType": "seed"
     }
   ],
@@ -28544,6 +28556,3887 @@
         "课堂测验"
       ],
       "contentHash": "7c064b5d77c2b8b5a708beaa"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T01",
+      "chapter": "第 1 章 从程序到软件",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释软件生命周期。",
+      "options": [],
+      "answer": "软件生命周期是指软件从定义、开发、运行维护直到最终废弃所经历的完整过程，通常划分为软件定义、软件开发和运行维护三个时期。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "定义到废弃的完整过程",
+          "keywords": [
+            "定义",
+            "开发",
+            "维护",
+            "废弃",
+            "完整过程"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "划分为软件定义、开发和运行维护三个时期",
+          "keywords": [
+            "软件定义",
+            "软件开发",
+            "运行维护",
+            "三个时期"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "作答抓住“从定义到废弃的全过程”以及“定义、开发、运行维护三个时期”。定义时期含问题定义、可行性研究和需求分析。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T01）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第1"
+      ],
+      "contentHash": "ce30689940801c7b1b9f0724"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T02",
+      "chapter": "第 2 章 软件工程概述",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释计算机辅助软件工程（CASE）。",
+      "options": [],
+      "answer": "计算机辅助软件工程（CASE）是指利用软件工具和集成环境辅助软件生命周期各阶段的分析、设计、编码、测试与管理活动，以提升开发效率与质量，但不能完全替代工程师。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "利用软件工具和环境辅助生命周期各阶段活动",
+          "keywords": [
+            "工具",
+            "环境",
+            "辅助",
+            "生命周期",
+            "分析",
+            "设计",
+            "测试"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "提升效率与质量，仅起辅助作用不能完全替代开发人员",
+          "keywords": [
+            "效率",
+            "质量",
+            "辅助",
+            "替代"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "2404 课堂测验高频点：CASE 工具只能辅助软件工程活动，不能完全替代开发人员做核心分析与设计决策。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T02）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第2"
+      ],
+      "contentHash": "3ae28a2ff9119b96651c29d8"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T03",
+      "chapter": "第 3 章 软件过程模型和开发方法",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释瀑布模型。",
+      "options": [],
+      "answer": "瀑布模型是将软件生命周期划分为顺序相连的若干阶段的过程模型，上一阶段完成后必须经过评审才能进入下一阶段；适合需求提前明确且基本冻结的项目。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "分阶段顺序推进且每阶段末必须评审",
+          "keywords": [
+            "阶段",
+            "顺序",
+            "评审",
+            "下一阶段"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "适合需求提前明确且基本冻结的项目",
+          "keywords": [
+            "需求",
+            "明确",
+            "冻结",
+            "项目"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "关键词：顺序推进、文档驱动、阶段评审；缺点是对需求变更适应性差，项目后期才能见到可运行软件。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T03）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第3"
+      ],
+      "contentHash": "b6c730e8662cec20748bafa4"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T04",
+      "chapter": "第 3 章 软件过程模型和开发方法",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释快速原型模型。",
+      "options": [],
+      "answer": "快速原型模型是在开发初期快速构造一个可运行的简易软件样品供用户试用和反馈，通过迭代修改澄清模糊需求后再开发正式系统的过程模型。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "快速构造可运行原型供用户试用反馈",
+          "keywords": [
+            "快速",
+            "原型",
+            "样品",
+            "试用",
+            "反馈"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "用于澄清模糊需求并指导正式系统开发",
+          "keywords": [
+            "模糊需求",
+            "澄清",
+            "迭代",
+            "正式系统"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "考题看到“用户描述不清操作界面/需求模糊”时，首选快速原型模型或原型法获取需求。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T04）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第3"
+      ],
+      "contentHash": "1d6605841d410ac8745af914"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T05",
+      "chapter": "第 3 章 软件过程模型和开发方法",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释增量模型。",
+      "options": [],
+      "answer": "增量模型是将软件系统划分为若干相对独立的增量版本，先交付核心可用功能，再分批次逐步集成并交付后续新功能的过程模型。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "将软件划分为多个增量版本分批交付",
+          "keywords": [
+            "增量",
+            "分批",
+            "交付",
+            "版本"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "优先交付核心功能并逐步集成扩展",
+          "keywords": [
+            "核心",
+            "逐步",
+            "集成",
+            "后续"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "特点：尽早交付可用核心版本、分散风险；缺点是若前期架构与接口规划不足，后续增量容易破坏整体结构。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T05）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第3"
+      ],
+      "contentHash": "dcfa73928164a20a6a40d4f5"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T06",
+      "chapter": "第 3 章 软件过程模型和开发方法",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释螺旋模型。",
+      "options": [],
+      "answer": "螺旋模型是将瀑布模型与快速原型相结合并引入风险分析的迭代过程模型，每轮迭代依次经历制定计划、风险分析、实施工程和客户评估四个象限。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "结合原型与瀑布并强调风险分析的迭代模型",
+          "keywords": [
+            "风险分析",
+            "原型",
+            "瀑布",
+            "迭代"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "包含制定计划、风险分析、实施工程和客户评估四个象限",
+          "keywords": [
+            "计划",
+            "风险",
+            "工程",
+            "评估",
+            "象限"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "看到“大型项目、新技术不确定、每轮迭代先做风险评估”直接选螺旋模型。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T06）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第3"
+      ],
+      "contentHash": "bec36c89523274d12aeec63f"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T07",
+      "chapter": "第 3 章 软件过程模型和开发方法",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释敏捷开发方法。",
+      "options": [],
+      "answer": "敏捷开发是以人为本、迭代循序渐进的轻量级软件开发方法，强调个体互动、可工作的软件、客户合作和快速响应需求变化，代表方法有 Scrum 和极限编程（XP）。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "以人为本、短周期迭代和快速响应需求变化",
+          "keywords": [
+            "以人为本",
+            "迭代",
+            "需求变化",
+            "轻量"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "强调个体互动、可工作软件和客户合作，如 Scrum/XP",
+          "keywords": [
+            "个体",
+            "可工作",
+            "客户合作",
+            "Scrum",
+            "XP"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "敏捷并非“拒绝一切文档”，而是“可工作的软件高于详尽的文档”，强调精简必要文档、高频交付。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T07）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第3"
+      ],
+      "contentHash": "38720b4b0d732a3ce51881ce"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T08",
+      "chapter": "第 4 章 软件需求工程基础",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释功能需求与非功能需求。",
+      "options": [],
+      "answer": "功能需求规定系统必须提供的具体业务行为和操作（做什么）；非功能需求规定系统运行时的质量属性与约束条件，如性能、并发量、安全性、可靠性和易用性（做得多好）。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "功能需求描述系统要完成的具体业务行为",
+          "keywords": [
+            "功能需求",
+            "业务",
+            "行为",
+            "做什么",
+            "操作"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "非功能需求描述性能、安全、可靠性等质量属性与约束",
+          "keywords": [
+            "非功能需求",
+            "性能",
+            "安全",
+            "可靠",
+            "质量",
+            "约束"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "举例：提交报修单属于功能需求；“50 并发下 95% 查询响应不超过 2 秒”属于可验证的非功能需求。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T08）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第4"
+      ],
+      "contentHash": "70fbd2c3c5d07952e2273913"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T09",
+      "chapter": "第 5 章 获取软件需求",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释可行性研究。",
+      "options": [],
+      "answer": "可行性研究是在项目立项初期用最小代价在最短时间内分析问题是否有可行解的活动，主要从技术、经济、操作和法律四个方面评估并产出《可行性研究报告》。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "立项初期用最小代价判断问题能否解决、是否值得开发",
+          "keywords": [
+            "立项",
+            "代价",
+            "可行",
+            "评估",
+            "问题"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "涵盖技术、经济、操作和法律四个可行性维度",
+          "keywords": [
+            "技术",
+            "经济",
+            "操作",
+            "法律",
+            "报告"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "四大可行性（技术、经济、操作、法律）是选择与填空超高频考点。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T09）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第5"
+      ],
+      "contentHash": "4039a9c1fcc013c9d9834783"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T10",
+      "chapter": "第 5 章 获取软件需求",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释用例（Use Case）与参与者（Actor）。",
+      "options": [],
+      "answer": "参与者是位于系统边界之外、与系统交互的用户角色或外部系统；用例是系统向参与者提供的一项完整、可见且有业务价值的功能交互序列。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "参与者位于系统边界之外，代表交互角色或外部系统",
+          "keywords": [
+            "参与者",
+            "边界",
+            "外部",
+            "角色",
+            "交互"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "用例是系统提供的完整可见业务功能序列",
+          "keywords": [
+            "用例",
+            "功能",
+            "业务",
+            "价值",
+            "序列"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "用例图中小人符号代表参与者（角色），大框代表系统边界，框内椭圆代表用例。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T10）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第5"
+      ],
+      "contentHash": "e35bce14c8da8d9526023404"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T11",
+      "chapter": "第 5 章 获取软件需求",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释用例图中的包含（include）与扩展（extend）关系。",
+      "options": [],
+      "answer": "包含（include）表示基础用例每次执行都必须调用被包含的公共子用例，箭头由基础用例指向被包含用例；扩展（extend）表示满足特定条件时才触发的可选额外行为，箭头由扩展用例指向基础用例。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "包含是必执行的子步骤，箭头从基础用例指向被包含用例",
+          "keywords": [
+            "包含",
+            "include",
+            "必须",
+            "基础用例",
+            "指向"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "扩展是条件满足才触发的可选行为，箭头从扩展用例指向基础用例",
+          "keywords": [
+            "扩展",
+            "extend",
+            "条件",
+            "可选",
+            "基础用例"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "考场头号易错点：include 箭头指向必做子步骤，extend 箭头反过来指向主干基础用例。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T11）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第5"
+      ],
+      "contentHash": "355c932085d9772717f2a374"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T12",
+      "chapter": "第 6 章 分析软件需求",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释软件需求规格说明书（SRS）。",
+      "options": [],
+      "answer": "软件需求规格说明书（SRS）是需求分析阶段经评审确认后形成的正式文档，完整、清晰、可验证地描述系统的功能与非功能需求，是后续设计、编码、确认测试和验收的共同依据。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "需求分析阶段正式文档，描述功能与非功能需求",
+          "keywords": [
+            "需求分析",
+            "文档",
+            "功能",
+            "非功能",
+            "可验证"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "作为后续设计、编码、确认测试与验收的共同依据",
+          "keywords": [
+            "设计",
+            "编码",
+            "确认测试",
+            "验收",
+            "依据"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "记住缩写 SRS 对应《软件需求规格说明书》，它也是确认测试（验收测试）的核心依据。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T12）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第6"
+      ],
+      "contentHash": "c34de4715f7adcc3eed2fc12"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T13",
+      "chapter": "第 6 章 分析软件需求",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释数据流图（DFD）与数据字典（DD）。",
+      "options": [],
+      "answer": "数据流图（DFD）是以图形方式描绘信息在系统中流动和变换过程的逻辑模型，由外部实体、加工、数据流和数据存储组成；数据字典（DD）是对 DFD 中全部数据流、数据存储和数据项的精确定义集合。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "DFD 描述数据流动与变换，含外部实体、加工、数据流和存储四元素",
+          "keywords": [
+            "数据流图",
+            "DFD",
+            "外部实体",
+            "加工",
+            "数据流",
+            "数据存储"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "数据字典对 DFD 中所有数据元素给出精确定义",
+          "keywords": [
+            "数据字典",
+            "DD",
+            "定义",
+            "精确",
+            "集合"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "DFD 与 DD 共同构成结构化需求分析的核心逻辑模型；画分层 DFD 时必须保证父子图边界数据流平衡。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T13）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第6"
+      ],
+      "contentHash": "213ec1f018ac7fa2d76fcfd7"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T14",
+      "chapter": "第 6 章 分析软件需求",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释 UML 顺序图与状态图。",
+      "options": [],
+      "answer": "顺序图（时序图）属于 UML 交互图，按时间先后顺序描述多个对象之间消息传递的动态过程；状态图用于描述单个对象在生命周期内受事件驱动而发生的状态变迁及触发动作。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "顺序图按时间先后描述对象间消息交互过程",
+          "keywords": [
+            "顺序图",
+            "时序",
+            "时间",
+            "对象",
+            "消息"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "状态图描述单个对象在事件驱动下的状态变迁",
+          "keywords": [
+            "状态图",
+            "事件",
+            "状态",
+            "变迁",
+            "动作"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "2404 必考区分：看“消息交互的时间先后”选顺序图；看“门禁卡/订单在事件下的状态切换”选状态图。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T14）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第6"
+      ],
+      "contentHash": "04906cb92c6427fb6e914821"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T15",
+      "chapter": "第 7 章 软件设计基础",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释耦合（Coupling）。",
+      "options": [],
+      "answer": "耦合是衡量软件结构中不同模块之间互相依赖和互连紧密程度的定性指标；耦合程度越低，模块独立性越强，设计时应追求低耦合（数据耦合最低，内容耦合最高）。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "衡量不同模块之间互相依赖或互连的紧密程度",
+          "keywords": [
+            "模块之间",
+            "依赖",
+            "互连",
+            "紧密程度"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "耦合越低模块独立性越强，应追求低耦合",
+          "keywords": [
+            "越低",
+            "独立性",
+            "低耦合",
+            "数据耦合",
+            "内容耦合"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "6 种耦合从低到高记忆口诀：数标控外公内（数据 < 标记 < 控制 < 外部 < 公共 < 内容）。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T15）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第7"
+      ],
+      "contentHash": "e46222da8095e2f9741b889b"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T16",
+      "chapter": "第 7 章 软件设计基础",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释模块独立性。",
+      "options": [],
+      "answer": "模块独立性是指软件中每个模块只完成单一相对独立的子功能，且与其他模块的接口简单、依赖极少，通常由“高内聚、低耦合”两个定性标准共同衡量。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "每个模块专注单一职责且接口简单、相互依赖少",
+          "keywords": [
+            "单一",
+            "子功能",
+            "接口",
+            "依赖"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "用高内聚、低耦合两个标准衡量",
+          "keywords": [
+            "高内聚",
+            "低耦合",
+            "内聚",
+            "耦合"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "模块独立性越高，系统越容易并行开发、定位故障和后期维护修改。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T16）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第7"
+      ],
+      "contentHash": "91edbe5a4f476a2dbc990a8b"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T17",
+      "chapter": "第 7 章 软件设计基础",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释封装（信息隐藏）与多态。",
+      "options": [],
+      "answer": "封装是将对象的数据属性与操作方法捆绑在一起，隐藏内部实现细节并仅对外提供公开访问接口；多态是指不同类的对象对同一消息或接口调用能够在运行时做出各自不同的响应。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "封装捆绑数据与操作，隐藏内部细节只暴露公开接口",
+          "keywords": [
+            "封装",
+            "隐藏",
+            "细节",
+            "接口",
+            "数据"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "多态指同一消息或接口调用在运行时做出不同响应",
+          "keywords": [
+            "多态",
+            "同一消息",
+            "接口调用",
+            "不同",
+            "运行时",
+            "响应"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "封装、继承、多态并称面向对象三大特征；封装直接体现信息隐藏原则。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T17）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第7"
+      ],
+      "contentHash": "7a5801254978019f000776ff"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T18",
+      "chapter": "第 7 章 软件设计基础",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释面向对象中的类（Class）以及聚合与组合的区别。",
+      "options": [],
+      "answer": "类是对具有相同属性和操作的对象的抽象模板。聚合与组合都表示整体与部分的关系：聚合是弱拥有关系（空心菱形），部分可脱离整体独立存在；组合是强拥有关系（实心菱形），部分与整体生命周期一致、同生共死。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "类是具有相同属性和操作的对象的抽象模板",
+          "keywords": [
+            "类",
+            "属性",
+            "操作",
+            "对象",
+            "抽象",
+            "模板"
+          ],
+          "weight": 1.0
+        },
+        {
+          "label": "聚合用空心菱形表示弱拥有，部分可独立存在",
+          "keywords": [
+            "聚合",
+            "空心菱形",
+            "独立",
+            "弱拥有"
+          ],
+          "weight": 1.0
+        },
+        {
+          "label": "组合用实心菱形表示强拥有，生命周期一致同生共死",
+          "keywords": [
+            "组合",
+            "实心菱形",
+            "生命周期",
+            "同生共死",
+            "强拥有"
+          ],
+          "weight": 1.0
+        }
+      ],
+      "explanation": "经典记忆：班级与学生是聚合（班散人还在）；订单与订单明细是组合（删单明细亡）。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T18）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第7"
+      ],
+      "contentHash": "99340db25168cf1cd6f6c716"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T19",
+      "chapter": "第 8 章 软件体系结构设计",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释软件体系结构。",
+      "options": [],
+      "answer": "软件体系结构是软件系统的高层抽象组织结构，描述系统的主要软件构件、构件之间的连接件（交互方式）以及它们所遵循的拓扑结构和约束原则。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "系统的高层组织结构与蓝图",
+          "keywords": [
+            "高层",
+            "组织结构",
+            "抽象",
+            "结构"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "由构件、连接件及其交互约束组成",
+          "keywords": [
+            "构件",
+            "连接件",
+            "交互",
+            "约束"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "常见体系结构风格有分层、管道-过滤器、仓库（数据中心）和事件驱动四种。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T19）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第8"
+      ],
+      "contentHash": "ff8b9c8fd7118bbfec6d49a9"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T20",
+      "chapter": "第 8 章 软件体系结构设计",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释软件复用（软件重用）。",
+      "options": [],
+      "answer": "软件复用是指将已有的、经过验证的软件制品（如代码、类构件、设计模型、测试用例和文档等）不作修改或稍作修改，重复用于构造新软件系统，以提高开发效率与质量、降低成本。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "将已有软件构件或制品重复用于新软件系统开发",
+          "keywords": [
+            "已有",
+            "构件",
+            "制品",
+            "重复",
+            "新软件系统"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "目的是提高软件质量与开发效率、降低成本",
+          "keywords": [
+            "质量",
+            "效率",
+            "降低成本",
+            "复用"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "类构件的三种重用方式为：实例重用、继承重用和多态重用。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T20）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第8"
+      ],
+      "contentHash": "fb0c2a893c4aa49e5c27987c"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T21",
+      "chapter": "第 8 章 软件体系结构设计",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释 UML 部署图。",
+      "options": [],
+      "answer": "UML 部署图用于描述软件系统运行时的物理硬件拓扑结构以及软件构件在各硬件节点上的分配部署情况，由表示物理设备的三维节点立方体、内部构件和通信协议连线构成。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "描述软件运行时的物理硬件拓扑与构件部署分配",
+          "keywords": [
+            "物理",
+            "硬件",
+            "拓扑",
+            "部署",
+            "构件"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "由节点立方体、软件制品和通信连接线组成",
+          "keywords": [
+            "节点",
+            "立方体",
+            "通信",
+            "协议",
+            "连线"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "教材 8.2.2 重点标注内容：画部署图时记住“3D 盒画硬件节点、盒内放软件构件、实线标通信协议”。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T21）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第8"
+      ],
+      "contentHash": "317827afd9798c4334ec78d6"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T22",
+      "chapter": "第 10 章 软件详细设计",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释过程设计语言（PDL）。",
+      "options": [],
+      "answer": "过程设计语言（PDL，又称伪码）是一种用于软件详细设计阶段描述模块内部算法逻辑的半形式化文本语言，外层采用严格的程序设计控制结构关键字，内层使用自然语言表达处理步骤。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "用于详细设计描述模块算法逻辑的伪码语言",
+          "keywords": [
+            "详细设计",
+            "算法",
+            "伪码",
+            "语言"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "外层用严格控制结构关键字、内层用自然语言描述",
+          "keywords": [
+            "控制结构",
+            "自然语言",
+            "文本",
+            "关键字"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "2404 必考坑点：PDL 属于文本/语言类详细设计工具，不属于图形化设计工具！",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T22）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第10"
+      ],
+      "contentHash": "72e21c7805c9a2fe7b46abb4"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T23",
+      "chapter": "第 12 章 编写代码",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释程序调试（排错）。",
+      "options": [],
+      "answer": "程序调试（排错）是在软件测试发现程序存在错误症状之后，通过蛮干法、回溯法或原因排除法等手段，诊断定位错误的根本原因与具体代码位置并加以改正的过程。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "在测试发现错误症状后诊断定位错误的根因与位置",
+          "keywords": [
+            "测试",
+            "错误",
+            "定位",
+            "原因",
+            "位置"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "并加以改正的过程",
+          "keywords": [
+            "改正",
+            "诊断",
+            "排错",
+            "回溯"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "核心区分：软件测试的目的是“发现错误”，程序调试的目的是“定位并改正错误”。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T23）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第12"
+      ],
+      "contentHash": "e1f084869907c0130cf51264"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T24",
+      "chapter": "第 13 章 软件测试",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释白盒测试（结构测试）。",
+      "options": [],
+      "answer": "白盒测试（又称结构测试或玻璃盒测试）是把程序视为透明盒子，依据程序内部源代码和逻辑控制结构设计测试用例，通过语句、判定、条件、路径等逻辑覆盖检验内部路径是否正确执行。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "依据程序内部代码与逻辑控制结构设计测试用例",
+          "keywords": [
+            "内部",
+            "代码",
+            "逻辑控制",
+            "透明"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "通过逻辑覆盖检验内部执行路径",
+          "keywords": [
+            "覆盖",
+            "路径",
+            "语句",
+            "判定",
+            "条件"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "与黑盒测试（只看外部输入输出与规格）相对；常用于单元测试阶段。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T24）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第13"
+      ],
+      "contentHash": "540de743d5cce217fea32b8c"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T25",
+      "chapter": "第 13 章 软件测试",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释单元测试与集成测试。",
+      "options": [],
+      "answer": "单元测试是针对软件最小可测单元（单个模块、函数或类）开展的测试，以白盒测试为主；集成测试是将通过单元测试的模块按设计结构逐步组装，重点验证模块之间接口和数据传递的测试。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "单元测试测单个模块或函数，以白盒为主",
+          "keywords": [
+            "单元测试",
+            "单个模块",
+            "函数",
+            "白盒"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "集成测试组装模块并重点验证模块之间接口与数据传递",
+          "keywords": [
+            "集成测试",
+            "组装",
+            "模块之间",
+            "接口",
+            "数据传递"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "V 模型对应关系：单元测试对应编码/详细设计，集成测试对应概要设计。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T25）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第13"
+      ],
+      "contentHash": "975e7c4b53658581eed0ae02"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T26",
+      "chapter": "第 13 章 软件测试",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释存根模块（桩模块）与驱动模块。",
+      "options": [],
+      "answer": "存根模块（桩模块，Stub）用于自顶向下集成测试，模拟尚未接入的下层被调用模块以返回预设结果；驱动模块（Driver）用于自底向上集成测试，模拟上层调用者向被测模块传递测试数据并接收输出。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "存根/桩模块用于自顶向下集成，模拟下层被调用模块",
+          "keywords": [
+            "存根",
+            "桩",
+            "自顶向下",
+            "下层",
+            "模拟"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "驱动模块用于自底向上集成，模拟上层调用者传入数据",
+          "keywords": [
+            "驱动",
+            "自底向上",
+            "上层",
+            "调用",
+            "模拟"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "记忆口诀：顶下用桩（木桩撑下面），底上用驱（司机在上面开）。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T26）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第13"
+      ],
+      "contentHash": "ae1dd80cb056d2c45f258759"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T27",
+      "chapter": "第 13 章 软件测试",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释确认测试（含 α 测试与 β 测试）。",
+      "options": [],
+      "answer": "确认测试是主要由用户参与、依据《软件需求规格说明书（SRS）》采用黑盒方法验证软件是否满足全部需求预期（验收）的测试；其中 α 测试由用户在开发场所受控环境下进行，β 测试由用户在真实使用环境下独立进行。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "用户参与、依据 SRS 采用黑盒验证是否满足需求",
+          "keywords": [
+            "用户",
+            "SRS",
+            "需求规格",
+            "黑盒",
+            "验收"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "α 测试在开发场所受控环境进行，β 测试在用户真实环境独立进行",
+          "keywords": [
+            "α",
+            "β",
+            "开发",
+            "真实",
+            "环境"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "α 测试开发者在场记录；β 测试开发者不在场，由最终用户在现场公测反馈。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T27）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第13"
+      ],
+      "contentHash": "c6d8c4ca12dc2d4c65d4677e"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T28",
+      "chapter": "第 13 章 软件测试",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释回归测试。",
+      "options": [],
+      "answer": "回归测试是指在修改程序代码、修复软件缺陷或集成新模块之后，重新执行原有受影响的测试用例，以确认本次修改没有引入新错误、没有破坏软件原有正常功能的测试活动。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "在代码修改或修缺陷后重新运行原有测试用例",
+          "keywords": [
+            "修改",
+            "重新",
+            "原有",
+            "测试用例"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "防止引入新错误或破坏已有正常功能",
+          "keywords": [
+            "新错误",
+            "破坏",
+            "原有",
+            "正常功能"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "判断题高频坑：修复 Bug 后只测修改点而不重跑原有相关用例，不满足回归测试要求！",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T28）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第13"
+      ],
+      "contentHash": "8bd4d3a3fa1a43e1f66cb0d4"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T29",
+      "chapter": "第 13 章 软件测试",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释 McCabe 环形复杂度（圈复杂度）。",
+      "options": [],
+      "answer": "McCabe 环形复杂度（圈复杂度）是用图论定量度量程序控制流逻辑复杂度的指标，计算公式为 V(G)=E−N+2=P+1=区域数，其值等于白盒基本路径测试所需独立路径数量的上界。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "定量衡量程序控制流逻辑复杂度，公式 E-N+2 或 P+1",
+          "keywords": [
+            "逻辑复杂度",
+            "控制流",
+            "E",
+            "N",
+            "P+1",
+            "区域"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "等于基本路径测试所需独立路径数的上界",
+          "keywords": [
+            "独立路径",
+            "基本路径",
+            "上界",
+            "定量"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "V(G)=1 表示程序中没有分支；环形复杂度越高，程序越难理解和测试。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T29）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第13"
+      ],
+      "contentHash": "bff52734a9185c88dc324441"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T30",
+      "chapter": "第 15 章 软件维护和演化",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释软件维护与软件逻辑老化。",
+      "options": [],
+      "answer": "软件维护是指软件交付使用后，为改正错误、适应环境变化、完善功能或预防未来问题而修改软件的活动；软件逻辑老化是指软件在长期多次打补丁修改过程中导致原有架构退化、可读性与可维护性持续下降的现象。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "软件维护是交付后为改正错误、适应变化、完善功能或预防问题而修改软件的活动",
+          "keywords": [
+            "交付",
+            "修改",
+            "改正",
+            "适应",
+            "完善",
+            "预防"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "软件逻辑老化是长期多次修改导致架构退化、可维护性下降的现象",
+          "keywords": [
+            "逻辑老化",
+            "修改",
+            "架构退化",
+            "退化",
+            "可维护性"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "软件不会像硬件一样物理磨损，其退化主要源于长期修改引发的“逻辑老化”。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T30）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第15"
+      ],
+      "contentHash": "bb7643a6300c26c31c43ee91"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T31",
+      "chapter": "第 16 章 软件项目管理",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释软件配置管理（SCM）与基线。",
+      "options": [],
+      "answer": "软件配置管理（SCM）是在软件整个生命周期中标识、控制和追踪配置项演进变更的管理活动，包含版本管理、基线管理和变更控制三大核心；基线是指经过正式评审并冻结、作为后续开发受控基准的配置项版本。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "SCM 管理软件配置项演进，核心含版本管理、基线管理和变更控制",
+          "keywords": [
+            "配置管理",
+            "SCM",
+            "版本管理",
+            "基线",
+            "变更控制"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "基线是经正式评审冻结的受控配置项版本",
+          "keywords": [
+            "基线",
+            "正式评审",
+            "冻结",
+            "基准",
+            "受控"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "基线一旦冻结，任何修改都必须走正式变更控制流程（第一步是提交变更申请）。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T31）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第16"
+      ],
+      "contentHash": "e24bfab219431d0bfdc151ae"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T32",
+      "chapter": "第 16 章 软件项目管理",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释关键路径（CPM）与甘特图。",
+      "options": [],
+      "answer": "关键路径是工程网络图中从起点到终点总耗时最长的路径，决定了项目的最短总工期（关键路径上任务总时差为 0）；甘特图是用水平条形直观表示任务起止时间与并行关系的进度图，但难以直观表达任务依赖关系与关键路径。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "关键路径是网络图中总工期最长的路径，决定项目最短工期",
+          "keywords": [
+            "关键路径",
+            "最长",
+            "总工期",
+            "时差"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "甘特图直观展示起止时间与并行，但不易表达依赖关系与关键路径",
+          "keywords": [
+            "甘特图",
+            "起止时间",
+            "并行",
+            "依赖",
+            "关键路径"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "甘特图无法直接展示任务依赖关系和关键路径，是 2404 课堂测验原题高频考点。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T32）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第16"
+      ],
+      "contentHash": "1f4815e6bb23dd771a4f4e75"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T33",
+      "chapter": "第 3 章 软件过程模型和开发方法",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释极限编程（XP）与 Scrum。",
+      "options": [],
+      "answer": "极限编程（XP）和 Scrum 都是代表性的敏捷开发方法。XP 强调结对编程、测试驱动开发（TDD）、持续集成、简单设计与小版本发布等工程实践；Scrum 强调以短周期冲刺（Sprint，通常 2～4 周）组织迭代，通过产品负责人、Scrum Master 和开发团队协作以及每日站会持续交付增量。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "XP 强调结对编程、测试驱动开发（TDD）与持续集成等工程实践",
+          "keywords": [
+            "极限编程",
+            "XP",
+            "结对编程",
+            "测试驱动",
+            "持续集成"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "Scrum 以短周期冲刺（Sprint）与每日站会组织迭代交付",
+          "keywords": [
+            "Scrum",
+            "Sprint",
+            "冲刺",
+            "迭代",
+            "每日站会"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "记忆要点：XP 偏重“写代码的工程实践”（结对/TDD/持续集成），Scrum 偏重“迭代过程管理框架”（Sprint/站会/三大角色）。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T33）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第3"
+      ],
+      "contentHash": "fcc290ceed4582ae793d24b2"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T34",
+      "chapter": "第 3 章 软件过程模型和开发方法",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释 V 模型与喷泉模型。",
+      "options": [],
+      "answer": "V 模型是瀑布模型的变体，其左侧表示需求分析、概要设计、详细设计与编码，右侧对应单元测试、集成测试、确认与系统测试，强调开发阶段与测试阶段的一一对应关系；喷泉模型是一种支持面向对象开发方法、以用户需求为动力、各阶段迭代且无明显间隙的软件生存周期模型。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "V 模型是瀑布变体，强调开发阶段与测试阶段一一对应",
+          "keywords": [
+            "V 模型",
+            "瀑布",
+            "开发阶段",
+            "测试阶段",
+            "一一对应"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "喷泉模型支持面向对象开发，具有迭代和无间隙特征",
+          "keywords": [
+            "喷泉模型",
+            "面向对象",
+            "迭代",
+            "无明显间隙"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "单选秒杀：问“开发与测试对应关系”选 V 模型；问“支持面向对象技术的生存周期模型”选喷泉模型。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T34）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第3"
+      ],
+      "contentHash": "085dfe65e740bfe2ec4dd1a7"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T35",
+      "chapter": "第 6 章 分析软件需求",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释 UML 类图与多重性。",
+      "options": [],
+      "answer": "UML 类图是描述系统静态结构的核心对象模型，展示系统中的类（类名、属性和操作）以及类之间的泛化、关联、聚合、组合和依赖等关系；多重性标注在关联线两端，用来规定一个类的实例可以与另一个类的多少个实例相联系（如 1、0..1、0..*、1..*）。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "UML 类图描述系统静态结构，包含类及其属性、操作与类间关系",
+          "keywords": [
+            "类图",
+            "静态结构",
+            "属性",
+            "操作",
+            "关系"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "多重性标在关联两端，规定类实例之间对应的数量范围",
+          "keywords": [
+            "多重性",
+            "关联",
+            "实例",
+            "多少"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "画类图得分关键：类名+属性+方法三格齐全，关系线类型准确，两端多重性必标！",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T35）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第6"
+      ],
+      "contentHash": "c6a84aca1b55e8f911aa19f2"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T36",
+      "chapter": "第 6 章 分析软件需求",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释 E-R 图（实体-联系图）。",
+      "options": [],
+      "answer": "E-R 图（实体-联系图）是需求分析与数据库概念设计阶段用于描述现实世界数据模型的图形工具，由表示客观事物的实体（矩形）、描述实体特征的属性（椭圆）以及表示实体间关系的联系（菱形，标明 1:1、1:N 或 M:N 基数）三部分组成。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "用于描述概念数据模型，包含实体、属性和联系三要素",
+          "keywords": [
+            "实体",
+            "属性",
+            "联系",
+            "数据模型"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "矩形画实体、椭圆画属性、菱形画联系并标明 1:1/1:N/M:N 基数",
+          "keywords": [
+            "矩形",
+            "椭圆",
+            "菱形",
+            "基数"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "注意：多对多（M:N）联系若带有业务属性（如学生选课的“成绩”），属性应挂在联系（或拆出的关联实体）上。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T36）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第6"
+      ],
+      "contentHash": "dde2001ed3f23d03f7461548"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T37",
+      "chapter": "第 6 章 分析软件需求",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释 UML 协作图（通信图）与活动图。",
+      "options": [],
+      "answer": "协作图（UML 2.x 称通信图）是强调参与交互对象之间结构组织与连接关系的交互图，通过带序号的消息标明执行次序；活动图用于描述业务工作流或算法内部的操作流程，支持分支判断、并发分叉与汇合。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "协作图强调交互对象间的结构连接关系，用序号标明消息次序",
+          "keywords": [
+            "协作图",
+            "通信图",
+            "结构",
+            "连接关系",
+            "序号"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "活动图描述业务工作流或处理流程，支持分支与并发",
+          "keywords": [
+            "活动图",
+            "工作流",
+            "流程",
+            "分支",
+            "并发"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "交互图双胞胎：顺序图看时间先后，协作图看对象结构关系；活动图类似带并发泳道的流程图。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T37）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第6"
+      ],
+      "contentHash": "40f36a810dd299b8c4bdf603"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T38",
+      "chapter": "第 7 章 软件设计基础",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释软件结构图中的扇入与扇出。",
+      "options": [],
+      "answer": "在软件模块结构图中，扇出是指一个模块直接调用的下级模块个数，扇出过大说明模块控制过于复杂（一般宜为 3～4）；扇入是指有多少个上级模块直接调用该模块，扇入越大说明该模块的复用程度越高。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "扇出是模块直接调用的下级模块个数，不宜过大（宜 3～4）",
+          "keywords": [
+            "扇出",
+            "直接调用",
+            "下级模块",
+            "3"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "扇入是直接调用该模块的上级模块个数，越大说明复用度越高",
+          "keywords": [
+            "扇入",
+            "上级模块",
+            "复用"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "口诀：扇出控制小（3～4 最稳），扇入越大越好（通用被复用）！",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T38）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第7"
+      ],
+      "contentHash": "b03d1ff6114563c47187f93a"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T39",
+      "chapter": "第 7 章 软件设计基础",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释变换分析与事务分析。",
+      "options": [],
+      "answer": "变换分析和事务分析是面向数据流（结构化设计）的两种映射方法。变换分析适用于具有明显“输入—变换中心—输出”顺序流特征的数据流图，映射为顶层主控加输入、变换、输出三大分支；事务分析适用于数据流到达事务中心后按请求类别分发至不同处理路径的图，映射为事务调度加多条并行处理分支。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "变换分析针对输入-变换-输出型 DFD，映射为主控加输入/变换/输出分支",
+          "keywords": [
+            "变换分析",
+            "输入",
+            "变换",
+            "输出",
+            "主控"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "事务分析针对按类型分发请求的 DFD，映射为事务调度加多条处理分支",
+          "keywords": [
+            "事务分析",
+            "事务中心",
+            "分发",
+            "调度",
+            "分支"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "场景区分：工资计算（读数据→算税→打表）用变换分析；ATM/预约系统（选查询/新增/取消）用事务分析。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T39）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第7"
+      ],
+      "contentHash": "c059fcd5dda3ea56648c922a"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T40",
+      "chapter": "第 8 章 软件体系结构设计",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释软件体系结构风格。",
+      "options": [],
+      "answer": "软件体系结构风格是对某一类特定应用领域中反复出现的系统高层组织模式的抽象总结，规定了该类系统的构件类型、连接件交互方式及拓扑约束，常见风格包括分层风格、管道-过滤器风格、仓库风格和事件驱动风格。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "对反复出现的系统高层组织模式的抽象，规定构件、连接件与约束",
+          "keywords": [
+            "高层",
+            "模式",
+            "构件",
+            "连接件",
+            "约束"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "常见风格包括分层、管道-过滤器、仓库和事件驱动",
+          "keywords": [
+            "分层",
+            "管道",
+            "过滤器",
+            "仓库",
+            "事件驱动"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "注意区分：程序流程图属于详细设计工具，不是软件体系结构风格。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T40）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第8"
+      ],
+      "contentHash": "b1fba7980ee805b08128943f"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T41",
+      "chapter": "第 8 章 软件体系结构设计",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释 UML 包图与构件图。",
+      "options": [],
+      "answer": "UML 包图用文件夹图标将相关的类、用例或子系统逻辑分组为命名空间，并展示包之间的依赖关系，用于控制大型系统复杂度；UML 构件图描述系统中可独立替换的软件构件、它们提供与需求的接口以及构件间的依赖装配关系。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "包图用于将模型元素逻辑分组并展示包间依赖关系",
+          "keywords": [
+            "包图",
+            "分组",
+            "命名空间",
+            "依赖"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "构件图描述可替换软件构件及其提供/需求接口与依赖关系",
+          "keywords": [
+            "构件图",
+            "软件构件",
+            "接口",
+            "替换",
+            "依赖"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "第 8 章三图区分：包图管逻辑分组，构件图管软件模块与接口，部署图管物理硬件节点与部署。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T41）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第8"
+      ],
+      "contentHash": "2c80392866b66cd46294a15a"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T42",
+      "chapter": "第 10 章 软件详细设计",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释 N-S 盒图与 PAD 图。",
+      "options": [],
+      "answer": "N-S 图（盒图）和 PAD 图（问题分析图）都是详细设计阶段的图形化过程设计工具。N-S 图用嵌套矩形框表示顺序、选择和循环结构，完全取消控制流箭头以强制结构化程序设计；PAD 图采用二维树状结构自上而下、自左向右展开程序逻辑，层次清晰且易转为代码。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "N-S 盒图用嵌套矩形表达控制结构，无流向箭头强制结构化",
+          "keywords": [
+            "N-S",
+            "盒图",
+            "矩形",
+            "箭头",
+            "结构化"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "PAD 图采用二维树状结构清晰展示程序逻辑层次",
+          "keywords": [
+            "PAD",
+            "二维树状",
+            "层次",
+            "详细设计"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "详细设计图形工具三剑客：程序流程图、N-S 盒图、PAD 图；伪码 PDL 不属于图形工具。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T42）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第10"
+      ],
+      "contentHash": "0b6716cdb4e62768646e6603"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T43",
+      "chapter": "第 10 章 软件详细设计",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释判定表与软件设计模式。",
+      "options": [],
+      "answer": "判定表是一种用于详细设计的表格工具，由条件桩、条件项、动作桩和动作项四部分组成，特别适合精确表达复杂多条件组合对应的业务处理规则；设计模式是对软件设计中反复出现的典型问题的可复用成熟解决方案（如单例、工厂、观察者模式）。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "判定表由条件桩、条件项、动作桩和动作项组成，适合表达复杂多条件规则",
+          "keywords": [
+            "判定表",
+            "条件",
+            "动作",
+            "多条件",
+            "规则"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "设计模式是对反复出现的典型设计问题的可复用解决方案",
+          "keywords": [
+            "设计模式",
+            "反复出现",
+            "可复用",
+            "解决方案"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "考到“复杂多条件组合逻辑（如机票行李超重/优惠规则）”时，判定表/判定树最清晰不易漏情况。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T43）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第10"
+      ],
+      "contentHash": "61e0b89215e0857ab290ab11"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T44",
+      "chapter": "第 12 章 编写代码",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释软件缺陷、错误与失效。",
+      "options": [],
+      "answer": "软件缺陷（Fault/Bug）是潜伏在需求、设计或代码中的静态瑕疵；软件错误（Error）是程序执行缺陷时在系统内部产生的异常中间状态；软件失效（Failure）是错误传播到外部接口导致系统实际行为偏离规格说明书的可观察故障。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "缺陷是静态瑕疵，错误是运行时的内部异常状态",
+          "keywords": [
+            "缺陷",
+            "静态",
+            "错误",
+            "内部",
+            "异常"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "失效是外部可观察的偏离规格的行为故障",
+          "keywords": [
+            "失效",
+            "外部",
+            "偏离规格",
+            "故障"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "因果链：静态隐患（缺陷）→ 运行进入异常态（错误）→ 外部表现出错（失效）；缺陷全阶段都可能引入！",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T44）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第12"
+      ],
+      "contentHash": "fbe27af941d95e705072eb06"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T45",
+      "chapter": "第 13 章 软件测试",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释静态测试与动态测试。",
+      "options": [],
+      "answer": "静态测试是指不实际运行被测程序，通过人工阅读、代码评审、技术走查或静态分析工具检查需求文档、设计与源代码中的缺陷；动态测试是指在计算机上实际运行被测程序，输入测试用例并观察比较实际输出与预期输出以发现错误。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "静态测试不运行程序，通过评审、走查或静态分析查找文档和代码缺陷",
+          "keywords": [
+            "静态测试",
+            "不实际运行",
+            "代码评审",
+            "走查",
+            "文档"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "动态测试实际运行程序，给定输入并比对实际与预期输出",
+          "keywords": [
+            "动态测试",
+            "实际运行",
+            "测试用例",
+            "预期输出"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "2404 填空/单选原题：代码评审不运行程序找缺陷属于静态测试。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T45）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第13"
+      ],
+      "contentHash": "11e89a8ac89d21f26f5c1075"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T46",
+      "chapter": "第 13 章 软件测试",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释等价类划分与边界值分析。",
+      "options": [],
+      "answer": "等价类划分和边界值分析是黑盒测试的两大经典方法。等价类划分将庞大的输入域切分为若干有效等价类和无效等价类，每类选取少量代表值设计用例；边界值分析专门针对输入输出范围的上下边界及两侧紧邻点（如 min−1、min、min+1、max−1、max、max+1）设计用例，因为缺陷最易集中出现在边界处。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "等价类划分将输入域分为有效和无效等价类，取代表值测全集",
+          "keywords": [
+            "等价类划分",
+            "有效等价类",
+            "无效等价类",
+            "代表值",
+            "黑盒"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "边界值分析专测输入输出范围边界及两侧紧邻点",
+          "keywords": [
+            "边界值分析",
+            "边界",
+            "紧邻",
+            "上下边界"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "铁律：有效等价类可合并覆盖，每个无效等价类必须单独写一条用例！",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T46）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第13"
+      ],
+      "contentHash": "d903a4f7259821e73a876d12"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T47",
+      "chapter": "第 14 章 软件部署",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释软件部署与基于容器的部署。",
+      "options": [],
+      "answer": "软件部署是将经过测试的软件产品及其配置文件、运行库与依赖环境安装、配置并上线到目标运行环境的过程（绝不仅限于复制可执行文件）；基于容器的部署（如 Docker）将应用程序连同其全部运行依赖打包成标准化轻量级镜像，确保开发、测试与生产环境高度一致。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "软件部署是将软件及其依赖环境配置上线到目标运行环境的过程",
+          "keywords": [
+            "软件部署",
+            "依赖环境",
+            "配置",
+            "运行环境",
+            "可执行文件"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "容器部署将应用与依赖打包为标准化镜像，保证环境一致",
+          "keywords": [
+            "容器",
+            "Docker",
+            "依赖",
+            "镜像",
+            "环境"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "第 14 章 1 分必会：开发环境正常而工控机报错，不能只拷 .exe，必须处理运行环境依赖。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T47）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第14"
+      ],
+      "contentHash": "694676e99e52f0123ff74547"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T48",
+      "chapter": "第 15 章 软件维护和演化",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释维护副作用、逆向工程与代码重构。",
+      "options": [],
+      "answer": "维护副作用是指在修改软件的过程中无意中引发的新错误（包括代码副作用、数据副作用和文档副作用）；逆向工程是指通过分析已有系统的源代码恢复其高层设计模型或规格说明的过程；代码重构是指在不改变软件外部可观察行为的前提下，优化调整模块内部代码结构以提高可读性与可维护性。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "维护副作用指修改软件引发的新错误（代码/数据/文档副作用）",
+          "keywords": [
+            "维护副作用",
+            "修改",
+            "新错误",
+            "代码",
+            "数据",
+            "文档"
+          ],
+          "weight": 1.0
+        },
+        {
+          "label": "逆向工程是从源码分析恢复高层设计的过程",
+          "keywords": [
+            "逆向工程",
+            "源代码",
+            "恢复",
+            "设计"
+          ],
+          "weight": 1.0
+        },
+        {
+          "label": "代码重构在不改变外部行为的前提下优化内部结构",
+          "keywords": [
+            "代码重构",
+            "不改变",
+            "外部",
+            "行为",
+            "内部",
+            "结构"
+          ],
+          "weight": 1.0
+        }
+      ],
+      "explanation": "三者均属第 15 章高频考点，区分“逆向工程（恢复设计）”和“代码重构（改内部不改外部行为）”。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T48）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第15"
+      ],
+      "contentHash": "1768c4e08a977f5f4b40b3c3"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T49",
+      "chapter": "第 15 章 软件维护和演化",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释平均无故障时间（MTTF）、平均修复时间（MTTR）与软件可用性。",
+      "options": [],
+      "answer": "MTTF（平均无故障时间）指系统连续正常运行直至发生故障的平均时长；MTTR（平均修复时间）指系统发生故障后完成定位修复并恢复运行的平均耗时；软件可用性衡量系统在给定时刻可正常使用的概率，计算公式为 A = MTTF / (MTTF + MTTR)。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "MTTF 是平均正常运行时长，MTTR 是故障后平均修复时长",
+          "keywords": [
+            "MTTF",
+            "正常运行",
+            "MTTR",
+            "修复"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "可用性衡量给定时刻能否正常使用，公式 A = MTTF / (MTTF + MTTR)",
+          "keywords": [
+            "可用性",
+            "MTTF",
+            "MTTR",
+            "正常使用"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "可靠性看一段时间内持续不出错，可用性看某一时刻能否正常使用；公式直接套用即可拿分。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T49）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第15"
+      ],
+      "contentHash": "fb6fa8f3196df21ba3652ce1"
+    },
+    {
+      "bankKey": "term_defs_bank",
+      "externalNo": "T50",
+      "chapter": "第 16 章 软件项目管理",
+      "type": "term_definition",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 3,
+      "stem": "解释软件风险与 CMMI 能力成熟度模型。",
+      "options": [],
+      "answer": "软件风险是项目过程中可能造成进度延误、超支或质量下降的潜在不利事件，具有“不确定性”和“损失”两大核心特征；CMMI（能力成熟度模型集成）是评估和改进软件组织过程能力的国际标准框架，分为初始级、已管理级、已定义级、量化管理级和持续优化级 5 个成熟度等级。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "软件风险具有不确定性和损失两大特征",
+          "keywords": [
+            "风险",
+            "不确定性",
+            "损失",
+            "潜在"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "CMMI 是评估改进过程能力的框架，含初始、已管理、已定义、量化管理和持续优化 5 级",
+          "keywords": [
+            "CMMI",
+            "成熟度",
+            "初始级",
+            "已管理级",
+            "已定义级",
+            "量化管理级",
+            "持续优化级"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "风险管理三步走：风险识别 → 评估概率与影响 → 制定应对预案并监控。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·必背名词解释大全（T50）",
+      "tags": [
+        "名词解释专项",
+        "全册记忆必背",
+        "第16"
+      ],
+      "contentHash": "466f8bec98e9e0ad914ee273"
+    },
+    {
+      "bankKey": "memo_short_bank",
+      "externalNo": "S01",
+      "chapter": "第 1 章 从程序到软件",
+      "type": "short_answer",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 5,
+      "stem": "简述软件的完整组成、与硬件相比的本质特点，以及评价程序质量应关注哪些方面？",
+      "options": [],
+      "answer": "1. 软件的组成：软件 = 程序 + 数据 + 相关文档，绝不仅仅是可执行代码。\n2. 软件与硬件相比的特点：① 软件是逻辑产品，无物理磨损（不会“用坏”，退化源于多次修改引发的逻辑老化）；② 开发成本高、复制成本极低，且高度依赖需求变更与后期维护。\n3. 程序质量维度：不仅看运行输出结果是否正确，还必须衡量代码的可读性、可维护性、可靠性、健壮性与执行效率。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "软件由程序、数据和相关文档三部分组成",
+          "keywords": [
+            "程序",
+            "数据",
+            "文档"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "软件是逻辑产品，无物理磨损，退化源于逻辑老化",
+          "keywords": [
+            "逻辑产品",
+            "物理磨损",
+            "逻辑老化"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "程序质量不仅看输出结果，还包括可读性、可维护性与可靠性",
+          "keywords": [
+            "输出结果",
+            "可读性",
+            "可维护性",
+            "可靠性"
+          ],
+          "weight": 2.0
+        }
+      ],
+      "explanation": "2404 课堂测验第 1 章原题坑点：评价程序质量绝不能只看运行输出结果，开源协作软件也可用于工业/商用项目。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·高频必背简答库（S01）",
+      "tags": [
+        "高频必背简答",
+        "全册记忆必背",
+        "第1"
+      ],
+      "contentHash": "1fca5bcb4f65bf55197a9ffe"
+    },
+    {
+      "bankKey": "memo_short_bank",
+      "externalNo": "S02",
+      "chapter": "第 2 章 软件工程概述",
+      "type": "short_answer",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 6,
+      "stem": "简述软件工程的三要素、消除软件危机的主要途径，以及 Boehm 提出的软件工程七条基本原理。",
+      "options": [],
+      "answer": "1. 软件工程三要素：方法、工具和过程。\n2. 消除软件危机的途径：① 彻底消除“软件就是程序”的错误观念；② 推广使用成功的工程技术方法与 CASE 工具；③ 实行科学严密的组织与项目管理。\n3. 软件工程七条基本原理：① 用分阶段的生命周期计划严格管理；② 坚持进行阶段评审；③ 实行严格的产品控制（基线与变更管理）；④ 采用现代程序设计技术；⑤ 结果应能清楚地审查；⑥ 开发小组的人员应该少而精；⑦ 承认不断改进软件工程实践的必要性。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "软件工程三要素是方法、工具和过程",
+          "keywords": [
+            "方法",
+            "工具",
+            "过程"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "消除危机需正确认识软件、推广工程方法工具并加强科学管理",
+          "keywords": [
+            "错误观念",
+            "方法",
+            "工具",
+            "管理"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "七条基本原理：分阶段计划管理、阶段评审、严格产品控制、现代技术、清楚审查、人员少而精、不断改进",
+          "keywords": [
+            "分阶段",
+            "阶段评审",
+            "产品控制",
+            "现代程序设计",
+            "清楚",
+            "少而精",
+            "不断改进"
+          ],
+          "weight": 3.0
+        }
+      ],
+      "explanation": "教材 2.2.4 划重点原题！七条原理记口诀：计（划）评（审）控（制）技（术）查（审查）精（少而精）改（改进）。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·高频必背简答库（S02）",
+      "tags": [
+        "高频必背简答",
+        "全册记忆必背",
+        "第2"
+      ],
+      "contentHash": "3620b90b150023eccdcc42d5"
+    },
+    {
+      "bankKey": "memo_short_bank",
+      "externalNo": "S03",
+      "chapter": "第 3 章 软件过程模型和开发方法",
+      "type": "short_answer",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 6,
+      "stem": "比较瀑布模型、快速原型模型、增量模型和螺旋模型的核心特点、主要缺点及各自最适用的项目场景。",
+      "options": [],
+      "answer": "1. 瀑布模型：分阶段线性顺序推进、每阶段末必须评审签字；缺点是不适应需求变更、晚期才见成品；适用于需求提前完全明确且冻结的成熟项目。\n2. 快速原型模型：快速构造可点击样品供用户试用反馈；缺点是易忽略架构质量或将粗糙原型当成品；适用于用户需求模糊、说不清操作界面的项目。\n3. 增量模型：把软件拆成多个增量版本分批交付，核心功能先上线；缺点是后续增量易破坏整体架构，需提前规划接口；适用于要求尽早交付核心功能、分期投入的项目。\n4. 螺旋模型：融合瀑布与原型并引入风险分析（计划→风险分析→实施工程→客户评估）；缺点是成本高、依赖风险评估专家；适用于大型、高风险、新技术不确定的项目。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "瀑布模型：顺序推进、阶段评审，适合需求明确冻结，缺点不适应变更",
+          "keywords": [
+            "瀑布",
+            "评审",
+            "需求",
+            "明确",
+            "冻结",
+            "变更"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "快速原型模型：快速样品试用反馈，适合需求模糊/界面说不清",
+          "keywords": [
+            "原型",
+            "试用",
+            "模糊",
+            "界面"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "增量模型：分批交付增量版本、核心先上线，缺点易破坏架构",
+          "keywords": [
+            "增量",
+            "分批",
+            "核心",
+            "架构"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "螺旋模型：强调风险分析与四象限，适合大型高风险项目",
+          "keywords": [
+            "螺旋",
+            "风险分析",
+            "高风险",
+            "客户评估"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "第 3 章（8 分）头号必背简答！考场直接按“特点 + 缺点 + 适用场景”三段式写，踩点率 100%。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·高频必背简答库（S03）",
+      "tags": [
+        "高频必背简答",
+        "全册记忆必背",
+        "第3"
+      ],
+      "contentHash": "0fbaf9b0a377a24a352cfa9f"
+    },
+    {
+      "bankKey": "memo_short_bank",
+      "externalNo": "S04",
+      "chapter": "第 3 章 软件过程模型和开发方法",
+      "type": "short_answer",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 6,
+      "stem": "比较重型过程模型与敏捷开发方法（如 XP、Scrum）的主要区别，并写出《敏捷宣言》的四条核心价值观。",
+      "options": [],
+      "answer": "1. 主要区别：\n① 驱动方式：重型模型（如瀑布）是计划与文档驱动，强调严密规程；敏捷方法是以人为本、适应变化，小步快跑持续交付。\n② 需求变化：重型模型要求早期冻结需求，变更代价极高；敏捷方法通过 2～4 周短迭代拥抱并快速响应需求变更。\n③ 沟通与文档：重型模型依赖详尽书面文档和阶段签字评审；敏捷方法提倡面对面高效沟通与可工作软件优先，精简非必要文档（但并非拒绝一切文档）。\n2. 敏捷宣言四条核心价值观：\n① 个体和互动高于流程和工具；\n② 可工作的软件高于详尽的文档；\n③ 客户合作高于合同谈判；\n④ 响应变化高于遵循计划。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "重型模型计划文档驱动、需求冻结，敏捷以人为本、短迭代拥抱变化",
+          "keywords": [
+            "重型",
+            "计划",
+            "文档",
+            "以人为本",
+            "迭代",
+            "变化"
+          ],
+          "weight": 2.0
+        },
+        {
+          "label": "敏捷重视面对面沟通与可工作软件优先，并非拒绝一切文档",
+          "keywords": [
+            "沟通",
+            "可工作",
+            "文档"
+          ],
+          "weight": 1.0
+        },
+        {
+          "label": "敏捷宣言四句：个体互动>流程工具、可工作软件>详尽文档、客户合作>合同谈判、响应变化>遵循计划",
+          "keywords": [
+            "个体和互动",
+            "流程和工具",
+            "可工作的软件",
+            "客户合作",
+            "合同谈判",
+            "响应变化",
+            "遵循计划"
+          ],
+          "weight": 3.0
+        }
+      ],
+      "explanation": "教材第 3 章红笔重点圈出“重型与敏捷区别”！敏捷宣言 4 句在客观题和简答题都极高频。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·高频必背简答库（S04）",
+      "tags": [
+        "高频必背简答",
+        "全册记忆必背",
+        "第3"
+      ],
+      "contentHash": "4a563809692f4db36c853fa9"
+    },
+    {
+      "bankKey": "memo_short_bank",
+      "externalNo": "S05",
+      "chapter": "第 4 章 软件需求工程基础",
+      "type": "short_answer",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 5,
+      "stem": "简述需求工程的五个标准活动，以及高质量软件需求应满足哪些关键质量要求（重点说明可验证性）？",
+      "options": [],
+      "answer": "1. 需求工程五个标准活动：需求获取、需求分析、需求规格说明、需求验证和需求管理（注意：代码重构、单元测试等不属于需求工程）。\n2. 需求质量要求：完整性、一致性（无自相矛盾）、无二义性、现实性（可实现）、可追踪性和可验证性。\n3. 可验证性说明：每条需求必须有明确、客观、可量化的验收测试标准，禁止使用“很快”“界面美观”等模糊词，应改写为如“50 并发查询下 95% 响应时间不超过 2 秒”。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "需求工程五活动：获取、分析、规格说明、验证、管理",
+          "keywords": [
+            "需求获取",
+            "需求分析",
+            "规格说明",
+            "需求验证",
+            "需求管理"
+          ],
+          "weight": 2.0
+        },
+        {
+          "label": "质量要求：完整性、一致性、无二义性、现实性、可验证性",
+          "keywords": [
+            "完整性",
+            "一致性",
+            "二义性",
+            "可验证性"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "可验证性要求量化可测，拒绝“很快”等模糊表述",
+          "keywords": [
+            "量化",
+            "测试",
+            "模糊",
+            "秒"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "教材 4.1 重点概念 + 2404 必考判断：代码重构不属于需求工程活动！",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·高频必背简答库（S05）",
+      "tags": [
+        "高频必背简答",
+        "全册记忆必背",
+        "第4"
+      ],
+      "contentHash": "a9166c894ea6f8b101ef9573"
+    },
+    {
+      "bankKey": "memo_short_bank",
+      "externalNo": "S06",
+      "chapter": "第 5 章 获取软件需求",
+      "type": "short_answer",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 5,
+      "stem": "简述可行性研究包含哪四个方面及其考察重点，并说明可行性研究的主要产出文档。",
+      "options": [],
+      "answer": "可行性研究主要从四个方面开展评估：\n1. 技术可行性：考察使用现有的软硬件技术、开发团队能力与架构方案能否按期实现目标系统。\n2. 经济可行性：进行成本-效益分析（如投入产出比、投资回收期、净现值），判断系统带来的经济效益是否超过开发与运维总成本。\n3. 操作（运行）可行性：评估系统的操作方式、业务流程在用户组织内部是否行得通、用户能否接受。\n4. 法律（社会）可行性：审查系统开发与数据使用是否符合国家法律法规、知识产权与隐私合规要求。\n5. 主要产出文档：《可行性研究报告》。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "技术可行性与经济可行性（成本效益分析）",
+          "keywords": [
+            "技术可行性",
+            "现有",
+            "经济可行性",
+            "成本",
+            "效益"
+          ],
+          "weight": 2.0
+        },
+        {
+          "label": "操作可行性与法律可行性",
+          "keywords": [
+            "操作",
+            "用户",
+            "法律",
+            "法规",
+            "知识产权"
+          ],
+          "weight": 2.0
+        },
+        {
+          "label": "产出《可行性研究报告》",
+          "keywords": [
+            "可行性研究报告"
+          ],
+          "weight": 1.0
+        }
+      ],
+      "explanation": "记忆口诀：技（术）经（济）操（作）法（律）；注意不包含“销售可行性”。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·高频必背简答库（S06）",
+      "tags": [
+        "高频必背简答",
+        "全册记忆必背",
+        "第5"
+      ],
+      "contentHash": "25d37eb252fab09aaf34eb5b"
+    },
+    {
+      "bankKey": "memo_short_bank",
+      "externalNo": "S07",
+      "chapter": "第 5 章 获取软件需求",
+      "type": "short_answer",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 6,
+      "stem": "简述 UML 用例图的四大构成元素、用例之间的关系，以及一份规范的用例描述（5.5.4）应包含哪些核心栏目？",
+      "options": [],
+      "answer": "1. 用例图四大元素：参与者（Actor，框外小人或外部系统）、系统边界（大矩形框）、用例（框内椭圆，动词+名词命名）和关系连线。\n2. 用例间主要关系：① 关联（参与者与用例间的无箭头实线）；② 包含 <<include>>（必执行公共子步骤，虚线箭头由基础用例指向被包含用例）；③ 扩展 <<extend>>（条件满足才触发的可选行为，虚线箭头由扩展用例指向基础用例）；④ 泛化（子参与者/子用例继承父方，实线空心三角）。\n3. 用例描述标准栏目：用例名称与编号、参与者、前置条件、基本事件流（主成功场景）、备选/异常事件流、后置条件（及业务规则约束）。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "用例图四元素：参与者、系统边界、用例、关系",
+          "keywords": [
+            "参与者",
+            "系统边界",
+            "用例",
+            "关系"
+          ],
+          "weight": 2.0
+        },
+        {
+          "label": "清晰区分 <<include>>（必执行，基础→子用例）与 <<extend>>（条件可选，扩展→基础）",
+          "keywords": [
+            "include",
+            "必执行",
+            "基础用例",
+            "extend",
+            "条件",
+            "扩展用例"
+          ],
+          "weight": 2.0
+        },
+        {
+          "label": "用例描述含用例名称、参与者、前置条件、基本事件流、备选/异常流、后置条件",
+          "keywords": [
+            "前置条件",
+            "基本事件流",
+            "异常",
+            "后置条件"
+          ],
+          "weight": 2.0
+        }
+      ],
+      "explanation": "教材 5.5.3 和 5.5.4 是第 5 章（11 分）绝对大题核心，背熟栏目考场可直接套模板写！",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·高频必背简答库（S07）",
+      "tags": [
+        "高频必背简答",
+        "全册记忆必背",
+        "第5"
+      ],
+      "contentHash": "b7de5d4d9a2fb9063b62db13"
+    },
+    {
+      "bankKey": "memo_short_bank",
+      "externalNo": "S08",
+      "chapter": "第 6 章 分析软件需求",
+      "type": "short_answer",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 6,
+      "stem": "简述 UML 类图中五种核心关系（泛化、关联、聚合、组合、依赖）的图形符号与语义区别，并列举常见多重性记法。",
+      "options": [],
+      "answer": "1. 五种核心关系：\n① 泛化（继承，is-a）：实线 + 空心三角箭头由子类指向父类（如红旗轿车指向小汽车）。\n② 关联：实线连接两个类，两端标注角色名与多重性，表示长期结构联系（如学生选修课程）。\n③ 聚合（弱拥有）：实线 + 空心菱形指向整体，部分可脱离整体独立存在（如班级与学生）。\n④ 组合（强拥有）：实线 + 实心菱形指向整体，部分与整体生命周期一致、同生共死（如订单与订单明细）。\n⑤ 依赖（临时使用）：虚线 + 普通箭头由使用方指向被使用方（如方法参数临时调用）。\n2. 常见多重性：1（恰好 1 个）、0..1（0 或 1 个）、0..* 或 *（0 到多个）、1..*（至少 1 个）、m..n（m 至 n 个）。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "泛化（实线空心三角，继承）与关联（实线标多重性）",
+          "keywords": [
+            "泛化",
+            "空心三角",
+            "父类",
+            "关联",
+            "实线"
+          ],
+          "weight": 2.0
+        },
+        {
+          "label": "聚合（空心菱形，可独立存在）与组合（实心菱形，同生共死）",
+          "keywords": [
+            "聚合",
+            "空心菱形",
+            "独立",
+            "组合",
+            "实心菱形",
+            "同生共死"
+          ],
+          "weight": 2.0
+        },
+        {
+          "label": "依赖（虚线箭头，临时使用）及常见多重性（1、0..1、0..*、1..*）",
+          "keywords": [
+            "依赖",
+            "虚线",
+            "多重性",
+            "0..1",
+            "0..*"
+          ],
+          "weight": 2.0
+        }
+      ],
+      "explanation": "第 6 章（15 分）类图必背核心！记住空心菱形=弱聚合，实心菱形=强组合，菱形永远画在“整体”那一端。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·高频必背简答库（S08）",
+      "tags": [
+        "高频必背简答",
+        "全册记忆必背",
+        "第6"
+      ],
+      "contentHash": "204a32b316c0bc54d625713f"
+    },
+    {
+      "bankKey": "memo_short_bank",
+      "externalNo": "S09",
+      "chapter": "第 6 章 分析软件需求",
+      "type": "short_answer",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 6,
+      "stem": "简述绘制分层数据流图（DFD）时必须遵守的四条基本检查与改错原则，并写出数据字典（DD）的五个常用记法符号。",
+      "options": [],
+      "answer": "1. 分层 DFD 四条检查原则：\n① 父子图必须平衡：子图边界进出的数据流名称、数量和方向必须与父图中对应加工完全一致；\n② 不能越过加工直连：外部实体不能直接连外部实体，外部实体也不能直接连数据存储，中间必须经过加工；\n③ 加工必须有输入也有输出：不能出现只有输入没有输出的“黑洞”，也不能出现只有输出没有输入的“奇迹”；\n④ 数据流命名与顶层精简：除极简读写存储外数据流均应有明确名称，且顶层上下文图通常不画内部数据存储。\n2. 数据字典五个符号：=（定义为）、+（与/连接）、[A|B]（或/任选其一）、m{X}n（重复 m 至 n 次）、(X)（可选）。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "父子图边界数据流必须平衡",
+          "keywords": [
+            "父子图",
+            "平衡",
+            "边界",
+            "父图",
+            "一致"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "外部实体不能直连外部实体或数据存储，必须经加工；加工须既有输入又有输出",
+          "keywords": [
+            "外部实体",
+            "数据存储",
+            "加工",
+            "输入",
+            "输出"
+          ],
+          "weight": 2.5
+        },
+        {
+          "label": "数据字典符号：=、+、[|]、m{}n、()",
+          "keywords": [
+            "=",
+            "+",
+            "任选",
+            "重复",
+            "可选"
+          ],
+          "weight": 2.0
+        }
+      ],
+      "explanation": "往年试卷 DFD 改错题 100% 就考这 4 条！拿到图先数父子图箭头数量，再查有没有不经过加工的直连线。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·高频必背简答库（S09）",
+      "tags": [
+        "高频必背简答",
+        "全册记忆必背",
+        "第6"
+      ],
+      "contentHash": "815a2f859577dc49b5c5d02e"
+    },
+    {
+      "bankKey": "memo_short_bank",
+      "externalNo": "S10",
+      "chapter": "第 6 章 分析软件需求",
+      "type": "short_answer",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 5,
+      "stem": "简述《软件需求规格说明书（SRS）》在软件开发中的核心作用，以及应包含哪些主要内容？",
+      "options": [],
+      "answer": "1. 核心作用：① 作为用户与开发团队之间的“契约”和沟通基准，确保各方对目标系统理解一致；② 是后续软件体系结构设计、详细设计与编码实现的根本输入；③ 是确认测试（验收测试）和用户交付验收的直接依据；④ 为项目估算、进度计划和后期软件维护与变更管理提供基线。\n2. 主要内容：引言与系统概述、功能需求规格说明、非功能需求（性能、安全、可靠性、界面等）、外部接口要求、数据模型/行为模型及验收标准。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "作为用户与开发方沟通基准及设计、编码的输入依据",
+          "keywords": [
+            "契约",
+            "基准",
+            "设计",
+            "编码",
+            "输入"
+          ],
+          "weight": 2.0
+        },
+        {
+          "label": "作为确认测试/验收依据及项目管理维护基线",
+          "keywords": [
+            "确认测试",
+            "验收",
+            "依据",
+            "维护",
+            "基线"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "包含功能需求、非功能需求、外部接口与验收标准",
+          "keywords": [
+            "功能需求",
+            "非功能需求",
+            "接口",
+            "验收标准"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "SRS 贯穿全生命周期：需求评审通过后冻结形成需求基线，确认测试直接对照 SRS 验收。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·高频必背简答库（S10）",
+      "tags": [
+        "高频必背简答",
+        "全册记忆必背",
+        "第6"
+      ],
+      "contentHash": "76d2ca101de0396f223b0694"
+    },
+    {
+      "bankKey": "memo_short_bank",
+      "externalNo": "S11",
+      "chapter": "第 7 章 软件设计基础",
+      "type": "short_answer",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 6,
+      "stem": "按从低到高（从差到好）的顺序写出七种模块内聚类型，并分别用一句话说明各类型的典型特征。",
+      "options": [],
+      "answer": "七种内聚从低到高依次为（口诀：偶逻时过通顺功）：\n1. 偶然内聚（最低最差）：模块内各任务毫无逻辑关联，仅凑巧放在一起。\n2. 逻辑内聚：把相似逻辑放同一模块，靠传入控制参数选择执行哪一项（如按参数选借书/还书/续借）。\n3. 时间内聚：各处理仅因在同一时间段内执行而放一起（如系统启动初始化）。\n4. 过程内聚：模块内各元素必须按特定控制流程顺序依次执行。\n5. 通信内聚：模块内所有操作都引用或修改同一份输入/输出数据结构。\n6. 顺序内聚：模块内前一步处理的输出恰好作为后一步处理的输入（流水线）。\n7. 功能内聚（最高最好）：模块内所有语句共同完成单一、完整、明确的业务功能。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "正确列出 7 种内聚从低到高顺序：偶然、逻辑、时间、过程、通信、顺序、功能",
+          "keywords": [
+            "偶然内聚",
+            "逻辑内聚",
+            "时间内聚",
+            "过程内聚",
+            "通信内聚",
+            "顺序内聚",
+            "功能内聚"
+          ],
+          "weight": 3.0
+        },
+        {
+          "label": "准确说明典型特征：偶然无关联、逻辑靠参数选、时间同段、通信同数据、顺序前输出后输入、功能单一完整",
+          "keywords": [
+            "毫无逻辑关联",
+            "参数",
+            "同一时间段",
+            "同一份",
+            "输出",
+            "单一"
+          ],
+          "weight": 3.0
+        }
+      ],
+      "explanation": "必背神口诀：偶（然）逻（辑）时（间）过（程）通（信）顺（序）功（能）！越靠后内聚越高越好。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·高频必背简答库（S11）",
+      "tags": [
+        "高频必背简答",
+        "全册记忆必背",
+        "第7"
+      ],
+      "contentHash": "30fd8420b862ffcd5dcff2ed"
+    },
+    {
+      "bankKey": "memo_short_bank",
+      "externalNo": "S12",
+      "chapter": "第 7 章 软件设计基础",
+      "type": "short_answer",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 6,
+      "stem": "按从低到高（从好到差）的顺序写出六种模块耦合类型，并分别用一句话说明各类型的典型特征。",
+      "options": [],
+      "answer": "六种耦合从低到高依次为（口诀：数标控外公内）：\n1. 数据耦合（最低最好）：模块间仅通过参数表传递简单的普通数据值。\n2. 标记耦合（特征耦合）：模块间传递整个复合数据结构或对象，但被调模块仅使用其中部分字段。\n3. 控制耦合：一个模块向另一模块传递开关、标志等控制信息，直接控制对方的内部执行分支。\n4. 外部耦合：多个模块共同依赖外部硬件接口、通信协议或外部文件格式。\n5. 公共耦合（公共环境耦合）：多个模块共同读写同一个全局公共数据区或全局变量。\n6. 内容耦合（最高最差）：一个模块直接访问或修改另一模块内部私有数据、局部变量或直接跳转至另一模块内部代码。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "正确列出 6 种耦合从低到高顺序：数据、标记、控制、外部、公共、内容",
+          "keywords": [
+            "数据耦合",
+            "标记耦合",
+            "控制耦合",
+            "外部耦合",
+            "公共耦合",
+            "内容耦合"
+          ],
+          "weight": 3.0
+        },
+        {
+          "label": "准确说明特征：数据传简单参数、标记传复合结构、控制传开关标志、公共共享全局变量、内容直接访问内部代码或私有数据",
+          "keywords": [
+            "普通数据",
+            "复合数据结构",
+            "开关",
+            "全局变量",
+            "内部代码"
+          ],
+          "weight": 3.0
+        }
+      ],
+      "explanation": "必背神口诀：数（据）标（记）控（制）外（部）公（共）内（容）！越靠前耦合越低越好。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·高频必背简答库（S12）",
+      "tags": [
+        "高频必背简答",
+        "全册记忆必背",
+        "第7"
+      ],
+      "contentHash": "303930c44b153e0e792175e1"
+    },
+    {
+      "bankKey": "memo_short_bank",
+      "externalNo": "S13",
+      "chapter": "第 7 章 软件设计基础",
+      "type": "short_answer",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 6,
+      "stem": "简述概要（总体）设计与详细设计的区别，以及模块划分的五条经典启发规则（规模、扇出、扇入、作用域与接口）。",
+      "options": [],
+      "answer": "1. 概要设计与详细设计的区别：概要（总体）设计解决“系统宏观怎么搭”，负责确定软件体系结构、模块划分、模块间调用关系与接口及全局数据结构；详细设计解决“每个模块内部怎么写”，负责确定单个模块的内部算法、局部数据结构、接口细节与过程逻辑。\n2. 模块划分五条经典启发规则：\n① 规模适中：过大应拆分以降低复杂度，过小应合并以减少调用开销；\n② 扇出合理：控制直接调用下级模块数（一般 3～4，最多不超 5～9）；\n③ 扇入越大越好：提高公共通用模块的复用度；\n④ 作用域应在控制域之内：受某判定影响的模块应从属于该判定所在模块的控制范围；\n⑤ 追求高内聚低耦合且接口简单清晰（参数少、尽量用数据耦合）。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "区分概要设计（体系结构/模块划分/接口）与详细设计（模块内部算法/数据结构）",
+          "keywords": [
+            "概要",
+            "总体",
+            "体系结构",
+            "模块划分",
+            "详细设计",
+            "算法"
+          ],
+          "weight": 2.0
+        },
+        {
+          "label": "规模适中、扇出合理（3～4）、扇入越大越好",
+          "keywords": [
+            "规模",
+            "扇出",
+            "3",
+            "扇入",
+            "复用"
+          ],
+          "weight": 2.0
+        },
+        {
+          "label": "作用域应在控制域之内、高内聚低耦合且接口简单",
+          "keywords": [
+            "作用域",
+            "控制域",
+            "高内聚",
+            "低耦合",
+            "接口简单"
+          ],
+          "weight": 2.0
+        }
+      ],
+      "explanation": "第 7 章（9 分）高频综合简答：把概要/详细分工和 5 条模块启发规则一网打尽。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·高频必背简答库（S13）",
+      "tags": [
+        "高频必背简答",
+        "全册记忆必背",
+        "第7"
+      ],
+      "contentHash": "18765fd859b14b55afb8759b"
+    },
+    {
+      "bankKey": "memo_short_bank",
+      "externalNo": "S14",
+      "chapter": "第 7 章 软件设计基础",
+      "type": "short_answer",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 5,
+      "stem": "简述软件设计模型的组成与核心设计元素（7.1.2），以及软件设计应满足哪些质量要求？",
+      "options": [],
+      "answer": "1. 软件设计模型与核心元素：软件设计模型由数据/类设计、体系结构设计、接口设计（含用户界面与模块接口）和构件级（详细过程）设计四个部分组成，核心设计元素包括模块/类、接口、数据结构、算法、构件与部署节点。\n2. 软件设计质量要求：① 必须完整、准确地实现 SRS 中的全部显式与隐式需求；② 结构清晰、模块化良好（高内聚低耦合），易于阅读理解与测试；③ 具备良好的可修改性、可扩展性与可维护性，能把未来需求变更的影响控制在最小范围。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "软件设计模型包含数据/类设计、体系结构设计、接口设计和构件级设计四部分",
+          "keywords": [
+            "数据",
+            "体系结构",
+            "接口设计",
+            "构件"
+          ],
+          "weight": 2.5
+        },
+        {
+          "label": "质量要求：满足需求、高内聚低耦合、易读易测、可维护可扩展",
+          "keywords": [
+            "需求",
+            "高内聚",
+            "低耦合",
+            "可维护",
+            "可扩展"
+          ],
+          "weight": 2.5
+        }
+      ],
+      "explanation": "教材 7.1.2 划了星标重点！记住软件设计四层模型：数据/类 → 体系结构 → 接口 → 构件级。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·高频必背简答库（S14）",
+      "tags": [
+        "高频必背简答",
+        "全册记忆必背",
+        "第7"
+      ],
+      "contentHash": "0f3284f56a9d82722ca6d028"
+    },
+    {
+      "bankKey": "memo_short_bank",
+      "externalNo": "S15",
+      "chapter": "第 8 章 软件体系结构设计",
+      "type": "short_answer",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 6,
+      "stem": "简述四种常见软件体系结构风格（分层、管道-过滤器、仓库、事件驱动）的核心特点、主要优点及典型适用场景。",
+      "options": [],
+      "answer": "1. 分层风格（如展示层→业务层→数据访问层）：每层仅通过公开接口调用紧邻下层服务（严禁越层或直接读写私有数据）；优点是层次清晰、耦合低、易替换维护；适用于常规 Web 与企业信息管理系统。\n2. 管道-过滤器风格：数据流经一系列独立无状态的过滤器逐级变换（如接收日志→过滤→解析→存储）；优点是过滤器可独立替换、复用与并发执行；适用于日志处理、编译器与流式数据处理。\n3. 仓库（以数据为中心）风格：所有独立构件围绕共享中心数据库读写数据；优点是数据高度共享且一致性易保证；适用于大型数据库应用与集成开发环境。\n4. 事件驱动风格：构件通过发布和订阅事件通信，无需直接互相引用；优点是高度松耦合、扩展灵活；适用于图形用户界面（GUI）与物联网告警系统。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "分层风格：上层只调下层公开接口，解耦易维护，适合 Web/信息系统",
+          "keywords": [
+            "分层",
+            "公开接口",
+            "下层",
+            "维护"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "管道-过滤器风格：独立无状态逐级变换，可替换复用并发，适合日志/流式处理",
+          "keywords": [
+            "管道",
+            "过滤器",
+            "独立",
+            "替换",
+            "日志"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "仓库风格：以共享中心数据库为核心，数据一致性强",
+          "keywords": [
+            "仓库",
+            "中心数据库",
+            "共享",
+            "一致性"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "事件驱动风格：发布订阅机制高度松耦合，适合 GUI/告警系统",
+          "keywords": [
+            "事件驱动",
+            "发布",
+            "订阅",
+            "松耦合"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "第 8 章（7 分）绝对核心简答！2404 课堂测验直接考了分层架构和日志管道-过滤器两道原题。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·高频必背简答库（S15）",
+      "tags": [
+        "高频必背简答",
+        "全册记忆必背",
+        "第8"
+      ],
+      "contentHash": "cee74511e7bc5b4a6b37373f"
+    },
+    {
+      "bankKey": "memo_short_bank",
+      "externalNo": "S16",
+      "chapter": "第 8 章 软件体系结构设计",
+      "type": "short_answer",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 6,
+      "stem": "简述软件体系结构表示的“4+1”视图（8.1.2），以及面向对象体系结构设计的四个子系统划分。",
+      "options": [],
+      "answer": "1. 体系结构“4+1”视图：\n① 逻辑视图：关注系统功能需求，用类图、包图展示主要领域类与结构；\n② 开发（实现）视图：面向程序员，用构件图展示源代码与模块组织；\n③ 进程视图：关注并发、同步与性能，展示线程/进程协作；\n④ 物理（部署）视图：面向运维，用部署图展示软件构件到物理硬件节点的映射；\n⑤ 场景（用例）视图（“+1”）：用核心用例把前四个视图串联起来验证架构一致性。\n2. 面向对象设计四大子系统：问题域子系统（核心业务）、人机交互子系统（界面）、任务管理子系统（并发调度）和数据管理子系统（持久化存储）。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "“4+1”视图：逻辑视图、开发视图、进程视图、物理（部署）视图 + 场景（用例）视图",
+          "keywords": [
+            "逻辑视图",
+            "开发",
+            "进程视图",
+            "物理",
+            "部署",
+            "场景",
+            "用例"
+          ],
+          "weight": 3.0
+        },
+        {
+          "label": "面向对象四大子系统：问题域、人机交互、任务管理、数据管理",
+          "keywords": [
+            "问题域",
+            "人机交互",
+            "任务管理",
+            "数据管理"
+          ],
+          "weight": 3.0
+        }
+      ],
+      "explanation": "教材 8.1.2 划重点内容，且四大子系统在期末 117 题库综合题（#089 设备巡检系统）中直接考察过！",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·高频必背简答库（S16）",
+      "tags": [
+        "高频必背简答",
+        "全册记忆必背",
+        "第8"
+      ],
+      "contentHash": "58d595d19d9ff08e3c1d912b"
+    },
+    {
+      "bankKey": "memo_short_bank",
+      "externalNo": "S17",
+      "chapter": "第 9 章 用户界面设计",
+      "type": "short_answer",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 5,
+      "stem": "简述图形用户界面（UI）设计的核心原则与迭代过程（9.2/9.3），并说明远距离强光现场屏幕的设计要点。",
+      "options": [],
+      "answer": "1. 用户界面设计核心原则：① 置用户于控制之下（允许撤销、操作灵活）；② 减少用户的记忆负担（提供默认项、清晰提示与直观图标）；③ 保持界面一致性（布局、术语、快捷键统一）；④ 提供及时清晰的反馈与容错提示。\n2. UI 迭代设计过程：以用户为中心，循环开展“用户与任务分析 → 界面原型设计 → 用户评估测试 → 持续改进精化”。\n3. 远距离强光场景（如食堂现场大屏）设计要点：采用大字号、高对比度配色方案，突出展示核心关键状态，折叠或精简次要信息以降低视觉干扰。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "核心原则：置用户于控制之下、减少记忆负担、保持一致性、及时反馈与容错",
+          "keywords": [
+            "控制",
+            "记忆负担",
+            "一致性",
+            "反馈",
+            "容错"
+          ],
+          "weight": 2.0
+        },
+        {
+          "label": "迭代过程：用户任务分析→原型设计→评估测试→持续改进",
+          "keywords": [
+            "用户",
+            "原型",
+            "评估",
+            "迭代"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "远距离强光场景需用大字号、高对比度并精简次要信息",
+          "keywords": [
+            "大字号",
+            "高对比度",
+            "关键",
+            "精简"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "教材 9.2/9.3 划重点 + 2404 课堂测验第 43 题原题场景。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·高频必背简答库（S17）",
+      "tags": [
+        "高频必背简答",
+        "全册记忆必背",
+        "第9"
+      ],
+      "contentHash": "7f297eb09b6495349fde0fa8"
+    },
+    {
+      "bankKey": "memo_short_bank",
+      "externalNo": "S18",
+      "chapter": "第 10 章 软件详细设计",
+      "type": "short_answer",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 5,
+      "stem": "简述详细设计三大类常用工具（图形工具、表格工具、语言工具）的代表工具及其各自特点与适用场景。",
+      "options": [],
+      "answer": "1. 图形工具：① 程序流程图：直观易懂但允许任意使用箭头跳转，易写出非结构化代码；② N-S 盒图：用嵌套矩形取消箭头，强制结构化设计，但嵌套太深不易修改；③ PAD 图：二维树状结构，层次清晰且便于直接转为程序代码。\n2. 表格工具：判定表（及判定树），最适合精确描述复杂的多条件组合与动作映射规则，避免遗漏分支。\n3. 语言工具：PDL（过程设计语言/伪码），不属于图形化工具；外层用严格控制结构关键字、内层用自然语言，书写修改方便、最贴近源代码。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "图形工具：程序流程图、N-S 盒图（无箭头强制结构化）、PAD 图（二维树状）",
+          "keywords": [
+            "程序流程图",
+            "N-S",
+            "盒图",
+            "PAD",
+            "图形工具"
+          ],
+          "weight": 2.0
+        },
+        {
+          "label": "表格工具：判定表/判定树，适合复杂多条件组合规则",
+          "keywords": [
+            "判定表",
+            "多条件",
+            "规则"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "语言工具：PDL（伪码），不属于图形化工具，易修改贴近代码",
+          "keywords": [
+            "PDL",
+            "伪码",
+            "不属于图形化",
+            "自然语言"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "2404 单选高频坑：题目问“不属于图形化详细设计工具的是”直接选 PDL（伪码）！",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·高频必背简答库（S18）",
+      "tags": [
+        "高频必背简答",
+        "全册记忆必背",
+        "第10"
+      ],
+      "contentHash": "457ee32eb95a3a82c86a6074"
+    },
+    {
+      "bankKey": "memo_short_bank",
+      "externalNo": "S19",
+      "chapter": "第 12 章 编写代码",
+      "type": "short_answer",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 5,
+      "stem": "简述软件测试与程序调试的本质区别、常用的三种调试途径，以及良好编码风格的核心要求。",
+      "options": [],
+      "answer": "1. 测试与调试的区别：① 目标不同：软件测试的目的是尽可能多地发现程序中的错误；程序调试（排错）是在发现错误后定位根因并改正错误。② 阶段与方法不同：测试可预先制定计划且多由独立测试人员执行；调试由开发人员在故障暴露后开展推理排错。\n2. 三种常用调试途径：① 蛮干法（打印日志/断点追踪，效率较低）；② 回溯法（从出错处逆向追踪源码，适合小程序）；③ 原因排除法（通过归纳、演绎或二分定位缩小故障范围，最有效）。\n3. 良好编码风格：避免 400 行以上的超长函数（应拆分为职责单一的小函数）、避免硬编码魔数（应提取为具名常量或配置）、保持规范命名与必要注释。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "测试目的是发现错误，调试目的是定位根因并改正错误",
+          "keywords": [
+            "测试",
+            "发现错误",
+            "调试",
+            "定位",
+            "改正错误"
+          ],
+          "weight": 2.0
+        },
+        {
+          "label": "三种调试途径：蛮干法、回溯法、原因排除法（归纳/演绎）",
+          "keywords": [
+            "蛮干法",
+            "回溯法",
+            "原因排除法"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "良好编码风格：拆分过长函数、消除硬编码提取常量、规范命名与注释",
+          "keywords": [
+            "超长函数",
+            "拆分",
+            "硬编码",
+            "常量",
+            "命名"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "教材划重点“12 和 13 章结合考编写代码、程序调试和测试”！",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·高频必背简答库（S19）",
+      "tags": [
+        "高频必背简答",
+        "全册记忆必背",
+        "第12"
+      ],
+      "contentHash": "e68425e78b71947bec9f2b72"
+    },
+    {
+      "bankKey": "memo_short_bank",
+      "externalNo": "S20",
+      "chapter": "第 13 章 软件测试",
+      "type": "short_answer",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 6,
+      "stem": "简述软件测试的真正目的、四个标准测试阶段（按执行顺序）及它们在 V 模型中分别对应的开发阶段。",
+      "options": [],
+      "answer": "1. 软件测试的目的：为了尽可能多地发现程序中的错误（而不是“证明程序没有错误”，因为穷举测试不可能）。\n2. 四个标准测试阶段及 V 模型对应关系：\n① 单元测试：测试单个模块/函数内部逻辑（白盒为主），在 V 模型中对应详细设计与编码阶段；\n② 集成测试：把模块组装起来重点检验模块间接口与交互，在 V 模型中对应概要（总体）设计阶段；\n③ 确认测试（验收测试）：用户参与、依据 SRS 采用黑盒测试验证是否满足需求（含 α 测试与 β 测试），对应需求分析阶段；\n④ 系统测试：将完整软件放入真实软硬件环境中，全面测试整体业务功能与性能/安全/恢复等非功能指标。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "测试目的是尽可能多地发现错误，不是证明程序无错",
+          "keywords": [
+            "尽可能多",
+            "发现",
+            "错误",
+            "证明"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "单元测试（单个模块，对应编码/详细设计）与集成测试（模块间接口，对应概要设计）",
+          "keywords": [
+            "单元测试",
+            "单个模块",
+            "集成测试",
+            "接口",
+            "概要"
+          ],
+          "weight": 2.5
+        },
+        {
+          "label": "确认测试（依据 SRS 验收，含 α/β 测试）与系统测试（真实环境整体功能与非功能）",
+          "keywords": [
+            "确认测试",
+            "SRS",
+            "系统测试",
+            "真实",
+            "非功能"
+          ],
+          "weight": 2.0
+        }
+      ],
+      "explanation": "第 13 章（25 分）全卷最重要概念题！2404 课堂测验在 V 模型、顺序、对象上连考了 8 道小题！",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·高频必背简答库（S20）",
+      "tags": [
+        "高频必背简答",
+        "全册记忆必背",
+        "第13"
+      ],
+      "contentHash": "bc669997b9dc899cbff04a14"
+    },
+    {
+      "bankKey": "memo_short_bank",
+      "externalNo": "S21",
+      "chapter": "第 13 章 软件测试",
+      "type": "short_answer",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 5,
+      "stem": "简述单元测试着重从哪五个方面对模块进行测试？",
+      "options": [],
+      "answer": "单元测试主要针对单个模块内部逻辑，着重从以下五个方面进行测试（口诀：口数边路错）：\n1. 模块接口测试：检查实参与形参个数、类型、顺序是否一致，返回值和外部文件读写是否正确；\n2. 局部数据结构测试：检查局部变量说明、初始化、数据类型溢出与下溢等问题；\n3. 边界条件测试：检验数据结构、循环次数和输入范围的上下边界（最易出错）；\n4. 独立执行路径测试：检查模块内所有基本路径与分支，确保语句、判定与计算无误；\n5. 错误处理路径测试：验证异常情况下的错误捕获、提示信息及系统恢复是否合理。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "模块接口测试与局部数据结构测试",
+          "keywords": [
+            "模块接口",
+            "实参",
+            "局部数据结构",
+            "初始化"
+          ],
+          "weight": 2.0
+        },
+        {
+          "label": "边界条件测试",
+          "keywords": [
+            "边界条件",
+            "边界"
+          ],
+          "weight": 1.0
+        },
+        {
+          "label": "独立执行路径测试与错误处理路径测试",
+          "keywords": [
+            "独立执行路径",
+            "基本路径",
+            "错误处理路径",
+            "异常"
+          ],
+          "weight": 2.0
+        }
+      ],
+      "explanation": "高频简答原题！5 个字口诀秒背：口（接口）数（局部数据）边（边界）路（独立路径）错（错误处理）。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·高频必背简答库（S21）",
+      "tags": [
+        "高频必背简答",
+        "全册记忆必背",
+        "第13"
+      ],
+      "contentHash": "cebd3edbe701924c99a2ab1c"
+    },
+    {
+      "bankKey": "memo_short_bank",
+      "externalNo": "S22",
+      "chapter": "第 13 章 软件测试",
+      "type": "short_answer",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 6,
+      "stem": "简述白盒测试中绘制控制流图的基本规则、McCabe 环形复杂度的三种计算公式及其在测试中的实际意义。",
+      "options": [],
+      "answer": "1. 控制流图绘制规则：用圆圈（节点）表示顺序语句块或判定点，用带箭头线段（边）表示控制流向；连续顺序执行的语句可合并为一个节点；每个判定节点分出真（T）、假（F）两条出口边；复合条件在按短路求值展开时应拆为多个相连的二分判定点。\n2. McCabe 环形复杂度 V(G) 三种计算公式：\n① V(G) = E − N + 2（E 为边数，N 为节点数）；\n② V(G) = P + 1（P 为二分判定节点数）；\n③ V(G) = 控制流图划分出的平面区域数（封闭区域数 + 1 个外部区域）。\n3. 实际意义：① 定量度量程序控制流的逻辑复杂度（V(G)=1 表示程序没有分支）；② 确定基本路径测试所需独立路径数量的上界，辅助设计最简完备的白盒测试用例集。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "控制流图用节点表示语句/判定、边表示流向，顺序语句可合并",
+          "keywords": [
+            "节点",
+            "边",
+            "流向",
+            "合并",
+            "判定"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "三种公式：V(G)=E-N+2、V(G)=P+1、区域数",
+          "keywords": [
+            "E",
+            "N",
+            "P + 1",
+            "区域数"
+          ],
+          "weight": 2.5
+        },
+        {
+          "label": "意义：衡量逻辑复杂度（V(G)=1 没有分支）及确定独立路径数上界",
+          "keywords": [
+            "逻辑复杂度",
+            "没有分支",
+            "独立路径",
+            "上界"
+          ],
+          "weight": 2.0
+        }
+      ],
+      "explanation": "白盒大题考场自查法：必须同时用 E−N+2 和 P+1 算两遍，结果相等才说明流图没画错！",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·高频必背简答库（S22）",
+      "tags": [
+        "高频必背简答",
+        "全册记忆必背",
+        "第13"
+      ],
+      "contentHash": "51b0c12cb0003e6fd3dff951"
+    },
+    {
+      "bankKey": "memo_short_bank",
+      "externalNo": "S23",
+      "chapter": "第 13 章 软件测试",
+      "type": "short_answer",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 6,
+      "stem": "简述黑盒测试中等价类划分设计测试用例的两条原则，以及边界值分析的健壮七点选值法。",
+      "options": [],
+      "answer": "1. 等价类划分两条设计原则：\n① 有效等价类合并原则：设计尽量少的测试用例，使每条用例尽可能多地同时覆盖多个尚未覆盖的有效等价类；\n② 无效等价类单独覆盖原则：为每一个无效等价类单独设计一条测试用例（一次只让一个输入非法），防止多个非法输入相互掩盖导致缺陷漏测。\n2. 边界值分析健壮七点法：对于有效输入范围 [min, max]，选取紧邻边界和内部的 7 个关键点——min−1（无效）、min（下界有效）、min+1（略高于下界）、内部正常值、max−1（略低于上界）、max（上界有效）、max+1（无效）；若界面允许自由输入，还需补充非数字、小数或空值等非法类型用例。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "有效等价类尽量合并覆盖，每个无效等价类必须单独设计一条用例防止掩盖",
+          "keywords": [
+            "有效等价类",
+            "合并",
+            "无效等价类",
+            "单独",
+            "掩盖"
+          ],
+          "weight": 3.0
+        },
+        {
+          "label": "健壮七点法选取 min-1、min、min+1、正常值、max-1、max、max+1 及类型非法值",
+          "keywords": [
+            "min",
+            "max",
+            "正常值",
+            "边界",
+            "非法"
+          ],
+          "weight": 3.0
+        }
+      ],
+      "explanation": "黑盒测试大题万能套路：先画有效/无效等价类表，再套健壮 7 点法写完整用例表（含输入与预期输出）。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·高频必背简答库（S23）",
+      "tags": [
+        "高频必背简答",
+        "全册记忆必背",
+        "第13"
+      ],
+      "contentHash": "8aad4d2791834191b0e122c9"
+    },
+    {
+      "bankKey": "memo_short_bank",
+      "externalNo": "S24",
+      "chapter": "第 13 章 软件测试",
+      "type": "short_answer",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 5,
+      "stem": "简述面向对象软件测试的四个测试层次，以及类簇（集成）测试的两种常用集成策略。",
+      "options": [],
+      "answer": "1. 面向对象软件测试四个层次（由小到大）：\n① 方法测试（操作测试）：测试单个类内部成员方法的算法与逻辑（相当于传统单元测试）；\n② 类测试：结合类的封装状态、属性与方法交互及状态转换序列进行测试（重点测继承与多态行为）；\n③ 类簇测试（集成测试）：测试相互协作的一组类之间的消息传递与接口交互；\n④ 系统测试：从用户用例角度验证完整面向对象系统的功能与非功能需求。\n2. 类簇集成两种策略：① 基于线程的测试（集成响应同一外部输入事件或业务链路所需的全部协作类）；② 基于使用的测试（先测试不依赖其他类的独立基础类，再逐层集成依赖它们的上层类）。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "四个测试层次：方法测试、类测试、类簇测试、系统测试",
+          "keywords": [
+            "方法测试",
+            "类测试",
+            "类簇测试",
+            "系统测试"
+          ],
+          "weight": 2.5
+        },
+        {
+          "label": "两种集成策略：基于线程（按事件链路）和基于使用（先测独立基础类再逐层向上）",
+          "keywords": [
+            "基于线程",
+            "事件",
+            "基于使用",
+            "独立",
+            "逐层"
+          ],
+          "weight": 2.5
+        }
+      ],
+      "explanation": "2404 课堂测验判断题原题 + 期末 117 题库综合题 #094（闸机扫码集成策略）直接考此点！",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·高频必背简答库（S24）",
+      "tags": [
+        "高频必背简答",
+        "全册记忆必背",
+        "第13"
+      ],
+      "contentHash": "bcef736b72ef0e2c541997ef"
+    },
+    {
+      "bankKey": "memo_short_bank",
+      "externalNo": "S25",
+      "chapter": "第 14 章 软件部署",
+      "type": "short_answer",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 4,
+      "stem": "为什么软件部署不能只复制可执行文件（如 .exe）？简述常见的软件部署方式与三种主流部署方法。",
+      "options": [],
+      "answer": "1. 不能只复制可执行文件的原因：软件运行高度依赖目标机器的运行环境，包括操作系统版本、动态链接库/运行时框架（如 JVM/.NET）、中间件、数据库配置、环境变量与文件权限等，缺失任何依赖都会导致在开发环境正常、部署后报错。\n2. 两种部署方式：单机部署（全套软件运行在单一主机）和分布式部署（按前后端、应用与数据库拆分部署在多台服务器节点）。\n3. 三种部署方法：① 基于操作系统的部署；② 基于软件开发框架和中间件的部署；③ 基于容器（如 Docker）的部署（把应用与环境打包隔离，解决环境不一致问题）。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "软件依赖操作系统、运行库、中间件、数据库和权限等运行环境，不能只拷可执行文件",
+          "keywords": [
+            "运行环境",
+            "依赖",
+            "操作系统",
+            "数据库",
+            "可执行文件"
+          ],
+          "weight": 2.0
+        },
+        {
+          "label": "部署方式（单机/分布式）与部署方法（基于 OS、基于框架中间件、基于容器）",
+          "keywords": [
+            "单机",
+            "分布式",
+            "框架",
+            "中间件",
+            "容器"
+          ],
+          "weight": 2.0
+        }
+      ],
+      "explanation": "第 14 章虽然只占 1 分，但这 1 分几乎锁死“环境依赖 / 容器部署”！",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·高频必背简答库（S25）",
+      "tags": [
+        "高频必背简答",
+        "全册记忆必背",
+        "第14"
+      ],
+      "contentHash": "5f638b93ea154009d98f31eb"
+    },
+    {
+      "bankKey": "memo_short_bank",
+      "externalNo": "S26",
+      "chapter": "第 15 章 软件维护和演化",
+      "type": "short_answer",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 6,
+      "stem": "简述软件维护的四种类型及各自工作量特点，并写出决定软件可维护性的五个主要因素。",
+      "options": [],
+      "answer": "1. 四种软件维护类型：\n① 纠错性（改正性）维护（约 20%）：诊断并修复软件交付后暴露的程序缺陷和 Bug；\n② 适应性维护（约 25%）：因外部运行环境变化（如更换操作系统、服务器、数据库驱动或硬件协议）而修改软件，业务功能不变；\n③ 完善性维护（占比最大，约 50% 以上）：应用户新要求增加全新业务功能、统计报表或改进现有性能与体验；\n④ 预防性维护（约 5%）：在尚未发生故障的情况下，主动重构整理代码、优化架构以提高未来可维护性。\n2. 决定软件可维护性的五个因素：可理解性、可测试性、可修改性、可移植性、可重用性。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "四种维护：纠错/改正性（修 Bug）、适应性（换环境）、完善性（加功能提性能，占比最大）、预防性（无故障重构）",
+          "keywords": [
+            "纠错",
+            "改正",
+            "适应性",
+            "完善性",
+            "最大",
+            "预防性"
+          ],
+          "weight": 3.5
+        },
+        {
+          "label": "决定可维护性的五个因素：可理解性、可测试性、可修改性、可移植性、可重用性",
+          "keywords": [
+            "可理解性",
+            "可测试性",
+            "可修改性",
+            "可移植性",
+            "可重用性"
+          ],
+          "weight": 2.5
+        }
+      ],
+      "explanation": "第 15 章（4 分）核心必考！记住“完善性维护工作量占比最大（50%+）”，五因素口诀：理（解）测（试）改（修改）移（植）重（用）。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·高频必背简答库（S26）",
+      "tags": [
+        "高频必背简答",
+        "全册记忆必背",
+        "第15"
+      ],
+      "contentHash": "59af74b32b650face76184c8"
+    },
+    {
+      "bankKey": "memo_short_bank",
+      "externalNo": "S27",
+      "chapter": "第 16 章 软件项目管理",
+      "type": "short_answer",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 6,
+      "stem": "简述软件配置管理（SCM）的三大核心内容，以及修改正式基线时必须遵循的变更控制流程。",
+      "options": [],
+      "answer": "1. 软件配置管理（SCM）三大核心：版本管理、基线管理和变更控制（辅以配置审计与配置状态报告）。\n2. 基线变更控制流程：\n① 提交变更申请（CR）：提出变更请求并登记编号，识别受影响的需求、代码、测试用例和文档版本（修改基线的第一步！）；\n② 变更影响评估：分析变更对技术架构、成本、进度与已有功能的影响范围；\n③ 变更审批：提交给变更控制委员会（CCB）或有权限角色评审批准；\n④ 实施修改与验证：按批准方案同步修改配置项并开展回归测试与评审；\n⑤ 配置审计与建立新基线：核对各配置项版本与清单一致性，确认后冻结发布新基线并通知相关方。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "SCM 三大核心：版本管理、基线管理、变更控制",
+          "keywords": [
+            "版本管理",
+            "基线管理",
+            "变更控制"
+          ],
+          "weight": 2.0
+        },
+        {
+          "label": "变更控制流程：提交变更申请→影响评估→CCB 审批→修改回归验证→配置审计建立新基线",
+          "keywords": [
+            "变更申请",
+            "影响",
+            "审批",
+            "回归测试",
+            "配置审计",
+            "新基线"
+          ],
+          "weight": 4.0
+        }
+      ],
+      "explanation": "第 16 章（7 分）高频核心！记住 2404 原题：修改冻结基线的第一步必须是“提交变更申请”，绝不能绕过流程直接改线上版本。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·高频必背简答库（S27）",
+      "tags": [
+        "高频必背简答",
+        "全册记忆必背",
+        "第16"
+      ],
+      "contentHash": "46d663734c125ac779b8fe81"
+    },
+    {
+      "bankKey": "memo_short_bank",
+      "externalNo": "S28",
+      "chapter": "第 16 章 软件项目管理",
+      "type": "short_answer",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 5,
+      "stem": "简述软件风险管理的四个主要步骤，以及常用的四种风险应对策略。",
+      "options": [],
+      "answer": "1. 风险管理四个主要步骤：\n① 风险识别：系统性地找出项目在技术、进度、人员、需求与外部接口等方面的潜在风险清单；\n② 风险评估（分析）：估算每项风险的发生概率及其一旦发生造成的损失影响程度，按优先级排序；\n③ 制定风险应对预案：针对高优先级风险制定具体的预防与应急备选方案；\n④ 风险监控与跟踪：在开发全程持续监测风险触发征兆，及时启动应对措施并更新风险台账。\n2. 四种常见风险应对策略：风险避免（改用成熟方案）、风险缓解（提前做原型验证/培训降低概率或影响）、风险转移（外包或买保险）和风险接受（预留应急储备）。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "风险管理四步：风险识别、风险评估（概率与影响）、制定应对预案、风险监控",
+          "keywords": [
+            "风险识别",
+            "风险评估",
+            "概率",
+            "影响",
+            "应对预案",
+            "监控"
+          ],
+          "weight": 3.0
+        },
+        {
+          "label": "应对策略：避免、缓解、转移、接受",
+          "keywords": [
+            "避免",
+            "缓解",
+            "转移",
+            "接受"
+          ],
+          "weight": 2.0
+        }
+      ],
+      "explanation": "2404 填空/单选原题：识别潜在风险、评估概率影响、制定应对预案，属于项目风险管理。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·高频必背简答库（S28）",
+      "tags": [
+        "高频必背简答",
+        "全册记忆必背",
+        "第16"
+      ],
+      "contentHash": "03563b73459ed8ede792d49d"
+    },
+    {
+      "bankKey": "memo_short_bank",
+      "externalNo": "S29",
+      "chapter": "第 16 章 软件项目管理",
+      "type": "short_answer",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 5,
+      "stem": "比较甘特图与工程网络图（关键路径法 CPM）在项目进度管理中的优缺点，并说明如何根据工程网络图确定关键路径。",
+      "options": [],
+      "answer": "1. 甘特图优缺点：优点是形式简单直观，能清楚展示各任务的起止时间、持续时长与并行安排；缺点是无法直观表达任务之间的前后逻辑依赖关系，也不能直接标出关键路径和任务松弛时间。\n2. 工程网络图（CPM）优缺点：优点是清晰刻画任务间的紧前紧后依赖关系，可精确计算关键路径、总工期与总时差；缺点是不如甘特图直观展示日历时间进度。\n3. 关键路径确定方法：列出从起点到终点的所有可行路径并累加各路径工期，总工期最长的路径即为关键路径（决定项目最短总工期，关键路径上任务的总时差为 0，任一关键任务延误都会直接导致总工期顺延）。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "甘特图直观展示起止时间与并行，但无法直观表达依赖关系与关键路径",
+          "keywords": [
+            "甘特图",
+            "起止时间",
+            "并行",
+            "依赖关系",
+            "关键路径"
+          ],
+          "weight": 2.0
+        },
+        {
+          "label": "工程网络图清晰展示依赖关系并可算关键路径与总时差",
+          "keywords": [
+            "工程网络图",
+            "依赖",
+            "总时差"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "关键路径是总工期最长的路径，总时差为 0，延误直接拖慢总工期",
+          "keywords": [
+            "最长",
+            "总工期",
+            "时差",
+            "延误"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "2404 原题考点：甘特图无法直接展示任务之间的“依赖”关系与关键路径。",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·高频必背简答库（S29）",
+      "tags": [
+        "高频必背简答",
+        "全册记忆必背",
+        "第16"
+      ],
+      "contentHash": "50656d61da69d63803eb5929"
+    },
+    {
+      "bankKey": "memo_short_bank",
+      "externalNo": "S30",
+      "chapter": "第 16 章 软件项目管理",
+      "type": "short_answer",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 5,
+      "stem": "简述软件项目成本估算的组成与常见规模度量方法（LOC vs 功能点 FP），以及多组人员估算差异巨大时应如何处理？",
+      "options": [],
+      "answer": "1. 项目成本组成：不仅包含开发人员薪资等人力成本，还必须全面计入硬件设备、软件工具授权、人员培训、差旅与项目管理等各项费用。\n2. 规模度量方法对比：① 代码行（LOC/KLOC）：直观但高度依赖编程语言，难以跨语言横向比较且需求早期难以准确估计；② 功能点（FP）：基于外部输入、输出、查询、内部逻辑文件和外部接口文件计算，与编程语言无关，适合需求阶段及跨语言项目规模比较（COCOMO 等模型可进一步将规模转为工作量人月与工期）。\n3. 多组估算差异巨大时的处理：不能盲目取平均值或直接拍板，应优先组织评审核对各组的假设前提、工作范围与估算依据，查明差异根源后再协调校准。",
+      "acceptedAliases": [],
+      "scoringPoints": [
+        {
+          "label": "成本组成除人员薪资外还须计入硬件、软件工具和培训等费用",
+          "keywords": [
+            "薪资",
+            "硬件",
+            "软件工具",
+            "培训"
+          ],
+          "weight": 1.5
+        },
+        {
+          "label": "LOC 依赖编程语言，功能点（FP）与语言无关适合跨语言和早期比较",
+          "keywords": [
+            "LOC",
+            "代码行",
+            "功能点",
+            "FP",
+            "语言"
+          ],
+          "weight": 2.0
+        },
+        {
+          "label": "多组估算差异巨大时应优先核对假设范围、查明差异根源后再校准",
+          "keywords": [
+            "差异",
+            "假设",
+            "根源",
+            "校准"
+          ],
+          "weight": 1.5
+        }
+      ],
+      "explanation": "2404/2403 双重高频坑点：成本估算不能忽略硬件/工具/培训；多组估算差异大先查原因复核！",
+      "explanationImages": [],
+      "sourceRef": "软件工程期末速查手册·高频必背简答库（S30）",
+      "tags": [
+        "高频必背简答",
+        "全册记忆必背",
+        "第16"
+      ],
+      "contentHash": "d04ffbcbdf4b78a848219399"
     }
   ]
 }

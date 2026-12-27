@@ -496,3 +496,72 @@ export const DEFAULT_APP_SETTINGS: AppSettings = {
   llmApiKey: '',
   llmModel: 'gpt-4o-mini',
 };
+
+// ============================================================
+// Interactive Knowledge Mind Map Types
+// ============================================================
+
+export type MindMapMasteryStatus = 'unseen' | 'learning' | 'mastered';
+
+export type MindMapColorKey =
+  | 'root'
+  | 'amber'
+  | 'emerald'
+  | 'sky'
+  | 'violet'
+  | 'rose'
+  | 'teal'
+  | 'slate';
+
+export interface MindMapDiagram {
+  id: string;
+  title: string;
+  caption?: string;
+  svg: string;
+}
+
+export interface MindMapNode {
+  id: string;
+  title: string;
+  subtitle?: string;
+  colorKey?: MindMapColorKey;
+  details?: string[];
+  keyPoints?: string[];
+  diagrams?: MindMapDiagram[];
+  mappedChapters?: string[];
+  searchKeywords?: string[];
+  videoTimestamp?: number;
+  children?: MindMapNode[];
+}
+
+export interface MindMapNodeState {
+  nodeId: string;
+  status: MindMapMasteryStatus;
+  note: string;
+  updatedAt: string;
+}
+
+export interface CourseMindMap {
+  id: string;
+  courseId: string;
+  title: string;
+  description: string;
+  sourceLabel: string;
+  videoUrl?: string;
+  isBuiltin: boolean;
+  root: MindMapNode;
+  nodeStates: Record<string, MindMapNodeState>;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface MindMapSeedPayload {
+  version: string;
+  id: string;
+  courseId: string;
+  title: string;
+  description: string;
+  sourceLabel: string;
+  videoUrl?: string;
+  root: MindMapNode;
+}

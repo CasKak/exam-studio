@@ -12,6 +12,7 @@ import {
   SlidersHorizontal,
   Target,
   Trash,
+  TreeStructure,
   UploadSimple,
 } from '@phosphor-icons/react';
 import type { ChapterStat, ExamSession, QuestionBank } from '@shared/types';
@@ -208,6 +209,14 @@ export const DashboardPage: React.FC = () => {
           </div>
 
           <div className="flex shrink-0 flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => navigate('/mindmap')}
+              className="btn-secondary"
+            >
+              <TreeStructure size={16} />
+              知识导图
+            </button>
             <button
               type="button"
               onClick={() => navigate('/banks')}
@@ -528,6 +537,15 @@ export const DashboardPage: React.FC = () => {
                       ) : null}
                     </div>
                     <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => navigate(`/mindmap?chapter=${encodeURIComponent(ch.chapter)}`)}
+                        className="btn-ghost px-2 py-1 text-xs font-medium"
+                        style={{ color: 'var(--text-secondary)' }}
+                        title="在知识导图中定位本章对应分支"
+                      >
+                        看导图
+                      </button>
                       <button
                         type="button"
                         onClick={() => navigate(`/banks?chapter=${encodeURIComponent(ch.chapter)}`)}

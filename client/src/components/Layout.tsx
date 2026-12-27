@@ -11,12 +11,14 @@ import {
   Moon,
   Plus,
   Sun,
+  TreeStructure,
   X,
 } from '@phosphor-icons/react';
 import { useApp } from '../context/AppContext';
 
 const NAV_ITEMS = [
   { to: '/', label: '复习总览', icon: ChartBar, end: true },
+  { to: '/mindmap', label: '知识导图', icon: TreeStructure, end: false },
   { to: '/banks', label: '题库阅读', icon: Books, end: false },
   { to: '/practice', label: '智能组卷', icon: Exam, end: false },
   { to: '/wrong-book', label: '错题本', icon: BookBookmark, end: false },

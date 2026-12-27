@@ -8,6 +8,7 @@ import {
   type AppSettings,
   type ChapterStat,
   type Course,
+  type CourseMindMap,
   type CourseSummary,
   type Difficulty,
   type ExamItem,
@@ -15,6 +16,9 @@ import {
   type ExamSessionDetail,
   type FeedbackMode,
   type GradingDetail,
+  type MindMapMasteryStatus,
+  type MindMapNode,
+  type MindMapNodeState,
   type ParsedQuestionDraft,
   type Question,
   type QuestionBank,
@@ -2121,6 +2125,8 @@ export function exportFullBackup(db: DatabaseSync): Record<string, unknown> {
     exam_items: db.prepare('SELECT * FROM exam_items').all(),
     wrong_book: db.prepare('SELECT * FROM wrong_book').all(),
     app_settings: sanitizedSettings,
+    course_mindmaps: db.prepare('SELECT * FROM course_mindmaps').all(),
+    mindmap_node_states: db.prepare('SELECT * FROM mindmap_node_states').all(),
   };
 }
 
@@ -2134,6 +2140,8 @@ function insertBackupIntoDb(
   const nn = (v: unknown): number | null => (v === null || v === undefined ? null : Number(v));
 
   targetDb.exec(`
+    DELETE FROM mindmap_node_states;
+    DELETE FROM course_mindmaps;
     DELETE FROM exam_items;
     DELETE FROM exam_sessions;
     DELETE FROM wrong_book;
@@ -2305,6 +2313,42 @@ function insertBackupIntoDb(
     const { llmApiKey: _omit, ...publicDefaults } = DEFAULT_APP_SETTINGS;
     insSet.run('settings', JSON.stringify(publicDefaults), new Date().toISOString());
   }
+
+  const insMindMap = targetDb.prepare(`
+    INSERT INTO course_mindmaps (
+      id, course_id, title, description, source_label, video_url, is_builtin, tree_json, created_at, updated_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `);
+  for (const mm of validated.course_mindmaps) {
+    insMindMap.run(
+      s(mm.id),
+      s(mm.course_id),
+      s(mm.title),
+      s(mm.description),
+      s(mm.source_label),
+      s(mm.video_url),
+      mm.is_builtin ? 1 : 0,
+      s(mm.tree_json, '{}'),
+      s(mm.created_at, new Date().toISOString()),
+      s(mm.updated_at, new Date().toISOString()),
+    );
+  }
+
+  const insNodeState = targetDb.prepare(`
+    INSERT INTO mindmap_node_states (
+      course_id, map_id, node_id, status, note, updated_at
+    ) VALUES (?, ?, ?, ?, ?, ?)
+  `);
+  for (const nsRow of validated.mindmap_node_states) {
+    insNodeState.run(
+      s(nsRow.course_id),
+      s(nsRow.map_id),
+      s(nsRow.node_id),
+      s(nsRow.status, 'unseen'),
+      s(nsRow.note),
+      s(nsRow.updated_at, new Date().toISOString()),
+    );
+  }
 }
 
 function createRollbackCopy(db: DatabaseSync, dbPath?: string): string | null {
@@ -2379,4 +2423,306 @@ export function restoreFullBackup(
     restoredWrongBook: validated.wrong_book.length,
     rollbackBackupPath,
   };
+}
+
+// ============================================================
+// Course Mind Maps & Node Mastery Persistence
+// ============================================================
+
+const VALID_MINDMAP_STATUSES = new Set<MindMapMasteryStatus>(['unseen', 'learning', 'mastered']);
+
+function loadMindMapNodeStates(
+  db: DatabaseSync,
+  courseId: string,
+  mapId: string,
+): Record<string, MindMapNodeState> {
+  const rows = db
+    .prepare(
+      'SELECT node_id, status, note, updated_at FROM mindmap_node_states WHERE course_id = ? AND map_id = ?',
+    )
+    .all(courseId, mapId) as Array<{
+    node_id: string;
+    status: string;
+    note: string;
+    updated_at: string;
+  }>;
+
+  const map: Record<string, MindMapNodeState> = {};
+  for (const r of rows) {
+    const status = VALID_MINDMAP_STATUSES.has(r.status as MindMapMasteryStatus)
+      ? (r.status as MindMapMasteryStatus)
+      : 'unseen';
+    map[r.node_id] = {
+      nodeId: r.node_id,
+      status,
+      note: r.note || '',
+      updatedAt: r.updated_at,
+    };
+  }
+  return map;
+}
+
+function mapMindMapRow(db: DatabaseSync, row: Record<string, unknown>): CourseMindMap {
+  const id = String(row.id);
+  const courseId = String(row.course_id);
+  const fallbackRoot: MindMapNode = { id: 'root', title: String(row.title || '知识导图'), children: [] };
+  const root = safeJsonParse<MindMapNode>(String(row.tree_json || ''), fallbackRoot);
+  return {
+    id,
+    courseId,
+    title: String(row.title || ''),
+    description: String(row.description || ''),
+    sourceLabel: String(row.source_label || ''),
+    videoUrl: row.video_url ? String(row.video_url) : undefined,
+    isBuiltin: Boolean(row.is_builtin),
+    root,
+    nodeStates: loadMindMapNodeStates(db, courseId, id),
+    createdAt: String(row.created_at),
+    updatedAt: String(row.updated_at),
+  };
+}
+
+export function listCourseMindMaps(db: DatabaseSync, courseId: string): CourseMindMap[] {
+  const rows = db
+    .prepare(
+      'SELECT * FROM course_mindmaps WHERE course_id = ? ORDER BY is_builtin DESC, created_at ASC',
+    )
+    .all(courseId) as Array<Record<string, unknown>>;
+  return rows.map((r) => mapMindMapRow(db, r));
+}
+
+export function getCourseMindMap(
+  db: DatabaseSync,
+  courseId: string,
+  mapId: string,
+): CourseMindMap | null {
+  const row = db
+    .prepare('SELECT * FROM course_mindmaps WHERE course_id = ? AND id = ?')
+    .get(courseId, mapId) as Record<string, unknown> | undefined;
+  return row ? mapMindMapRow(db, row) : null;
+}
+
+export function createCourseMindMap(
+  db: DatabaseSync,
+  input: {
+    courseId: string;
+    title: string;
+    description?: string;
+    sourceLabel?: string;
+    videoUrl?: string;
+    root: MindMapNode;
+  },
+): CourseMindMap {
+  const course = getCourseById(db, input.courseId);
+  if (!course) {
+    throw new HttpValidationError('目标课程不存在。', 404);
+  }
+  const title = input.title.trim();
+  if (!title) {
+    throw new HttpValidationError('思维导图标题不能为空。', 400);
+  }
+  if (!input.root || typeof input.root !== 'object' || !String(input.root.title || '').trim()) {
+    throw new HttpValidationError('思维导图根节点内容无效。', 400);
+  }
+  const id = genId('map');
+  const now = new Date().toISOString();
+  db.prepare(`
+    INSERT INTO course_mindmaps (
+      id, course_id, title, description, source_label, video_url, is_builtin, tree_json, created_at, updated_at
+    ) VALUES (?, ?, ?, ?, ?, ?, 0, ?, ?, ?)
+  `).run(
+    id,
+    input.courseId,
+    title,
+    (input.description || '').trim(),
+    (input.sourceLabel || '自定义导入').trim(),
+    (input.videoUrl || '').trim(),
+    JSON.stringify(input.root),
+    now,
+    now,
+  );
+  return getCourseMindMap(db, input.courseId, id)!;
+}
+
+export function deleteCourseMindMap(db: DatabaseSync, courseId: string, mapId: string): boolean {
+  const existing = db
+    .prepare('SELECT id, is_builtin FROM course_mindmaps WHERE course_id = ? AND id = ?')
+    .get(courseId, mapId) as { id: string; is_builtin: number } | undefined;
+  if (!existing) return false;
+  if (existing.is_builtin) {
+    throw new HttpValidationError('内置课程思维导图不可删除。', 400);
+  }
+  const res = db
+    .prepare('DELETE FROM course_mindmaps WHERE course_id = ? AND id = ?')
+    .run(courseId, mapId);
+  return Number(res.changes) > 0;
+}
+
+export function upsertMindMapNodeState(
+  db: DatabaseSync,
+  input: {
+    courseId: string;
+    mapId: string;
+    nodeId: string;
+    status?: MindMapMasteryStatus;
+    note?: string;
+  },
+): MindMapNodeState {
+  const mapRow = db
+    .prepare('SELECT id FROM course_mindmaps WHERE course_id = ? AND id = ?')
+    .get(input.courseId, input.mapId) as { id: string } | undefined;
+  if (!mapRow) {
+    throw new HttpValidationError('目标思维导图不存在。', 404);
+  }
+  const nodeId = input.nodeId.trim();
+  if (!nodeId || nodeId.length > 160) {
+    throw new HttpValidationError('无效的导图节点标识。', 400);
+  }
+
+  const existing = db
+    .prepare(
+      'SELECT status, note FROM mindmap_node_states WHERE course_id = ? AND map_id = ? AND node_id = ?',
+    )
+    .get(input.courseId, input.mapId, nodeId) as { status: string; note: string } | undefined;
+
+  const nextStatus: MindMapMasteryStatus =
+    input.status !== undefined
+      ? VALID_MINDMAP_STATUSES.has(input.status)
+        ? input.status
+        : 'unseen'
+      : (existing?.status as MindMapMasteryStatus) || 'unseen';
+  const nextNote = input.note !== undefined ? String(input.note).slice(0, 2000) : existing?.note || '';
+  const now = new Date().toISOString();
+
+  db.prepare(`
+    INSERT INTO mindmap_node_states (course_id, map_id, node_id, status, note, updated_at)
+    VALUES (?, ?, ?, ?, ?, ?)
+    ON CONFLICT (course_id, map_id, node_id)
+    DO UPDATE SET status = excluded.status, note = excluded.note, updated_at = excluded.updated_at
+  `).run(input.courseId, input.mapId, nodeId, nextStatus, nextNote, now);
+
+  return {
+    nodeId,
+    status: nextStatus,
+    note: nextNote,
+    updatedAt: now,
+  };
+}
+
+export function resetMindMapStates(db: DatabaseSync, courseId: string, mapId: string): number {
+  const res = db
+    .prepare('DELETE FROM mindmap_node_states WHERE course_id = ? AND map_id = ?')
+    .run(courseId, mapId);
+  return Number(res.changes);
+}
+
+export function generateMindMapFromBank(
+  db: DatabaseSync,
+  courseId: string,
+  customTitle?: string,
+): CourseMindMap {
+  const course = getCourseById(db, courseId);
+  if (!course) {
+    throw new HttpValidationError('目标课程不存在。', 404);
+  }
+  const chapters = getChapterStats(db, courseId);
+  if (chapters.length === 0) {
+    throw new HttpValidationError('当前课程暂无题目，请先导入题库后再自动生成导图。', 400);
+  }
+
+  const rows = db
+    .prepare('SELECT chapter, type, tags_json FROM questions WHERE course_id = ? AND deleted_at IS NULL')
+    .all(courseId) as Array<{ chapter: string; type: string; tags_json: string }>;
+
+  const tagsByChapter = new Map<string, Map<string, number>>();
+  for (const row of rows) {
+    const ch = row.chapter || '未分章节';
+    const tags = safeJsonParse<string[]>(row.tags_json, []);
+    let counter = tagsByChapter.get(ch);
+    if (!counter) {
+      counter = new Map<string, number>();
+      tagsByChapter.set(ch, counter);
+    }
+    for (const rawTag of tags) {
+      const t = String(rawTag || '').trim();
+      if (!t || t.length > 32) continue;
+      counter.set(t, (counter.get(t) || 0) + 1);
+    }
+  }
+
+  const TYPE_NAME: Record<string, string> = {
+    single_choice: '单选题',
+    multiple_choice: '多选题',
+    true_false: '判断题',
+    fill_blank: '填空题',
+    term_definition: '名词解释',
+    short_answer: '简答题',
+    comprehensive: '综合应用题',
+  };
+  const COLORS: Array<MindMapNode['colorKey']> = ['amber', 'emerald', 'sky', 'violet', 'rose', 'teal'];
+
+  const chapterNodes: MindMapNode[] = chapters.map((ch, idx) => {
+    const colorKey = COLORS[idx % COLORS.length];
+    const typeSummary = Object.entries(ch.byType)
+      .filter(([, cnt]) => Number(cnt) > 0)
+      .map(([type, cnt]) => `${TYPE_NAME[type] || type} ${cnt} 题`)
+      .join(' · ');
+
+    const tagCounts = Array.from(tagsByChapter.get(ch.chapter)?.entries() || [])
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 8);
+
+    const children: MindMapNode[] =
+      tagCounts.length > 0
+        ? tagCounts.map(([tag, cnt], tIdx) => ({
+            id: `gen-ch-${idx + 1}-tag-${tIdx + 1}`,
+            title: tag,
+            subtitle: `${cnt} 题关联`,
+            colorKey,
+            mappedChapters: [ch.chapter],
+            searchKeywords: [tag],
+            details: [`所属章节：${ch.chapter}`, `题库中包含「${tag}」标签的题目约 ${cnt} 道，点击右侧抽屉可直接读题或刷题。`],
+          }))
+        : Object.entries(ch.byType)
+            .filter(([, cnt]) => Number(cnt) > 0)
+            .map(([type, cnt], tIdx) => ({
+              id: `gen-ch-${idx + 1}-type-${tIdx + 1}`,
+              title: `${TYPE_NAME[type] || type}`,
+              subtitle: `${cnt} 题`,
+              colorKey,
+              mappedChapters: [ch.chapter],
+              details: [`${ch.chapter} 包含 ${cnt} 道${TYPE_NAME[type] || type}。`],
+            }));
+
+    return {
+      id: `gen-ch-${idx + 1}`,
+      title: ch.chapter,
+      subtitle: `${ch.total} 题`,
+      colorKey,
+      mappedChapters: [ch.chapter],
+      details: [`题量统计：共 ${ch.total} 题`, ...(typeSummary ? [`题型分布：${typeSummary}`] : [])],
+      children,
+    };
+  });
+
+  const title = (customTitle || '').trim() || `${course.name} · 题库章节知识框架`;
+  const root: MindMapNode = {
+    id: 'root',
+    title: course.name,
+    subtitle: `共 ${chapters.length} 章 · 题库自动生成`,
+    colorKey: 'root',
+    details: [
+      `本导图由「${course.name}」当前题库的 ${chapters.length} 个章节与高频标签自动生成。`,
+      '每个节点已自动关联对应章节题库，点击节点即可在右侧抽屉读题、即时刷题与记录笔记。',
+    ],
+    children: chapterNodes,
+  };
+
+  return createCourseMindMap(db, {
+    courseId,
+    title,
+    description: `基于「${course.name}」题库 ${chapters.length} 个章节与高频考点标签自动构建`,
+    sourceLabel: '题库自动生成',
+    root,
+  });
 }

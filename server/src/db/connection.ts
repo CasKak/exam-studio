@@ -215,6 +215,32 @@ export function createSchema(db: DatabaseSync): void {
       updated_at TEXT NOT NULL
     );
 
+    CREATE TABLE IF NOT EXISTS course_mindmaps (
+      id TEXT PRIMARY KEY,
+      course_id TEXT NOT NULL,
+      title TEXT NOT NULL,
+      description TEXT NOT NULL DEFAULT '',
+      source_label TEXT NOT NULL DEFAULT '',
+      video_url TEXT NOT NULL DEFAULT '',
+      is_builtin INTEGER NOT NULL DEFAULT 0,
+      tree_json TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE
+    );
+
+    CREATE TABLE IF NOT EXISTS mindmap_node_states (
+      course_id TEXT NOT NULL,
+      map_id TEXT NOT NULL,
+      node_id TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'unseen',
+      note TEXT NOT NULL DEFAULT '',
+      updated_at TEXT NOT NULL,
+      PRIMARY KEY (course_id, map_id, node_id),
+      FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE,
+      FOREIGN KEY (map_id) REFERENCES course_mindmaps(id) ON DELETE CASCADE
+    );
+
     CREATE INDEX IF NOT EXISTS idx_banks_course ON question_banks(course_id);
     CREATE INDEX IF NOT EXISTS idx_questions_course_type ON questions(course_id, type);
     CREATE INDEX IF NOT EXISTS idx_questions_course_chapter ON questions(course_id, chapter);
@@ -224,6 +250,8 @@ export function createSchema(db: DatabaseSync): void {
     CREATE INDEX IF NOT EXISTS idx_exam_items_session ON exam_items(session_id, order_index);
     CREATE INDEX IF NOT EXISTS idx_exam_items_question ON exam_items(question_id);
     CREATE INDEX IF NOT EXISTS idx_wrong_book_course ON wrong_book(course_id, status);
+    CREATE INDEX IF NOT EXISTS idx_mindmaps_course ON course_mindmaps(course_id);
+    CREATE INDEX IF NOT EXISTS idx_mindmap_states_map ON mindmap_node_states(course_id, map_id);
   `);
 }
 
@@ -337,6 +365,7 @@ function seedIfEmpty(db: DatabaseSync, seedDir: string, targetDiagramsDir: strin
   if (countRow.c > 0) {
     copySeedDiagrams(seedDir, targetDiagramsDir);
     syncBuiltinSeedUpdates(db, seedDir);
+    syncBuiltinMindMaps(db, seedDir);
     return 'existing';
   }
 
@@ -427,6 +456,7 @@ function seedIfEmpty(db: DatabaseSync, seedDir: string, targetDiagramsDir: strin
     `).run('se_seed_version', JSON.stringify(payload.version || '1.0.0'), now);
   });
 
+  syncBuiltinMindMaps(db, seedDir);
   return 'seeded';
 }
 
@@ -581,5 +611,108 @@ function copySeedDiagrams(seedDir: string, targetDiagramsDir: string): void {
     if (!fs.existsSync(dstPath)) {
       fs.copyFileSync(srcPath, dstPath);
     }
+  }
+}
+
+interface BuiltinMindMapSeedFile {
+  version?: string;
+  id: string;
+  courseId: string;
+  title: string;
+  description?: string;
+  sourceLabel?: string;
+  videoUrl?: string;
+  root: unknown;
+}
+
+/**
+ * Sync built-in course mind maps from seed/mindmaps/*.json without touching
+ * user-saved mastery states or notes in mindmap_node_states.
+ */
+function syncBuiltinMindMaps(db: DatabaseSync, seedDir: string): void {
+  const mindmapsDir = path.join(seedDir, 'mindmaps');
+  if (!fs.existsSync(mindmapsDir)) return;
+
+  const files = fs
+    .readdirSync(mindmapsDir)
+    .filter((f) => f.endsWith('.json'))
+    .sort();
+
+  for (const fileName of files) {
+    const filePath = path.join(mindmapsDir, fileName);
+    let payload: BuiltinMindMapSeedFile;
+    try {
+      payload = JSON.parse(fs.readFileSync(filePath, 'utf-8')) as BuiltinMindMapSeedFile;
+    } catch {
+      continue;
+    }
+    if (!payload?.id || !payload?.courseId || !payload?.title || !payload?.root) continue;
+
+    const courseExists = db
+      .prepare('SELECT id FROM courses WHERE id = ?')
+      .get(payload.courseId) as { id: string } | undefined;
+    if (!courseExists) continue;
+
+    const settingKey = `mindmap_seed_ver_${payload.id}`;
+    const targetVersion = String(payload.version || '1.0.0');
+    const verRow = db
+      .prepare('SELECT value_json FROM app_settings WHERE key = ?')
+      .get(settingKey) as { value_json: string } | undefined;
+    let currentVersion = '';
+    if (verRow) {
+      try {
+        currentVersion = String(JSON.parse(verRow.value_json) || '');
+      } catch {
+        currentVersion = '';
+      }
+    }
+
+    const existingMap = db
+      .prepare('SELECT id FROM course_mindmaps WHERE id = ?')
+      .get(payload.id) as { id: string } | undefined;
+
+    if (existingMap && currentVersion === targetVersion) {
+      continue;
+    }
+
+    const now = new Date().toISOString();
+    runInTransaction(db, () => {
+      if (existingMap) {
+        db.prepare(`
+          UPDATE course_mindmaps
+          SET title = ?, description = ?, source_label = ?, video_url = ?, tree_json = ?, updated_at = ?
+          WHERE id = ? AND is_builtin = 1
+        `).run(
+          payload.title,
+          payload.description || '',
+          payload.sourceLabel || '',
+          payload.videoUrl || '',
+          JSON.stringify(payload.root),
+          now,
+          payload.id,
+        );
+      } else {
+        db.prepare(`
+          INSERT INTO course_mindmaps (
+            id, course_id, title, description, source_label, video_url, is_builtin, tree_json, created_at, updated_at
+          ) VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?, ?)
+        `).run(
+          payload.id,
+          payload.courseId,
+          payload.title,
+          payload.description || '',
+          payload.sourceLabel || '',
+          payload.videoUrl || '',
+          JSON.stringify(payload.root),
+          now,
+          now,
+        );
+      }
+
+      db.prepare(`
+        INSERT OR REPLACE INTO app_settings (key, value_json, updated_at)
+        VALUES (?, ?, ?)
+      `).run(settingKey, JSON.stringify(targetVersion), now);
+    });
   }
 }

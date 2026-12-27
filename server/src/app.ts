@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { initDatabase, type DatabaseContext } from './db/connection';
 import { HttpValidationError } from './engines/validator';
 import { createCoursesRouter } from './routes/courses';
+import { createMindMapsRouter } from './routes/mindmaps';
 import { createQuestionsRouter } from './routes/questions';
 import { createImportRouter } from './routes/import';
 import { createSessionsRouter } from './routes/sessions';
@@ -147,6 +148,7 @@ export function createApp(options?: CreateAppOptions): AppBundle {
     });
   });
 
+  app.use('/api/courses/:courseId/mindmaps', createMindMapsRouter(ctx));
   app.use('/api/courses', createCoursesRouter(ctx));
   app.use('/api/questions', createQuestionsRouter(ctx));
   app.use('/api/import', createImportRouter(ctx));

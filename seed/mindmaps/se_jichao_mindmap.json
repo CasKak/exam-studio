@@ -1,0 +1,1388 @@
+{
+  "version": "1.1.0",
+  "id": "map-se-jichao",
+  "courseId": "course-se-2026",
+  "title": "软件工程 · 继超期末速成全景思维导图",
+  "description": "完整还原《继超jichao_软件工程2.pdf》6大章节、全部考点公式与经典案例，并关联 B 站 45 分钟速成精讲（BV17aPieaETx）时间戳及 ExamStudio 16 章题库。",
+  "sourceLabel": "继超jichao_软件工程2.pdf · B站 BV17aPieaETx",
+  "videoUrl": "https://www.bilibili.com/video/BV17aPieaETx/",
+  "root": {
+    "id": "root",
+    "title": "软件工程",
+    "subtitle": "六大核心板块 · 期末速成全景图",
+    "colorKey": "root",
+    "videoTimestamp": 0,
+    "details": [
+      "依据《继超jichao_软件工程2.pdf》高保真还原，涵盖：软件工程概述、可行性研究与计划、软件需求分析、软件设计、软件测试与维护、软件项目管理。",
+      "点击任意节点可在右侧查看完整考点、口诀、B 站视频精准时间戳，并一键联动 ExamStudio 16 章题库刷题与查错题。"
+    ],
+    "children": [
+      {
+        "id": "ch1",
+        "title": "一、软件与软件工程",
+        "subtitle": "概念 · 危机 · 生命周期 · 过程模型",
+        "colorKey": "amber",
+        "videoTimestamp": 0,
+        "mappedChapters": [
+          "第 1 章 从程序到软件",
+          "第 2 章 软件工程概述",
+          "第 3 章 软件过程模型和开发方法"
+        ],
+        "searchKeywords": [
+          "软件工程",
+          "软件危机",
+          "瀑布模型",
+          "生命周期"
+        ],
+        "children": [
+          {
+            "id": "ch1-concept",
+            "title": "软件的概念",
+            "mappedChapters": [
+              "第 1 章 从程序到软件"
+            ],
+            "searchKeywords": [
+              "程序",
+              "数据",
+              "文档"
+            ],
+            "details": [
+              "软件 = 程序 + 数据 + 文档"
+            ],
+            "keyPoints": [
+              "必考填空/选择：软件不仅包含程序，还包含运行所需的数据与相关文档。"
+            ]
+          },
+          {
+            "id": "ch1-classify",
+            "title": "软件的分类",
+            "subtitle": "按功能划分",
+            "mappedChapters": [
+              "第 1 章 从程序到软件"
+            ],
+            "searchKeywords": [
+              "系统软件",
+              "支撑软件",
+              "应用软件"
+            ],
+            "children": [
+              {
+                "id": "ch1-classify-sys",
+                "title": "系统软件",
+                "details": [
+                  "如操作系统、编译程序、数据库管理系统等"
+                ]
+              },
+              {
+                "id": "ch1-classify-sup",
+                "title": "支撑软件",
+                "details": [
+                  "支援软件开发与维护的工具软件（如 CASE 工具、测试工具）"
+                ]
+              },
+              {
+                "id": "ch1-classify-app",
+                "title": "应用软件",
+                "details": [
+                  "面向特定领域业务需求的软件（如教务系统、图书管理系统）"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ch1-feature",
+            "title": "软件的特点",
+            "mappedChapters": [
+              "第 1 章 从程序到软件"
+            ],
+            "searchKeywords": [
+              "软件特点"
+            ],
+            "details": [
+              "抽象、复杂、系统（研发成本高、无物理磨损但会退化）"
+            ]
+          },
+          {
+            "id": "ch1-crisis",
+            "title": "软件危机",
+            "mappedChapters": [
+              "第 2 章 软件工程概述"
+            ],
+            "searchKeywords": [
+              "软件危机"
+            ],
+            "details": [
+              "软件在研发、运行、维护和管理中出现的一系列严重问题的现象。",
+              "软件危机导致了软件工程的产生。"
+            ],
+            "keyPoints": [
+              "因果考点：软件危机 → 催生软件工程。"
+            ]
+          },
+          {
+            "id": "ch1-se",
+            "title": "软件工程",
+            "mappedChapters": [
+              "第 2 章 软件工程概述"
+            ],
+            "searchKeywords": [
+              "软件工程"
+            ],
+            "details": [
+              "软件工程 = 工程原理 + 技术方法 + 管理技术",
+              "目的：高效、高质量、低成本地研发软件产品。"
+            ]
+          },
+          {
+            "id": "ch1-lifecycle",
+            "title": "软件生命周期",
+            "mappedChapters": [
+              "第 2 章 软件工程概述",
+              "第 3 章 软件过程模型和开发方法"
+            ],
+            "searchKeywords": [
+              "生命周期"
+            ],
+            "details": [
+              "从软件构思开始研发到最终停止使用的整个过程。"
+            ]
+          },
+          {
+            "id": "ch1-model",
+            "title": "软件过程模型",
+            "subtitle": "完成软件任务序列的框架",
+            "videoTimestamp": 45,
+            "mappedChapters": [
+              "第 3 章 软件过程模型和开发方法"
+            ],
+            "searchKeywords": [
+              "瀑布模型",
+              "过程模型"
+            ],
+            "details": [
+              "获得软件所需要完成的一系列任务的框架。"
+            ],
+            "children": [
+              {
+                "id": "ch1-waterfall",
+                "title": "瀑布模型",
+                "mappedChapters": [
+                  "第 3 章 软件过程模型和开发方法"
+                ],
+                "searchKeywords": [
+                  "瀑布模型"
+                ],
+                "keyPoints": [
+                  "核心缺点：不灵活、难调整（需求必须在早期冻结）。"
+                ],
+                "children": [
+                  {
+                    "id": "ch1-wf-plan",
+                    "title": "计划时期（定义时期）",
+                    "details": [
+                      "问题定义",
+                      "可行性分析",
+                      "需求分析"
+                    ]
+                  },
+                  {
+                    "id": "ch1-wf-dev",
+                    "title": "开发时期",
+                    "details": [
+                      "概要设计",
+                      "详细设计",
+                      "软件实现",
+                      "软件测试"
+                    ]
+                  },
+                  {
+                    "id": "ch1-wf-run",
+                    "title": "运行时期",
+                    "details": [
+                      "运行维护"
+                    ]
+                  },
+                  {
+                    "id": "ch1-wf-cons",
+                    "title": "主要缺点",
+                    "details": [
+                      "不灵活、难调整，早期需求错误往往到后期测试才暴露。"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ch1-methodology",
+            "title": "软件工程方法学",
+            "subtitle": "三要素",
+            "mappedChapters": [
+              "第 2 章 软件工程概述",
+              "第 3 章 软件过程模型和开发方法"
+            ],
+            "searchKeywords": [
+              "方法学",
+              "三要素"
+            ],
+            "details": [
+              "关于软件开发的系统方法，包含三要素：方法、工具、过程。"
+            ],
+            "keyPoints": [
+              "高频简答/填空：软件工程方法学三要素 = 方法 + 工具 + 过程。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch2",
+        "title": "二、可行性研究与计划",
+        "subtitle": "可行性分析 · 系统流程图 · 组件图",
+        "colorKey": "emerald",
+        "videoTimestamp": 130,
+        "mappedChapters": [
+          "第 3 章 软件过程模型和开发方法",
+          "第 4 章 软件需求工程基础",
+          "第 16 章 软件项目管理"
+        ],
+        "searchKeywords": [
+          "可行性",
+          "系统流程图",
+          "组件图"
+        ],
+        "children": [
+          {
+            "id": "ch2-feasibility",
+            "title": "可行性分析",
+            "videoTimestamp": 130,
+            "mappedChapters": [
+              "第 4 章 软件需求工程基础",
+              "第 16 章 软件项目管理"
+            ],
+            "searchKeywords": [
+              "可行性"
+            ],
+            "details": [
+              "从技术、经济（投资/效益分析）、社会等方面分析研发软件的可行性。",
+              "确定软件特点、规模、范围和目标，明确约束和限制。",
+              "核心回答：“是否能够开发、是否值得去开发？”"
+            ],
+            "keyPoints": [
+              "常考维度：技术可行性、经济可行性（成本效益）、操作/社会可行性。"
+            ]
+          },
+          {
+            "id": "ch2-sysflow",
+            "title": "系统流程图",
+            "subtitle": "描述系统的物理模型",
+            "videoTimestamp": 165,
+            "mappedChapters": [
+              "第 4 章 软件需求工程基础",
+              "第 6 章 分析软件需求"
+            ],
+            "searchKeywords": [
+              "系统流程图",
+              "物理模型"
+            ],
+            "details": [
+              "描述系统的物理模型，是分析系统结构的依据。"
+            ],
+            "children": [
+              {
+                "id": "ch2-sysflow-concept",
+                "title": "概念与性质",
+                "details": [
+                  "用图形符号，以黑盒子的形式描绘组成系统的每个部件（程序、文档、数据库等），便于全面了解系统各业务处理过程，是进一步分析业务流程及其合理性的依据。"
+                ]
+              },
+              {
+                "id": "ch2-sysflow-sym",
+                "title": "主要符号",
+                "details": [
+                  "平行四边形 / 单据框：表示输入或输出的清单、计划、单据、报表等，框内标明名称。",
+                  "椭圆形：表示单位或个人，框内写明单位或个人职务名称。",
+                  "圆柱形 / 账簿符号：表示账簿、台账、文档、资料、报表归集等大量存储信息。",
+                  "矩形框：表示业务处理，框内写明处理名称。",
+                  "带箭头直线（→）：流向线，表示信息或处理的流向。"
+                ]
+              },
+              {
+                "id": "ch2-sysflow-ex1",
+                "title": "例题 1：成绩单登记",
+                "details": [
+                  "题目：教师将成绩单送到教学运行科，登记到成绩簿。",
+                  "答案流向：教师(椭圆) → 成绩单(单据框) → 运行科(椭圆) → 登记(矩形) → 成绩簿(账簿/圆柱框)。",
+                  "解析：个人/单位用椭圆，单据用波浪/单据框，处理用矩形，账簿用存储/文档符号。"
+                ],
+                "diagrams": [
+                  {
+                    "id": "diag-sysflow-ex1",
+                    "title": "系统流程图例题 1 答案：教师成绩单登记",
+                    "caption": "个人/单位用椭圆，单据用波浪底框，处理用矩形，账簿用圆柱存储符",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 118\" width=\"100%\" style=\"max-width:560px;height:auto;display:block;font-family:'PingFang SC','Microsoft YaHei',sans-serif;\"><defs>\n  <marker id=\"mmd1-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n  </marker>\n  <marker id=\"mmd1-arr-teal\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0F766E\"/>\n  </marker>\n  <marker id=\"mmd1-arr-red\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#DC2626\"/>\n  </marker>\n  <marker id=\"mmd1-tri-open\" viewBox=\"0 0 12 12\" refX=\"11\" refY=\"6\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto\">\n    <path d=\"M 1 1 L 11 6 L 1 11 z\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  </marker>\n  <marker id=\"mmd1-open-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\">\n    <path d=\"M 1 1 L 9 5 L 1 9\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  </marker>\n</defs><rect x=\"0\" y=\"0\" width=\"560\" height=\"118\" rx=\"8\" fill=\"#FFFFFF\"/>\n        <ellipse cx=\"52\" cy=\"56\" rx=\"36\" ry=\"22\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.8\"/>\n        <text x=\"52\" y=\"61\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#064E3B\">教师</text>\n        <line x1=\"88\" y1=\"56\" x2=\"122\" y2=\"56\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#mmd1-arr)\"/>\n        <path d=\"M126,34 L206,34 L206,72 Q186,84 166,74 Q146,64 126,76 Z\" fill=\"#FFFBEB\" stroke=\"#D97706\" stroke-width=\"1.8\"/>\n        <text x=\"166\" y=\"57\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#78350F\">成绩单</text>\n        <line x1=\"206\" y1=\"56\" x2=\"240\" y2=\"56\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#mmd1-arr)\"/>\n        <ellipse cx=\"284\" cy=\"56\" rx=\"40\" ry=\"22\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.8\"/>\n        <text x=\"284\" y=\"61\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#064E3B\">运行科</text>\n        <line x1=\"324\" y1=\"56\" x2=\"356\" y2=\"56\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#mmd1-arr)\"/>\n        <rect x=\"360\" y=\"36\" width=\"70\" height=\"40\" rx=\"4\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.8\"/>\n        <text x=\"395\" y=\"61\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1E3A8A\">登记</text>\n        <line x1=\"430\" y1=\"56\" x2=\"462\" y2=\"56\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#mmd1-arr)\"/>\n        <path d=\"M466,38 C466,30 538,30 538,38 L538,76 C538,84 466,84 466,76 Z\" fill=\"#F5F3FF\" stroke=\"#7C3AED\" stroke-width=\"1.8\"/>\n        <ellipse cx=\"502\" cy=\"38\" rx=\"36\" ry=\"7\" fill=\"#EDE9FE\" stroke=\"#7C3AED\" stroke-width=\"1.5\"/>\n        <text x=\"502\" y=\"64\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#4C1D95\">成绩簿</text>\n        <text x=\"52\" y=\"102\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#64748B\">个人(椭圆)</text>\n        <text x=\"166\" y=\"102\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#64748B\">单据(波浪框)</text>\n        <text x=\"284\" y=\"102\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#64748B\">单位(椭圆)</text>\n        <text x=\"395\" y=\"102\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#64748B\">处理(矩形)</text>\n        <text x=\"502\" y=\"102\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#64748B\">账簿(圆柱)</text>\n        </svg>"
+                  }
+                ]
+              },
+              {
+                "id": "ch2-sysflow-ex2",
+                "title": "例题 2：学生成绩管理流程",
+                "details": [
+                  "题目：教师送成绩单到运行科，登记到成绩簿；运行科根据成绩簿确定重修名单和留级/提醒名单给各院系，同时进行成绩统计送给教务处长。",
+                  "答案主线：教师 → 成绩单 → 运行科 → 登记 → 成绩簿，再分出 3 条处理分支：",
+                  "① 成绩簿 → 重修处理 → 重修名单 → 各院系",
+                  "② 成绩簿 → 留级/提醒处理 → 留级/提醒名单 → 各院系",
+                  "③ 成绩簿 → 成绩统计 → 成绩统计表 → 教务处长"
+                ],
+                "keyPoints": [
+                  "画图提醒：注意不要漏掉中间的“处理过程”矩形框！"
+                ],
+                "diagrams": [
+                  {
+                    "id": "diag-sysflow-ex2",
+                    "title": "系统流程图例题 2 答案：学生成绩管理完整流程",
+                    "caption": "注意从“成绩簿”分出三条处理分支，不能漏掉中间的矩形处理过程",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 210\" width=\"100%\" style=\"max-width:680px;height:auto;display:block;font-family:'PingFang SC','Microsoft YaHei',sans-serif;\"><defs>\n  <marker id=\"mmd2-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n  </marker>\n  <marker id=\"mmd2-arr-teal\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0F766E\"/>\n  </marker>\n  <marker id=\"mmd2-arr-red\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#DC2626\"/>\n  </marker>\n  <marker id=\"mmd2-tri-open\" viewBox=\"0 0 12 12\" refX=\"11\" refY=\"6\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto\">\n    <path d=\"M 1 1 L 11 6 L 1 11 z\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  </marker>\n  <marker id=\"mmd2-open-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\">\n    <path d=\"M 1 1 L 9 5 L 1 9\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  </marker>\n</defs><rect x=\"0\" y=\"0\" width=\"680\" height=\"210\" rx=\"8\" fill=\"#FFFFFF\"/>\n        <ellipse cx=\"42\" cy=\"105\" rx=\"30\" ry=\"19\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.6\"/>\n        <text x=\"42\" y=\"110\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#064E3B\">教师</text>\n        <line x1=\"72\" y1=\"105\" x2=\"96\" y2=\"105\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#mmd2-arr)\"/>\n        <path d=\"M100,88 L162,88 L162,118 Q146,127 131,119 Q116,112 100,121 Z\" fill=\"#FFFBEB\" stroke=\"#D97706\" stroke-width=\"1.6\"/>\n        <text x=\"131\" y=\"107\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#78350F\">成绩单</text>\n        <line x1=\"162\" y1=\"105\" x2=\"184\" y2=\"105\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#mmd2-arr)\"/>\n        <ellipse cx=\"220\" cy=\"105\" rx=\"32\" ry=\"19\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.6\"/>\n        <text x=\"220\" y=\"110\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#064E3B\">运行科</text>\n        <line x1=\"252\" y1=\"105\" x2=\"274\" y2=\"105\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#mmd2-arr)\"/>\n        <rect x=\"278\" y=\"88\" width=\"52\" height=\"34\" rx=\"4\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.6\"/>\n        <text x=\"304\" y=\"110\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1E3A8A\">登记</text>\n        <line x1=\"330\" y1=\"105\" x2=\"352\" y2=\"105\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#mmd2-arr)\"/>\n        <path d=\"M356,88 C356,81 416,81 416,88 L416,120 C416,127 356,127 356,120 Z\" fill=\"#F5F3FF\" stroke=\"#7C3AED\" stroke-width=\"1.6\"/>\n        <ellipse cx=\"386\" cy=\"88\" rx=\"30\" ry=\"6\" fill=\"#EDE9FE\" stroke=\"#7C3AED\" stroke-width=\"1.3\"/>\n        <text x=\"386\" y=\"111\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#4C1D95\">成绩簿</text>\n\n        <!-- 3 branches -->\n        <path d=\"M416,105 L432,105 L432,38 L452,38\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#mmd2-arr)\"/>\n        <line x1=\"416\" y1=\"105\" x2=\"452\" y2=\"105\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#mmd2-arr)\"/>\n        <path d=\"M416,105 L432,105 L432,172 L452,172\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#mmd2-arr)\"/>\n\n        <!-- Branch 1 -->\n        <rect x=\"456\" y=\"21\" width=\"66\" height=\"34\" rx=\"4\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.6\"/>\n        <text x=\"489\" y=\"42\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1E3A8A\">重修处理</text>\n        <line x1=\"522\" y1=\"38\" x2=\"542\" y2=\"38\" stroke=\"#334155\" stroke-width=\"1.4\" marker-end=\"url(#mmd2-arr)\"/>\n        <path d=\"M546,22 L606,22 L606,50 Q591,58 576,51 Q561,44 546,53 Z\" fill=\"#FFFBEB\" stroke=\"#D97706\" stroke-width=\"1.5\"/>\n        <text x=\"576\" y=\"41\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#78350F\">重修名单</text>\n        <line x1=\"606\" y1=\"38\" x2=\"622\" y2=\"38\" stroke=\"#334155\" stroke-width=\"1.4\" marker-end=\"url(#mmd2-arr)\"/>\n        <ellipse cx=\"648\" cy=\"38\" rx=\"25\" ry=\"17\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.5\"/>\n        <text x=\"648\" y=\"42\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#064E3B\">各院系</text>\n\n        <!-- Branch 2 -->\n        <rect x=\"456\" y=\"88\" width=\"66\" height=\"34\" rx=\"4\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.6\"/>\n        <text x=\"489\" y=\"109\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1E3A8A\">留级处理</text>\n        <line x1=\"522\" y1=\"105\" x2=\"542\" y2=\"105\" stroke=\"#334155\" stroke-width=\"1.4\" marker-end=\"url(#mmd2-arr)\"/>\n        <path d=\"M546,89 L606,89 L606,117 Q591,125 576,118 Q561,111 546,120 Z\" fill=\"#FFFBEB\" stroke=\"#D97706\" stroke-width=\"1.5\"/>\n        <text x=\"576\" y=\"108\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#78350F\">留级名单</text>\n        <line x1=\"606\" y1=\"105\" x2=\"622\" y2=\"105\" stroke=\"#334155\" stroke-width=\"1.4\" marker-end=\"url(#mmd2-arr)\"/>\n        <ellipse cx=\"648\" cy=\"105\" rx=\"25\" ry=\"17\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.5\"/>\n        <text x=\"648\" y=\"109\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#064E3B\">各院系</text>\n\n        <!-- Branch 3 -->\n        <rect x=\"456\" y=\"155\" width=\"66\" height=\"34\" rx=\"4\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.6\"/>\n        <text x=\"489\" y=\"176\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1E3A8A\">成绩统计</text>\n        <line x1=\"522\" y1=\"172\" x2=\"542\" y2=\"172\" stroke=\"#334155\" stroke-width=\"1.4\" marker-end=\"url(#mmd2-arr)\"/>\n        <path d=\"M546,156 L606,156 L606,184 Q591,192 576,185 Q561,178 546,187 Z\" fill=\"#FFFBEB\" stroke=\"#D97706\" stroke-width=\"1.5\"/>\n        <text x=\"576\" y=\"175\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#78350F\">成绩统计表</text>\n        <line x1=\"606\" y1=\"172\" x2=\"622\" y2=\"172\" stroke=\"#334155\" stroke-width=\"1.4\" marker-end=\"url(#mmd2-arr)\"/>\n        <ellipse cx=\"648\" cy=\"172\" rx=\"25\" ry=\"17\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.5\"/>\n        <text x=\"648\" y=\"176\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#064E3B\">处长</text>\n        </svg>"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ch2-component",
+            "title": "组件图（构件图）",
+            "subtitle": "UML 物理代码模块视图",
+            "videoTimestamp": 215,
+            "mappedChapters": [
+              "第 8 章 软件体系结构设计"
+            ],
+            "searchKeywords": [
+              "组件图",
+              "构件图"
+            ],
+            "details": [
+              "UML 中描述组成系统的各个组件、组件提供的接口与需求的接口、端口以及它们之间关系的图。",
+              "隐藏内部实现细节，仅通过接口公开操作和属性。",
+              "组成部分：组件、接口、它们之间的关系。"
+            ],
+            "children": [
+              {
+                "id": "ch2-comp-sym",
+                "title": "符号与关系",
+                "details": [
+                  "组件：代表可执行的物理代码模块（带组件图标的矩形框）。",
+                  "接口：对外提供的可见操作和属性（提供接口为圆圈棒棒糖，需求接口为半圆弧插座）。",
+                  "依赖：带箭头虚线（---->），表示组件与组件之间的依赖关系。",
+                  "示例：<<组件>> BorrowBook —(需求/提供接口)— <<组件>> Book；或 BorrowBook ----> book。"
+                ],
+                "diagrams": [
+                  {
+                    "id": "diag-component-iface",
+                    "title": "UML 组件图：需求接口 / 提供接口与依赖关系示例",
+                    "caption": "上：UML 2.0 棒棒糖(提供接口)+半圆弧(需求接口)；下：UML 1.x 虚线依赖关系",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 155\" width=\"100%\" style=\"max-width:520px;height:auto;display:block;font-family:'PingFang SC','Microsoft YaHei',sans-serif;\"><defs>\n  <marker id=\"mmd3-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n  </marker>\n  <marker id=\"mmd3-arr-teal\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0F766E\"/>\n  </marker>\n  <marker id=\"mmd3-arr-red\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#DC2626\"/>\n  </marker>\n  <marker id=\"mmd3-tri-open\" viewBox=\"0 0 12 12\" refX=\"11\" refY=\"6\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto\">\n    <path d=\"M 1 1 L 11 6 L 1 11 z\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  </marker>\n  <marker id=\"mmd3-open-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\">\n    <path d=\"M 1 1 L 9 5 L 1 9\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  </marker>\n</defs><rect x=\"0\" y=\"0\" width=\"520\" height=\"155\" rx=\"8\" fill=\"#FFFFFF\"/>\n        <!-- UML 2.0 -->\n        <rect x=\"24\" y=\"18\" width=\"142\" height=\"54\" rx=\"5\" fill=\"#F0FDFA\" stroke=\"#0D9488\" stroke-width=\"1.8\"/>\n        <rect x=\"144\" y=\"25\" width=\"14\" height=\"14\" fill=\"#CCFBF1\" stroke=\"#0D9488\" stroke-width=\"1.2\"/>\n        <rect x=\"140\" y=\"28\" width=\"6\" height=\"3\" fill=\"#0D9488\"/><rect x=\"140\" y=\"33\" width=\"6\" height=\"3\" fill=\"#0D9488\"/>\n        <text x=\"88\" y=\"40\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#0F766E\">&lt;&lt;组件&gt;&gt;</text>\n        <text x=\"88\" y=\"59\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#134E4A\">BorrowBook</text>\n\n        <line x1=\"166\" y1=\"45\" x2=\"246\" y2=\"45\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n        <path d=\"M258,34 A11,11 0 0,0 258,56\" fill=\"none\" stroke=\"#0D9488\" stroke-width=\"2.2\"/>\n        <circle cx=\"261\" cy=\"45\" r=\"7\" fill=\"#FFFFFF\" stroke=\"#0D9488\" stroke-width=\"2.2\"/>\n        <line x1=\"268\" y1=\"45\" x2=\"354\" y2=\"45\" stroke=\"#334155\" stroke-width=\"1.8\"/>\n        <text x=\"215\" y=\"34\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">需求接口</text>\n        <text x=\"305\" y=\"34\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">提供接口</text>\n\n        <rect x=\"354\" y=\"18\" width=\"142\" height=\"54\" rx=\"5\" fill=\"#F0FDFA\" stroke=\"#0D9488\" stroke-width=\"1.8\"/>\n        <rect x=\"474\" y=\"25\" width=\"14\" height=\"14\" fill=\"#CCFBF1\" stroke=\"#0D9488\" stroke-width=\"1.2\"/>\n        <rect x=\"470\" y=\"28\" width=\"6\" height=\"3\" fill=\"#0D9488\"/><rect x=\"470\" y=\"33\" width=\"6\" height=\"3\" fill=\"#0D9488\"/>\n        <text x=\"418\" y=\"40\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#0F766E\">&lt;&lt;组件&gt;&gt;</text>\n        <text x=\"418\" y=\"59\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#134E4A\">Book</text>\n\n        <!-- UML 1.x Dependency -->\n        <rect x=\"78\" y=\"96\" width=\"120\" height=\"40\" rx=\"4\" fill=\"#FEF9C3\" stroke=\"#CA8A04\" stroke-width=\"1.6\"/>\n        <rect x=\"70\" y=\"103\" width=\"14\" height=\"8\" fill=\"#FEF9C3\" stroke=\"#CA8A04\" stroke-width=\"1.3\"/>\n        <rect x=\"70\" y=\"118\" width=\"14\" height=\"8\" fill=\"#FEF9C3\" stroke=\"#CA8A04\" stroke-width=\"1.3\"/>\n        <text x=\"142\" y=\"121\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#713F12\">BorrowBook</text>\n\n        <line x1=\"198\" y1=\"116\" x2=\"320\" y2=\"116\" stroke=\"#334155\" stroke-width=\"1.7\" stroke-dasharray=\"6,4\" marker-end=\"url(#mmd3-open-arr)\"/>\n        <text x=\"260\" y=\"108\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">依赖 &lt;&lt;use&gt;&gt;</text>\n\n        <rect x=\"326\" y=\"96\" width=\"120\" height=\"40\" rx=\"4\" fill=\"#FEF9C3\" stroke=\"#CA8A04\" stroke-width=\"1.6\"/>\n        <rect x=\"318\" y=\"103\" width=\"14\" height=\"8\" fill=\"#FEF9C3\" stroke=\"#CA8A04\" stroke-width=\"1.3\"/>\n        <rect x=\"318\" y=\"118\" width=\"14\" height=\"8\" fill=\"#FEF9C3\" stroke=\"#CA8A04\" stroke-width=\"1.3\"/>\n        <text x=\"390\" y=\"121\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#713F12\">Book</text>\n        </svg>"
+                  }
+                ]
+              },
+              {
+                "id": "ch2-comp-case",
+                "title": "应用案例：图书管理系统组件图",
+                "details": [
+                  "典型组件划分：界面层（ReaderUI、LibrarianUI）、设备驱动（CardReader、BarScanner）、核心业务（BookManage、Book、Reader、BorrowRecord、FineRecord）、持久化层（SQLPersistence、RecordDB）。"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch3",
+        "title": "三、软件需求分析",
+        "subtitle": "必须做什么？结构化分析 & 面向对象分析",
+        "colorKey": "sky",
+        "videoTimestamp": 264,
+        "mappedChapters": [
+          "第 4 章 软件需求工程基础",
+          "第 5 章 获取软件需求",
+          "第 6 章 分析软件需求"
+        ],
+        "searchKeywords": [
+          "需求分析",
+          "数据流图",
+          "DFD",
+          "E-R图",
+          "状态转换图",
+          "用例图"
+        ],
+        "details": [
+          "核心问题：系统“必须做什么”（指标/要求）、实现什么功能？",
+          "主要产出：软件需求规格说明书（SRS）、用户使用手册、初步测试计划。"
+        ],
+        "children": [
+          {
+            "id": "ch3-task1",
+            "title": "任务 1：确定具体要求",
+            "mappedChapters": [
+              "第 4 章 软件需求工程基础",
+              "第 5 章 获取软件需求"
+            ],
+            "searchKeywords": [
+              "功能需求",
+              "非功能需求",
+              "性能需求"
+            ],
+            "details": [
+              "包括功能需求、非功能需求、常规/系统需求。",
+              "功能需求：常用功能结构图、用例图表达。",
+              "性能需求：如各种情况下系统响应时间、吞吐量等要求。",
+              "接口约束 & 系统支持、运行环境与维护需求。"
+            ]
+          },
+          {
+            "id": "ch3-sa",
+            "title": "任务 2A：结构化分析（SA）",
+            "subtitle": "三大逻辑模型：功能 / 数据 / 行为",
+            "videoTimestamp": 280,
+            "mappedChapters": [
+              "第 6 章 分析软件需求"
+            ],
+            "searchKeywords": [
+              "结构化分析",
+              "DFD",
+              "数据字典",
+              "E-R图",
+              "状态转换图"
+            ],
+            "details": [
+              "核心思想：自顶向下、逐步求精。",
+              "基本原则：抽象与分解。",
+              "特点：简单直观实用，但不适合规模庞大的复杂项目。"
+            ],
+            "children": [
+              {
+                "id": "ch3-sa-dfd",
+                "title": "功能模型：数据流程图（DFD）",
+                "videoTimestamp": 300,
+                "mappedChapters": [
+                  "第 6 章 分析软件需求"
+                ],
+                "searchKeywords": [
+                  "数据流图",
+                  "DFD"
+                ],
+                "details": [
+                  "设计思想：自顶向下，逐层分解，先整体后局部；子图与父图必须保持输入输出一致（平衡原则）。",
+                  "顶层图：只表示系统与外部实体之间的输入来源和输出去向，不关心系统内部细节。",
+                  "一级细化图：将顶层图分解为主要功能模块（加工），展示模块间数据流与数据存储。",
+                  "二级细化图：对一级图中的复杂加工（如 P2）进一步细分为 P2.1、P2.2 等，展示内部处理逻辑。"
+                ],
+                "keyPoints": [
+                  "四大图形符号：矩形(外部实体) · 圆角矩形/圆(加工/处理 P) · 右开口矩形(数据存储 D) · 箭头(数据流 F)。",
+                  "大题易错点：数据流必须经过加工，不能在外部实体与数据存储之间直连；父子图保持数据流守恒。"
+                ],
+                "children": [
+                  {
+                    "id": "ch3-sa-dfd-case",
+                    "title": "案例：学生成绩管理系统 0/1/2 级 DFD",
+                    "details": [
+                      "顶层图：教师 —(成绩单 F1)→ [P 成绩管理] → 重修通知 F5(各院系) / 留级通知 F6(各院系) / 成绩统计表 F7(教务处长)（留空 F2~F4 编号便于扩展）。",
+                      "一级细化（对应系统流程图 4 个处理）：F1 → P1 成绩输入 → F2 → D1 成绩簿 → 分支到 P2 重修处理(F5)、P3 留级处理(F6)、P4 成绩统计(F7)。",
+                      "二级细化：P2 → D1 → P2.1 确定重修名单 → D2 重修名单 → P2.2 打印重修通知 → F5（P3 留级、P4 统计同理分解）。"
+                    ],
+                    "diagrams": [
+                      {
+                        "id": "diag-dfd-levels",
+                        "title": "数据流程图（DFD）案例：学生成绩管理系统 0 / 1 / 2 级细化",
+                        "caption": "严格遵守父子图数据流平衡原则：外部实体(矩形)、加工(圆角双栏)、数据存储(开口矩形)、数据流(箭头)",
+                        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 360\" width=\"100%\" style=\"max-width:680px;height:auto;display:block;font-family:'PingFang SC','Microsoft YaHei',sans-serif;\"><defs>\n  <marker id=\"mmd4-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n  </marker>\n  <marker id=\"mmd4-arr-teal\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0F766E\"/>\n  </marker>\n  <marker id=\"mmd4-arr-red\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#DC2626\"/>\n  </marker>\n  <marker id=\"mmd4-tri-open\" viewBox=\"0 0 12 12\" refX=\"11\" refY=\"6\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto\">\n    <path d=\"M 1 1 L 11 6 L 1 11 z\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  </marker>\n  <marker id=\"mmd4-open-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\">\n    <path d=\"M 1 1 L 9 5 L 1 9\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  </marker>\n</defs><rect x=\"0\" y=\"0\" width=\"680\" height=\"360\" rx=\"8\" fill=\"#FFFFFF\"/>\n        <!-- Level 0 -->\n        <text x=\"18\" y=\"24\" font-size=\"12.5\" font-weight=\"800\" fill=\"#0369A1\">① 顶层 DFD（0级：只画系统与外部实体的输入输出）</text>\n        <rect x=\"24\" y=\"42\" width=\"76\" height=\"36\" fill=\"#F8FAFC\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n        <text x=\"62\" y=\"65\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0F172A\">教师</text>\n        <line x1=\"100\" y1=\"60\" x2=\"188\" y2=\"60\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#mmd4-arr)\"/>\n        <text x=\"144\" y=\"52\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0F766E\">成绩单 F1</text>\n\n        <rect x=\"192\" y=\"34\" width=\"118\" height=\"52\" rx=\"10\" fill=\"#E0F2FE\" stroke=\"#0284C7\" stroke-width=\"1.8\"/>\n        <line x1=\"192\" y1=\"53\" x2=\"310\" y2=\"53\" stroke=\"#0284C7\" stroke-width=\"1.2\"/>\n        <text x=\"251\" y=\"48\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0369A1\">P</text>\n        <text x=\"251\" y=\"74\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0C4A6E\">成绩管理</text>\n\n        <path d=\"M310,48 L474,40\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.4\" marker-end=\"url(#mmd4-arr)\"/>\n        <text x=\"392\" y=\"38\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#0F766E\">重修通知 F5</text>\n        <path d=\"M310,60 L474,60\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.4\" marker-end=\"url(#mmd4-arr)\"/>\n        <text x=\"392\" y=\"57\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#0F766E\">留级通知 F6</text>\n        <path d=\"M310,72 L474,84\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.4\" marker-end=\"url(#mmd4-arr)\"/>\n        <text x=\"392\" y=\"88\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#0F766E\">成绩统计表 F7</text>\n\n        <rect x=\"478\" y=\"28\" width=\"90\" height=\"40\" fill=\"#F8FAFC\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n        <text x=\"523\" y=\"52\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0F172A\">各院系</text>\n        <rect x=\"478\" y=\"74\" width=\"90\" height=\"28\" fill=\"#F8FAFC\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n        <text x=\"523\" y=\"92\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0F172A\">教务处长</text>\n\n        <line x1=\"16\" y1=\"114\" x2=\"664\" y2=\"114\" stroke=\"#E2E8F0\" stroke-dasharray=\"4,4\"/>\n\n        <!-- Level 1 -->\n        <text x=\"18\" y=\"135\" font-size=\"12.5\" font-weight=\"800\" fill=\"#0369A1\">② 一级细化 DFD（分解为 P1~P4 与数据存储 D1 成绩簿）</text>\n        <line x1=\"24\" y1=\"196\" x2=\"64\" y2=\"196\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#mmd4-arr)\"/>\n        <text x=\"44\" y=\"188\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0F766E\">F1</text>\n\n        <rect x=\"68\" y=\"174\" width=\"94\" height=\"44\" rx=\"8\" fill=\"#E0F2FE\" stroke=\"#0284C7\" stroke-width=\"1.6\"/>\n        <line x1=\"68\" y1=\"191\" x2=\"162\" y2=\"191\" stroke=\"#0284C7\" stroke-width=\"1.1\"/>\n        <text x=\"115\" y=\"187\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#0369A1\">P1</text>\n        <text x=\"115\" y=\"209\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0C4A6E\">成绩输入</text>\n\n        <line x1=\"162\" y1=\"196\" x2=\"206\" y2=\"196\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#mmd4-arr)\"/>\n        <text x=\"184\" y=\"188\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0F766E\">F2</text>\n\n        <!-- Data Store D1 -->\n        <path d=\"M312,178 L210,178 L210,214 L312,214\" fill=\"#FFFBEB\" stroke=\"#D97706\" stroke-width=\"1.7\"/>\n        <line x1=\"238\" y1=\"178\" x2=\"238\" y2=\"214\" stroke=\"#D97706\" stroke-width=\"1.4\"/>\n        <text x=\"224\" y=\"200\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#B45309\">D1</text>\n        <text x=\"275\" y=\"200\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#78350F\">成绩簿</text>\n\n        <path d=\"M312,196 L354,196 L354,158 L390,158\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.4\" marker-end=\"url(#mmd4-arr)\"/>\n        <line x1=\"312\" y1=\"196\" x2=\"390\" y2=\"196\" stroke=\"#334155\" stroke-width=\"1.4\" marker-end=\"url(#mmd4-arr)\"/>\n        <path d=\"M312,196 L354,196 L354,234 L390,234\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.4\" marker-end=\"url(#mmd4-arr)\"/>\n\n        <!-- P2, P3, P4 -->\n        <rect x=\"394\" y=\"141\" width=\"112\" height=\"32\" rx=\"7\" fill=\"#E0F2FE\" stroke=\"#0284C7\" stroke-width=\"1.5\"/>\n        <text x=\"450\" y=\"162\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0C4A6E\">P2 重修处理</text>\n        <line x1=\"506\" y1=\"157\" x2=\"584\" y2=\"157\" stroke=\"#334155\" stroke-width=\"1.4\" marker-end=\"url(#mmd4-arr)\"/>\n        <text x=\"615\" y=\"161\" font-size=\"11\" font-weight=\"700\" fill=\"#0F766E\">F5 重修通知</text>\n\n        <rect x=\"394\" y=\"180\" width=\"112\" height=\"32\" rx=\"7\" fill=\"#E0F2FE\" stroke=\"#0284C7\" stroke-width=\"1.5\"/>\n        <text x=\"450\" y=\"201\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0C4A6E\">P3 留级处理</text>\n        <line x1=\"506\" y1=\"196\" x2=\"584\" y2=\"196\" stroke=\"#334155\" stroke-width=\"1.4\" marker-end=\"url(#mmd4-arr)\"/>\n        <text x=\"615\" y=\"200\" font-size=\"11\" font-weight=\"700\" fill=\"#0F766E\">F6 留级通知</text>\n\n        <rect x=\"394\" y=\"218\" width=\"112\" height=\"32\" rx=\"7\" fill=\"#E0F2FE\" stroke=\"#0284C7\" stroke-width=\"1.5\"/>\n        <text x=\"450\" y=\"239\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0C4A6E\">P4 成绩统计</text>\n        <line x1=\"506\" y1=\"234\" x2=\"584\" y2=\"234\" stroke=\"#334155\" stroke-width=\"1.4\" marker-end=\"url(#mmd4-arr)\"/>\n        <text x=\"615\" y=\"238\" font-size=\"11\" font-weight=\"700\" fill=\"#0F766E\">F7 统计表</text>\n\n        <line x1=\"16\" y1=\"264\" x2=\"664\" y2=\"264\" stroke=\"#E2E8F0\" stroke-dasharray=\"4,4\"/>\n\n        <!-- Level 2 (P2) -->\n        <text x=\"18\" y=\"286\" font-size=\"12.5\" font-weight=\"800\" fill=\"#0369A1\">③ 二级细化 DFD（以 P2 重修处理为例，P3/P4 同理）</text>\n        <path d=\"M116,304 L24,304 L24,336 L116,336\" fill=\"#FFFBEB\" stroke=\"#D97706\" stroke-width=\"1.5\"/>\n        <line x1=\"50\" y1=\"304\" x2=\"50\" y2=\"336\" stroke=\"#D97706\" stroke-width=\"1.2\"/>\n        <text x=\"37\" y=\"324\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#B45309\">D1</text>\n        <text x=\"83\" y=\"324\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#78350F\">成绩簿</text>\n\n        <line x1=\"116\" y1=\"320\" x2=\"148\" y2=\"320\" stroke=\"#334155\" stroke-width=\"1.4\" marker-end=\"url(#mmd4-arr)\"/>\n        <rect x=\"152\" y=\"302\" width=\"128\" height=\"36\" rx=\"7\" fill=\"#E0F2FE\" stroke=\"#0284C7\" stroke-width=\"1.5\"/>\n        <text x=\"216\" y=\"324\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0C4A6E\">P2.1 确定重修名单</text>\n\n        <line x1=\"280\" y1=\"320\" x2=\"310\" y2=\"320\" stroke=\"#334155\" stroke-width=\"1.4\" marker-end=\"url(#mmd4-arr)\"/>\n        <path d=\"M416,304 L314,304 L314,336 L416,336\" fill=\"#FFFBEB\" stroke=\"#D97706\" stroke-width=\"1.5\"/>\n        <line x1=\"340\" y1=\"304\" x2=\"340\" y2=\"336\" stroke=\"#D97706\" stroke-width=\"1.2\"/>\n        <text x=\"327\" y=\"324\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#B45309\">D2</text>\n        <text x=\"378\" y=\"324\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#78350F\">重修名单</text>\n\n        <line x1=\"416\" y1=\"320\" x2=\"448\" y2=\"320\" stroke=\"#334155\" stroke-width=\"1.4\" marker-end=\"url(#mmd4-arr)\"/>\n        <rect x=\"452\" y=\"302\" width=\"128\" height=\"36\" rx=\"7\" fill=\"#E0F2FE\" stroke=\"#0284C7\" stroke-width=\"1.5\"/>\n        <text x=\"516\" y=\"324\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0C4A6E\">P2.2 打印重修通知</text>\n\n        <line x1=\"580\" y1=\"320\" x2=\"626\" y2=\"320\" stroke=\"#334155\" stroke-width=\"1.4\" marker-end=\"url(#mmd4-arr)\"/>\n        <text x=\"646\" y=\"324\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#0F766E\">F5</text>\n        </svg>"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "ch3-sa-dd",
+                "title": "功能模型：数据字典（DD）",
+                "mappedChapters": [
+                  "第 6 章 分析软件需求"
+                ],
+                "searchKeywords": [
+                  "数据字典",
+                  "DD"
+                ],
+                "details": [
+                  "作用：对数据流程图中的各个基本要素的内容和特征作完整定义和说明。",
+                  "内容：数据项、数据结构、数据流、处理逻辑、数据存储、外部实体。",
+                  "常用四种卡片：数据流卡、数据存储卡、数据处理卡、数据元素卡。"
+                ],
+                "keyPoints": [
+                  "记忆链：数据流向(数据流卡) → 处理后存起来(数据存储卡) → 怎么处理(数据处理卡) → 最小组成单元(数据元素卡)。"
+                ]
+              },
+              {
+                "id": "ch3-sa-er",
+                "title": "数据模型：E-R 图",
+                "mappedChapters": [
+                  "第 6 章 分析软件需求"
+                ],
+                "searchKeywords": [
+                  "E-R图",
+                  "实体联系"
+                ],
+                "details": [
+                  "作用：描述现实世界中实体、实体属性和实体间的联系。",
+                  "图形符号：矩形 → 实体；椭圆形 → 实体的属性；菱形 → 实体间的联系。",
+                  "关系种类：1:1（一对一）、1:n（一对多）、m:n（多对多）。"
+                ],
+                "children": [
+                  {
+                    "id": "ch3-sa-er-case",
+                    "title": "经典案例与关系模型转换",
+                    "details": [
+                      "案例 1（教学选课）：系(1)开设(n)课程；教师(1)讲授(n)课程；学生(m)选修(n)课程（联系属性：成绩）。",
+                      "案例 2（仓库管理）：实体为仓库、零件、供应商、项目、职工；职工(n)-工作-(1)仓库；职工(1)-领导-(n)职工；仓库(m)-存放-(n)零件(属性:库存量)；供应商-零件-项目三元供应(m:n:p)。",
+                      "转关系模式：1:n 合并到 n 端加外码（职工表加仓库号、领导）；m:n 与多元联系单独建表（存放(仓库号,零件号,库存量)、供应(供应商号,零件号,项目号)）。"
+                    ],
+                    "diagrams": [
+                      {
+                        "id": "diag-er-warehouse",
+                        "title": "E-R 图案例 2 答案：仓库-零件-供应商-项目-职工概念模型",
+                        "caption": "矩形=实体，菱形=联系，椭圆=联系属性（库存量）；三元联系 <供应> 单独成表",
+                        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 248\" width=\"100%\" style=\"max-width:620px;height:auto;display:block;font-family:'PingFang SC','Microsoft YaHei',sans-serif;\"><defs>\n  <marker id=\"mmd5-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n  </marker>\n  <marker id=\"mmd5-arr-teal\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0F766E\"/>\n  </marker>\n  <marker id=\"mmd5-arr-red\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#DC2626\"/>\n  </marker>\n  <marker id=\"mmd5-tri-open\" viewBox=\"0 0 12 12\" refX=\"11\" refY=\"6\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto\">\n    <path d=\"M 1 1 L 11 6 L 1 11 z\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  </marker>\n  <marker id=\"mmd5-open-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\">\n    <path d=\"M 1 1 L 9 5 L 1 9\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  </marker>\n</defs><rect x=\"0\" y=\"0\" width=\"620\" height=\"248\" rx=\"8\" fill=\"#FFFFFF\"/>\n        <!-- 职工 -->\n        <rect x=\"26\" y=\"34\" width=\"84\" height=\"36\" rx=\"3\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.8\"/>\n        <text x=\"68\" y=\"57\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1E3A8A\">职工</text>\n        <!-- 自反联系 领导 -->\n        <polygon points=\"68,112 104,132 68,152 32,132\" fill=\"#FFFBEB\" stroke=\"#D97706\" stroke-width=\"1.6\"/>\n        <text x=\"68\" y=\"137\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#78350F\">领导</text>\n        <path d=\"M50,70 L50,118\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n        <path d=\"M86,70 L86,118\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n        <text x=\"40\" y=\"98\" font-size=\"11\" font-weight=\"700\" fill=\"#DC2626\">1</text>\n        <text x=\"92\" y=\"98\" font-size=\"11\" font-weight=\"700\" fill=\"#DC2626\">n</text>\n\n        <!-- 工作 联系 -->\n        <line x1=\"110\" y1=\"52\" x2=\"152\" y2=\"52\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n        <text x=\"130\" y=\"45\" font-size=\"11\" font-weight=\"700\" fill=\"#DC2626\">n</text>\n        <polygon points=\"190,32 228,52 190,72 152,52\" fill=\"#FFFBEB\" stroke=\"#D97706\" stroke-width=\"1.6\"/>\n        <text x=\"190\" y=\"57\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#78350F\">工作</text>\n        <line x1=\"228\" y1=\"52\" x2=\"268\" y2=\"52\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n        <text x=\"246\" y=\"45\" font-size=\"11\" font-weight=\"700\" fill=\"#DC2626\">1</text>\n\n        <!-- 仓库 -->\n        <rect x=\"268\" y=\"34\" width=\"84\" height=\"36\" rx=\"3\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.8\"/>\n        <text x=\"310\" y=\"57\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1E3A8A\">仓库</text>\n\n        <!-- 存放 联系 -->\n        <line x1=\"352\" y1=\"52\" x2=\"394\" y2=\"52\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n        <text x=\"372\" y=\"45\" font-size=\"11\" font-weight=\"700\" fill=\"#DC2626\">m</text>\n        <polygon points=\"432,32 470,52 432,72 394,52\" fill=\"#FFFBEB\" stroke=\"#D97706\" stroke-width=\"1.6\"/>\n        <text x=\"432\" y=\"57\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#78350F\">存放</text>\n        <line x1=\"470\" y1=\"52\" x2=\"512\" y2=\"52\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n        <text x=\"490\" y=\"45\" font-size=\"11\" font-weight=\"700\" fill=\"#DC2626\">n</text>\n\n        <!-- 联系属性 库存量 -->\n        <line x1=\"432\" y1=\"72\" x2=\"432\" y2=\"96\" stroke=\"#64748B\" stroke-width=\"1.3\"/>\n        <ellipse cx=\"432\" cy=\"110\" rx=\"34\" ry=\"14\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.4\"/>\n        <text x=\"432\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#065F46\">库存量</text>\n\n        <!-- 零件 -->\n        <rect x=\"512\" y=\"34\" width=\"84\" height=\"36\" rx=\"3\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.8\"/>\n        <text x=\"554\" y=\"57\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1E3A8A\">零件</text>\n\n        <!-- 三元联系 供应 -->\n        <polygon points=\"432,162 474,184 432,206 390,184\" fill=\"#FFF1F2\" stroke=\"#E11D48\" stroke-width=\"1.8\"/>\n        <text x=\"432\" y=\"189\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#881337\">供应</text>\n\n        <line x1=\"554\" y1=\"70\" x2=\"462\" y2=\"176\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n        <text x=\"524\" y=\"128\" font-size=\"11\" font-weight=\"700\" fill=\"#DC2626\">n</text>\n\n        <!-- 供应商 -->\n        <rect x=\"218\" y=\"166\" width=\"90\" height=\"36\" rx=\"3\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.8\"/>\n        <text x=\"263\" y=\"189\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1E3A8A\">供应商</text>\n        <line x1=\"308\" y1=\"184\" x2=\"390\" y2=\"184\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n        <text x=\"348\" y=\"177\" font-size=\"11\" font-weight=\"700\" fill=\"#DC2626\">m</text>\n\n        <!-- 项目 -->\n        <rect x=\"512\" y=\"166\" width=\"84\" height=\"36\" rx=\"3\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.8\"/>\n        <text x=\"554\" y=\"189\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1E3A8A\">项目</text>\n        <line x1=\"474\" y1=\"184\" x2=\"512\" y2=\"184\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n        <text x=\"492\" y=\"177\" font-size=\"11\" font-weight=\"700\" fill=\"#DC2626\">p</text>\n\n        <text x=\"310\" y=\"232\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">转换口诀：1:n 合并到 n 端加外码（职工表加仓库号、领导）；m:n 与三元联系单独建表（存放、供应）</text>\n        </svg>"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "ch3-sa-std",
+                "title": "行为模型：状态转换图（STD）",
+                "mappedChapters": [
+                  "第 6 章 分析软件需求"
+                ],
+                "searchKeywords": [
+                  "状态转换图",
+                  "状态图",
+                  "STD"
+                ],
+                "details": [
+                  "作用：描述数据对象在不同状态下的行为方式及状态迁移。",
+                  "三大概念：状态（初态 ●、中间状态圆角矩形、终态 ◉）、事件（触发迁移的条件）、状态转移（带箭头有向边）。",
+                  "画图简法：中间状态矩形框里写出“状态名”即可（完整版可分状态名/状态变量/活动三栏）。"
+                ],
+                "children": [
+                  {
+                    "id": "ch3-sa-std-case",
+                    "title": "经典案例：航班预订 & 车辆行驶",
+                    "details": [
+                      "案例 1（航班预订）：● → 无预订 —(预订)→ 部分预订 —([预订数=总座数]/预订)→ 预订完成；退订可回退；航班取消或关闭 → 预订关闭 → ◉。",
+                      "案例 2（静止与行驶）：● → 静止 ↔ 复合状态「行驶」（含前进/后退/低速/高速 4 个子状态）→ ◉。"
+                    ],
+                    "diagrams": [
+                      {
+                        "id": "diag-std-flight",
+                        "title": "状态转换图（STD）案例 1：航班预订状态机",
+                        "caption": "实心黑点 ● 为初始状态，同心圆 ◉ 为终止状态，箭头标注触发事件与条件 [guard]/动作",
+                        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 210\" width=\"100%\" style=\"max-width:640px;height:auto;display:block;font-family:'PingFang SC','Microsoft YaHei',sans-serif;\"><defs>\n  <marker id=\"mmd6-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n  </marker>\n  <marker id=\"mmd6-arr-teal\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0F766E\"/>\n  </marker>\n  <marker id=\"mmd6-arr-red\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#DC2626\"/>\n  </marker>\n  <marker id=\"mmd6-tri-open\" viewBox=\"0 0 12 12\" refX=\"11\" refY=\"6\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto\">\n    <path d=\"M 1 1 L 11 6 L 1 11 z\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  </marker>\n  <marker id=\"mmd6-open-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\">\n    <path d=\"M 1 1 L 9 5 L 1 9\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  </marker>\n</defs><rect x=\"0\" y=\"0\" width=\"640\" height=\"210\" rx=\"8\" fill=\"#FFFFFF\"/>\n        <!-- Start -->\n        <circle cx=\"32\" cy=\"60\" r=\"9\" fill=\"#0F172A\"/>\n        <line x1=\"41\" y1=\"60\" x2=\"78\" y2=\"60\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#mmd6-arr)\"/>\n\n        <!-- 无预订 -->\n        <rect x=\"82\" y=\"40\" width=\"88\" height=\"40\" rx=\"10\" fill=\"#E0F2FE\" stroke=\"#0284C7\" stroke-width=\"1.8\"/>\n        <text x=\"126\" y=\"65\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#0C4A6E\">无预订</text>\n\n        <!-- 无预订 <-> 部分预订 -->\n        <path d=\"M170,50 Q232,26 286,50\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#mmd6-arr)\"/>\n        <text x=\"230\" y=\"32\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#0F766E\">预订</text>\n        <path d=\"M288,70 Q230,94 172,70\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#mmd6-arr)\"/>\n        <text x=\"230\" y=\"96\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#B45309\">[预订数=1]/退订</text>\n\n        <!-- 部分预订 -->\n        <rect x=\"290\" y=\"40\" width=\"96\" height=\"40\" rx=\"10\" fill=\"#E0F2FE\" stroke=\"#0284C7\" stroke-width=\"1.8\"/>\n        <text x=\"338\" y=\"65\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#0C4A6E\">部分预订</text>\n\n        <!-- 部分预订 <-> 预订完成 -->\n        <path d=\"M386,50 Q454,24 516,50\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#mmd6-arr)\"/>\n        <text x=\"452\" y=\"30\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"600\" fill=\"#0F766E\">[预订数=总座数]/预订</text>\n        <path d=\"M518,70 Q454,94 388,70\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#mmd6-arr)\"/>\n        <text x=\"452\" y=\"96\" text-anchor=\"middle\" font-size=\"11\" fill=\"#B45309\">退订</text>\n\n        <!-- 预订完成 -->\n        <rect x=\"520\" y=\"40\" width=\"96\" height=\"40\" rx=\"10\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.8\"/>\n        <text x=\"568\" y=\"65\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#064E3B\">预订完成</text>\n\n        <!-- To 预订关闭 -->\n        <path d=\"M126,80 L126,162 L284,162\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"1.5\" marker-end=\"url(#mmd6-arr)\"/>\n        <text x=\"195\" y=\"154\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">航班取消 / 关闭</text>\n        <line x1=\"338\" y1=\"80\" x2=\"338\" y2=\"138\" stroke=\"#64748B\" stroke-width=\"1.5\" marker-end=\"url(#mmd6-arr)\"/>\n        <text x=\"356\" y=\"122\" font-size=\"10.5\" fill=\"#475569\">关闭</text>\n        <path d=\"M568,80 L568,162 L392,162\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"1.5\" marker-end=\"url(#mmd6-arr)\"/>\n        <text x=\"488\" y=\"154\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">关闭</text>\n\n        <rect x=\"288\" y=\"142\" width=\"100\" height=\"40\" rx=\"10\" fill=\"#FFF1F2\" stroke=\"#E11D48\" stroke-width=\"1.8\"/>\n        <text x=\"338\" y=\"167\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#881337\">预订关闭</text>\n\n        <!-- End -->\n        <line x1=\"338\" y1=\"182\" x2=\"338\" y2=\"195\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n        <circle cx=\"568\" cy=\"192\" r=\"10\" fill=\"none\" stroke=\"#0F172A\" stroke-width=\"1.8\" opacity=\"0\"/>\n        <line x1=\"388\" y1=\"162\" x2=\"388\" y2=\"162\"/>\n        <line x1=\"288\" y1=\"172\" x2=\"246\" y2=\"190\" stroke=\"none\"/>\n        <line x1=\"338\" y1=\"182\" x2=\"338\" y2=\"188\" stroke=\"none\"/>\n        <circle cx=\"338\" cy=\"198\" r=\"9\" fill=\"#FFFFFF\" stroke=\"#0F172A\" stroke-width=\"1.8\"/>\n        <circle cx=\"338\" cy=\"198\" r=\"5\" fill=\"#0F172A\"/>\n        </svg>"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ch3-ooa",
+            "title": "任务 2B：面向对象分析（OOA）与 UML 用例图",
+            "subtitle": "参与者 · 用例 · 粒度 · 规约 · 关系",
+            "videoTimestamp": 721,
+            "mappedChapters": [
+              "第 5 章 获取软件需求",
+              "第 6 章 分析软件需求"
+            ],
+            "searchKeywords": [
+              "用例图",
+              "参与者",
+              "用例规约",
+              "include",
+              "extend"
+            ],
+            "details": [
+              "核心思想：利用面向对象的概念和方法建立软件需求模型，使其逐步精确化、一致化、完全化。",
+              "静态模型（类图）留待总体设计展开；动态模型（时序图、活动图、状态机图）留待详细设计展开。"
+            ],
+            "children": [
+              {
+                "id": "ch3-ooa-actor",
+                "title": "参与者（Actor）",
+                "details": [
+                  "定义：与系统交互的外部实体，用小人图标表示并标注名称。",
+                  "识别 5 途径：①直接用户（读者） ②系统维护者（管理员） ③外部系统/设备（读卡器、支付/短信系统） ④环境条件（如“时间”触发超期提醒） ⑤从需求文档中找“主语”。",
+                  "参与者间的关系：泛化（空心三角箭头，子角色指向父角色，如 本科生/研究生 ──▷ 学生 ──▷ 读者）。"
+                ]
+              },
+              {
+                "id": "ch3-ooa-uc",
+                "title": "用例与粒度平衡",
+                "videoTimestamp": 962,
+                "details": [
+                  "定义：系统为用户提供的完整业务功能，用椭圆表示，推荐“动词+名词”命名（如借阅图书、登录）。",
+                  "识别用例 5 步骤：1.明确系统边界 → 2.确定参与者 → 3.识别参与者目标 → 4.归纳总结用例 → 5.精炼与验证。",
+                  "粒度平衡：不能太粗（如“管理图书馆”无法落地），不能太细（如把“登录”拆成“点击按钮”“输入密码”）。"
+                ],
+                "keyPoints": [
+                  "判断用例粒度金标准：一个用例 = 一个完整用户目标，一句话说清，流程完整！"
+                ]
+              },
+              {
+                "id": "ch3-ooa-spec",
+                "title": "用例规约（11 大要素）",
+                "details": [
+                  "1.用例名称（借书） 2.用例编号（UC-001） 3.用例描述 4.主要参与者（学生、教师） 5.次要参与者（图书管理系统）",
+                  "6.前置条件（已登录、有库存） 7.后置条件（记录借阅、状态改已借出） 8.基本流程（正常主步骤） 9.备选/异常流程（不可借、未登录） 10.触发条件（点击借书按钮） 11.优先级（高/中/低）。"
+                ]
+              },
+              {
+                "id": "ch3-ooa-rel",
+                "title": "用例间的三大关系",
+                "videoTimestamp": 1202,
+                "mappedChapters": [
+                  "第 6 章 分析软件需求"
+                ],
+                "searchKeywords": [
+                  "包含",
+                  "扩展",
+                  "泛化",
+                  "include",
+                  "extend"
+                ],
+                "details": [
+                  "泛化关系（实线空心三角箭头，子 ──▷ 父）：继承父用例功能并有特色（如 微信支付/支付宝支付 ──▷ 支付）。",
+                  "包含关系 <<include>>（虚线箭头，基础用例 ---> 被包含用例）：必然执行的公共步骤（如 借书/还书 ---> 验证用户权限）。",
+                  "扩展关系 <<extend>>（虚线箭头，扩展用例 ---> 主用例）：特定条件下可选附加行为（如 发送借书通知 ---> 借书）。"
+                ],
+                "keyPoints": [
+                  "箭头方向必考坑：include 是【主 → 辅】；extend 是【辅 → 主】；泛化是【子 → 父】！"
+                ],
+                "diagrams": [
+                  {
+                    "id": "diag-uc-relations",
+                    "title": "UML 用例间三大关系对比（箭头方向必考！）",
+                    "caption": "泛化：子 ──▷ 父；包含 <<include>>：主 ---> 辅；扩展 <<extend>>：辅 ---> 主",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 195\" width=\"100%\" style=\"max-width:640px;height:auto;display:block;font-family:'PingFang SC','Microsoft YaHei',sans-serif;\"><defs>\n  <marker id=\"mmd7-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n  </marker>\n  <marker id=\"mmd7-arr-teal\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0F766E\"/>\n  </marker>\n  <marker id=\"mmd7-arr-red\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#DC2626\"/>\n  </marker>\n  <marker id=\"mmd7-tri-open\" viewBox=\"0 0 12 12\" refX=\"11\" refY=\"6\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto\">\n    <path d=\"M 1 1 L 11 6 L 1 11 z\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  </marker>\n  <marker id=\"mmd7-open-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\">\n    <path d=\"M 1 1 L 9 5 L 1 9\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  </marker>\n</defs><rect x=\"0\" y=\"0\" width=\"640\" height=\"195\" rx=\"8\" fill=\"#FFFFFF\"/>\n        <!-- 1. Generalization -->\n        <rect x=\"12\" y=\"14\" width=\"194\" height=\"168\" rx=\"8\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\"/>\n        <text x=\"109\" y=\"34\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1E3A8A\">① 泛化（子 ──▷ 父）</text>\n        <ellipse cx=\"109\" cy=\"68\" rx=\"44\" ry=\"18\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.6\"/>\n        <text x=\"109\" y=\"73\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1E3A8A\">支付</text>\n        <ellipse cx=\"62\" cy=\"144\" rx=\"42\" ry=\"17\" fill=\"#FFFFFF\" stroke=\"#2563EB\" stroke-width=\"1.4\"/>\n        <text x=\"62\" y=\"148\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#1E3A8A\">微信支付</text>\n        <ellipse cx=\"156\" cy=\"144\" rx=\"42\" ry=\"17\" fill=\"#FFFFFF\" stroke=\"#2563EB\" stroke-width=\"1.4\"/>\n        <text x=\"156\" y=\"148\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#1E3A8A\">支付宝支付</text>\n        <line x1=\"72\" y1=\"127\" x2=\"98\" y2=\"87\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#mmd7-tri-open)\"/>\n        <line x1=\"146\" y1=\"127\" x2=\"120\" y2=\"87\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#mmd7-tri-open)\"/>\n\n        <!-- 2. Include -->\n        <rect x=\"222\" y=\"14\" width=\"196\" height=\"168\" rx=\"8\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\"/>\n        <text x=\"320\" y=\"34\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#065F46\">② 包含（主 ---&gt; 辅）</text>\n        <ellipse cx=\"268\" cy=\"82\" rx=\"34\" ry=\"17\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.6\"/>\n        <text x=\"268\" y=\"86\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#064E3B\">借书</text>\n        <ellipse cx=\"268\" cy=\"142\" rx=\"34\" ry=\"17\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.6\"/>\n        <text x=\"268\" y=\"146\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#064E3B\">还书</text>\n        <ellipse cx=\"372\" cy=\"112\" rx=\"40\" ry=\"20\" fill=\"#FEF3C7\" stroke=\"#D97706\" stroke-width=\"1.6\"/>\n        <text x=\"372\" y=\"116\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#78350F\">验证权限</text>\n        <line x1=\"300\" y1=\"88\" x2=\"334\" y2=\"103\" stroke=\"#059669\" stroke-width=\"1.6\" stroke-dasharray=\"5,3\" marker-end=\"url(#mmd7-open-arr)\"/>\n        <line x1=\"300\" y1=\"136\" x2=\"334\" y2=\"121\" stroke=\"#059669\" stroke-width=\"1.6\" stroke-dasharray=\"5,3\" marker-end=\"url(#mmd7-open-arr)\"/>\n        <text x=\"328\" y=\"82\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#047857\">&lt;&lt;include&gt;&gt;</text>\n\n        <!-- 3. Extend -->\n        <rect x=\"434\" y=\"14\" width=\"194\" height=\"168\" rx=\"8\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\"/>\n        <text x=\"531\" y=\"34\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#9F1239\">③ 扩展（辅 ---&gt; 主）</text>\n        <ellipse cx=\"482\" cy=\"110\" rx=\"34\" ry=\"18\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.6\"/>\n        <text x=\"482\" y=\"115\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1E3A8A\">借书</text>\n        <ellipse cx=\"580\" cy=\"110\" rx=\"42\" ry=\"20\" fill=\"#FFF1F2\" stroke=\"#E11D48\" stroke-width=\"1.6\"/>\n        <text x=\"580\" y=\"114\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#881337\">发送通知</text>\n        <line x1=\"538\" y1=\"110\" x2=\"518\" y2=\"110\" stroke=\"#E11D48\" stroke-width=\"1.6\" stroke-dasharray=\"5,3\" marker-end=\"url(#mmd7-open-arr)\"/>\n        <text x=\"532\" y=\"96\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#BE123C\">&lt;&lt;extend&gt;&gt;</text>\n        <text x=\"531\" y=\"156\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#64748B\">可选附加，满足条件触发</text>\n        </svg>"
+                  }
+                ]
+              },
+              {
+                "id": "ch3-ooa-draw",
+                "title": "画用例图 5 步骤与真题案例",
+                "videoTimestamp": 1322,
+                "details": [
+                  "5 步法：1.找参与者 → 2.找用例 → 3.小人连椭圆 → 4.分析包含/扩展/泛化关系 → 5.画矩形系统边界。",
+                  "例 1（图书管理系统）：学生/教师连借书、还书；借书/还书 <<include>> 验证用户权限；发送借书通知 <<extend>> 借书。",
+                  "例 2（学院排课管理系统）：学院领导连登录、查看；管理员连登录、查看、修改、删除、录入排课信息；找回密码 <<extend>> 登录。"
+                ],
+                "diagrams": [
+                  {
+                    "id": "diag-uc-cases",
+                    "title": "UML 用例图双真题标准答案（图书管理系统 & 学院排课系统）",
+                    "caption": "左：图书管理系统（含 include 与 extend）；右：学院排课管理系统真题答案",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 245\" width=\"100%\" style=\"max-width:680px;height:auto;display:block;font-family:'PingFang SC','Microsoft YaHei',sans-serif;\"><defs>\n  <marker id=\"mmd8-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n  </marker>\n  <marker id=\"mmd8-arr-teal\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0F766E\"/>\n  </marker>\n  <marker id=\"mmd8-arr-red\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#DC2626\"/>\n  </marker>\n  <marker id=\"mmd8-tri-open\" viewBox=\"0 0 12 12\" refX=\"11\" refY=\"6\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto\">\n    <path d=\"M 1 1 L 11 6 L 1 11 z\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  </marker>\n  <marker id=\"mmd8-open-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\">\n    <path d=\"M 1 1 L 9 5 L 1 9\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  </marker>\n</defs><rect x=\"0\" y=\"0\" width=\"680\" height=\"245\" rx=\"8\" fill=\"#FFFFFF\"/>\n        <!-- Left: Library -->\n        <text x=\"172\" y=\"22\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#0C4A6E\">例 1：图书管理系统用例图</text>\n        <!-- Actor 学生 -->\n        <circle cx=\"34\" cy=\"74\" r=\"9\" fill=\"#FFFFFF\" stroke=\"#0F172A\" stroke-width=\"1.6\"/>\n        <line x1=\"34\" y1=\"83\" x2=\"34\" y2=\"106\" stroke=\"#0F172A\" stroke-width=\"1.6\"/>\n        <line x1=\"20\" y1=\"92\" x2=\"48\" y2=\"92\" stroke=\"#0F172A\" stroke-width=\"1.6\"/>\n        <line x1=\"34\" y1=\"106\" x2=\"23\" y2=\"122\" stroke=\"#0F172A\" stroke-width=\"1.6\"/>\n        <line x1=\"34\" y1=\"106\" x2=\"45\" y2=\"122\" stroke=\"#0F172A\" stroke-width=\"1.6\"/>\n        <text x=\"34\" y=\"136\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0F172A\">学生</text>\n        <!-- Actor 教师 -->\n        <circle cx=\"34\" cy=\"166\" r=\"9\" fill=\"#FFFFFF\" stroke=\"#0F172A\" stroke-width=\"1.6\"/>\n        <line x1=\"34\" y1=\"175\" x2=\"34\" y2=\"198\" stroke=\"#0F172A\" stroke-width=\"1.6\"/>\n        <line x1=\"20\" y1=\"184\" x2=\"48\" y2=\"184\" stroke=\"#0F172A\" stroke-width=\"1.6\"/>\n        <line x1=\"34\" y1=\"198\" x2=\"23\" y2=\"214\" stroke=\"#0F172A\" stroke-width=\"1.6\"/>\n        <line x1=\"34\" y1=\"198\" x2=\"45\" y2=\"214\" stroke=\"#0F172A\" stroke-width=\"1.6\"/>\n        <text x=\"34\" y=\"228\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0F172A\">教师</text>\n\n        <rect x=\"74\" y=\"34\" width=\"256\" height=\"196\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#0284C7\" stroke-width=\"1.6\"/>\n        <text x=\"202\" y=\"51\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0284C7\">图书管理系统</text>\n        <ellipse cx=\"132\" cy=\"96\" rx=\"38\" ry=\"18\" fill=\"#E0F2FE\" stroke=\"#0284C7\" stroke-width=\"1.5\"/>\n        <text x=\"132\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0C4A6E\">借书</text>\n        <ellipse cx=\"132\" cy=\"176\" rx=\"38\" ry=\"18\" fill=\"#E0F2FE\" stroke=\"#0284C7\" stroke-width=\"1.5\"/>\n        <text x=\"132\" y=\"180\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#0C4A6E\">还书</text>\n        <ellipse cx=\"268\" cy=\"96\" rx=\"48\" ry=\"18\" fill=\"#FFF1F2\" stroke=\"#E11D48\" stroke-width=\"1.5\"/>\n        <text x=\"268\" y=\"100\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#881337\">发送借书通知</text>\n        <ellipse cx=\"268\" cy=\"176\" rx=\"48\" ry=\"18\" fill=\"#FEF3C7\" stroke=\"#D97706\" stroke-width=\"1.5\"/>\n        <text x=\"268\" y=\"180\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#78350F\">验证用户权限</text>\n\n        <line x1=\"48\" y1=\"96\" x2=\"94\" y2=\"96\" stroke=\"#334155\" stroke-width=\"1.3\"/>\n        <line x1=\"48\" y1=\"102\" x2=\"96\" y2=\"170\" stroke=\"#334155\" stroke-width=\"1.3\"/>\n        <line x1=\"48\" y1=\"176\" x2=\"96\" y2=\"104\" stroke=\"#334155\" stroke-width=\"1.3\"/>\n        <line x1=\"48\" y1=\"184\" x2=\"94\" y2=\"176\" stroke=\"#334155\" stroke-width=\"1.3\"/>\n\n        <line x1=\"220\" y1=\"96\" x2=\"172\" y2=\"96\" stroke=\"#E11D48\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\" marker-end=\"url(#mmd8-open-arr)\"/>\n        <text x=\"196\" y=\"88\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#BE123C\">&lt;&lt;extend&gt;&gt;</text>\n        <line x1=\"164\" y1=\"108\" x2=\"230\" y2=\"162\" stroke=\"#059669\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\" marker-end=\"url(#mmd8-open-arr)\"/>\n        <line x1=\"170\" y1=\"176\" x2=\"218\" y2=\"176\" stroke=\"#059669\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\" marker-end=\"url(#mmd8-open-arr)\"/>\n        <text x=\"206\" y=\"142\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#047857\">&lt;&lt;include&gt;&gt;</text>\n\n        <!-- Right: Course Scheduling -->\n        <text x=\"515\" y=\"22\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#0C4A6E\">例 2：学院排课管理系统用例图</text>\n        <circle cx=\"378\" cy=\"76\" r=\"9\" fill=\"#FFFFFF\" stroke=\"#0F172A\" stroke-width=\"1.6\"/>\n        <line x1=\"378\" y1=\"85\" x2=\"378\" y2=\"108\" stroke=\"#0F172A\" stroke-width=\"1.6\"/>\n        <line x1=\"364\" y1=\"94\" x2=\"392\" y2=\"94\" stroke=\"#0F172A\" stroke-width=\"1.6\"/>\n        <line x1=\"378\" y1=\"108\" x2=\"367\" y2=\"124\" stroke=\"#0F172A\" stroke-width=\"1.6\"/>\n        <line x1=\"378\" y1=\"108\" x2=\"389\" y2=\"124\" stroke=\"#0F172A\" stroke-width=\"1.6\"/>\n        <text x=\"378\" y=\"138\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#0F172A\">学院领导</text>\n\n        <circle cx=\"378\" cy=\"168\" r=\"9\" fill=\"#FFFFFF\" stroke=\"#0F172A\" stroke-width=\"1.6\"/>\n        <line x1=\"378\" y1=\"177\" x2=\"378\" y2=\"200\" stroke=\"#0F172A\" stroke-width=\"1.6\"/>\n        <line x1=\"364\" y1=\"186\" x2=\"392\" y2=\"186\" stroke=\"#0F172A\" stroke-width=\"1.6\"/>\n        <line x1=\"378\" y1=\"200\" x2=\"367\" y2=\"216\" stroke=\"#0F172A\" stroke-width=\"1.6\"/>\n        <line x1=\"378\" y1=\"200\" x2=\"389\" y2=\"216\" stroke=\"#0F172A\" stroke-width=\"1.6\"/>\n        <text x=\"378\" y=\"230\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#0F172A\">管理员</text>\n\n        <rect x=\"422\" y=\"34\" width=\"244\" height=\"196\" rx=\"6\" fill=\"#F8FAFC\" stroke=\"#7C3AED\" stroke-width=\"1.6\"/>\n        <ellipse cx=\"482\" cy=\"64\" rx=\"34\" ry=\"15\" fill=\"#EDE9FE\" stroke=\"#7C3AED\" stroke-width=\"1.4\"/>\n        <text x=\"482\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#4C1D95\">登录</text>\n        <ellipse cx=\"614\" cy=\"64\" rx=\"40\" ry=\"15\" fill=\"#FFF1F2\" stroke=\"#E11D48\" stroke-width=\"1.4\"/>\n        <text x=\"614\" y=\"68\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#881337\">找回密码</text>\n        <line x1=\"574\" y1=\"64\" x2=\"518\" y2=\"64\" stroke=\"#E11D48\" stroke-width=\"1.4\" stroke-dasharray=\"4,3\" marker-end=\"url(#mmd8-open-arr)\"/>\n        <text x=\"546\" y=\"56\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#BE123C\">&lt;&lt;extend&gt;&gt;</text>\n\n        <ellipse cx=\"516\" cy=\"102\" rx=\"58\" ry=\"14\" fill=\"#EDE9FE\" stroke=\"#7C3AED\" stroke-width=\"1.3\"/>\n        <text x=\"516\" y=\"106\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#4C1D95\">查看排课信息</text>\n        <ellipse cx=\"516\" cy=\"138\" rx=\"58\" ry=\"14\" fill=\"#EDE9FE\" stroke=\"#7C3AED\" stroke-width=\"1.3\"/>\n        <text x=\"516\" y=\"142\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#4C1D95\">修改排课信息</text>\n        <ellipse cx=\"516\" cy=\"174\" rx=\"58\" ry=\"14\" fill=\"#EDE9FE\" stroke=\"#7C3AED\" stroke-width=\"1.3\"/>\n        <text x=\"516\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#4C1D95\">删除排课信息</text>\n        <ellipse cx=\"516\" cy=\"210\" rx=\"64\" ry=\"14\" fill=\"#EDE9FE\" stroke=\"#7C3AED\" stroke-width=\"1.3\"/>\n        <text x=\"516\" y=\"214\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#4C1D95\">录入排课基本信息</text>\n\n        <line x1=\"394\" y1=\"90\" x2=\"448\" y2=\"66\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n        <line x1=\"394\" y1=\"96\" x2=\"458\" y2=\"102\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n        <line x1=\"394\" y1=\"180\" x2=\"452\" y2=\"72\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n        <line x1=\"394\" y1=\"184\" x2=\"458\" y2=\"106\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n        <line x1=\"394\" y1=\"188\" x2=\"458\" y2=\"138\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n        <line x1=\"394\" y1=\"192\" x2=\"458\" y2=\"174\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n        <line x1=\"394\" y1=\"196\" x2=\"452\" y2=\"210\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n        </svg>"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ch3-task6",
+            "title": "任务 6：编写需求文档、确认需求",
+            "details": [
+              "形成正式 SRS 并与客户评审确认（视频速成略讲）。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch4",
+        "title": "四、软件设计",
+        "subtitle": "怎么做？总体设计（概要） & 详细设计",
+        "colorKey": "violet",
+        "videoTimestamp": 1380,
+        "mappedChapters": [
+          "第 7 章 软件设计基础",
+          "第 8 章 软件体系结构设计",
+          "第 9 章 用户界面设计",
+          "第 10 章 软件详细设计"
+        ],
+        "searchKeywords": [
+          "内聚",
+          "耦合",
+          "结构图",
+          "类图",
+          "程序流程图",
+          "N-S图",
+          "PAD",
+          "顺序图",
+          "活动图"
+        ],
+        "children": [
+          {
+            "id": "ch4-arch",
+            "title": "一、总体设计（概要设计）",
+            "subtitle": "模块划分 · 内聚耦合 · SC/HIPO · OOD类图 · 部署图",
+            "videoTimestamp": 1380,
+            "mappedChapters": [
+              "第 7 章 软件设计基础",
+              "第 8 章 软件体系结构设计"
+            ],
+            "searchKeywords": [
+              "总体设计",
+              "概要设计",
+              "内聚",
+              "耦合"
+            ],
+            "children": [
+              {
+                "id": "ch4-arch-principles",
+                "title": "设计原则与“高内聚、低耦合”",
+                "mappedChapters": [
+                  "第 7 章 软件设计基础"
+                ],
+                "searchKeywords": [
+                  "内聚",
+                  "耦合",
+                  "模块化"
+                ],
+                "details": [
+                  "模块化：将软件划分为功能相对独立且易于处理的模块（数量适中、大小适当）。",
+                  "抽象：提取本质特性，暂不考虑实现细节；逐步求精：先抓主要问题，推迟细节问题。",
+                  "内聚（模块内元素结合紧密度，由低到高 0~10 分）：偶然内聚(0) < 逻辑内聚(1) < 时间内聚(3) < 过程内聚(5) < 通信内聚(7) < 信息内聚(9) < 功能内聚(10)。",
+                  "耦合（不同模块间联系紧密度，由低到高）：[低] 非直接耦合 < 数据耦合 < 标记耦合 < [中] 控制耦合 < [较强] 外部耦合 < 公共耦合 < [强] 内容耦合。"
+                ],
+                "keyPoints": [
+                  "内聚排序口诀（低→高）：偶逻时过通信息功（0,1,3,5,7,9,10 分）。",
+                  "耦合排序口诀（低→高）：非数标、控、外公、内容（尽量追求数据耦合，杜绝内容耦合）。"
+                ],
+                "diagrams": [
+                  {
+                    "id": "diag-cohesion-coupling",
+                    "title": "模块独立性：内聚 7 级评分（0~10分）与耦合 7 级分层图",
+                    "caption": "高内聚（追求功能内聚 10 分）、低耦合（追求数据耦合，杜绝内容耦合）",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 245\" width=\"100%\" style=\"max-width:600px;height:auto;display:block;font-family:'PingFang SC','Microsoft YaHei',sans-serif;\"><defs>\n  <marker id=\"mmd9-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n  </marker>\n  <marker id=\"mmd9-arr-teal\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0F766E\"/>\n  </marker>\n  <marker id=\"mmd9-arr-red\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#DC2626\"/>\n  </marker>\n  <marker id=\"mmd9-tri-open\" viewBox=\"0 0 12 12\" refX=\"11\" refY=\"6\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto\">\n    <path d=\"M 1 1 L 11 6 L 1 11 z\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  </marker>\n  <marker id=\"mmd9-open-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\">\n    <path d=\"M 1 1 L 9 5 L 1 9\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  </marker>\n</defs><rect x=\"0\" y=\"0\" width=\"600\" height=\"245\" rx=\"8\" fill=\"#FFFFFF\"/>\n        <!-- Left: Cohesion -->\n        <text x=\"155\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#065F46\">内聚度（模块内部紧密度：越高越好）</text>\n        <line x1=\"34\" y1=\"42\" x2=\"34\" y2=\"222\" stroke=\"#059669\" stroke-width=\"2.5\" marker-end=\"url(#mmd9-arr-teal)\"/>\n        <text x=\"18\" y=\"48\" font-size=\"11\" font-weight=\"700\" fill=\"#DC2626\">低</text>\n        <text x=\"18\" y=\"224\" font-size=\"11\" font-weight=\"700\" fill=\"#059669\">高</text>\n\n        <rect x=\"52\" y=\"36\" width=\"218\" height=\"23\" rx=\"5\" fill=\"#FEF2F2\" stroke=\"#EF4444\" stroke-width=\"1.3\"/>\n               <text x=\"64\" y=\"51.5\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1E293B\">偶然内聚</text>\n               <text x=\"260\" y=\"51.5\" text-anchor=\"end\" font-size=\"11.5\" font-weight=\"800\" fill=\"#EF4444\">0 分</text><rect x=\"52\" y=\"64\" width=\"218\" height=\"23\" rx=\"5\" fill=\"#FFF7ED\" stroke=\"#F97316\" stroke-width=\"1.3\"/>\n               <text x=\"64\" y=\"79.5\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1E293B\">逻辑内聚</text>\n               <text x=\"260\" y=\"79.5\" text-anchor=\"end\" font-size=\"11.5\" font-weight=\"800\" fill=\"#F97316\">1 分</text><rect x=\"52\" y=\"92\" width=\"218\" height=\"23\" rx=\"5\" fill=\"#FFFBEB\" stroke=\"#F59E0B\" stroke-width=\"1.3\"/>\n               <text x=\"64\" y=\"107.5\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1E293B\">时间内聚</text>\n               <text x=\"260\" y=\"107.5\" text-anchor=\"end\" font-size=\"11.5\" font-weight=\"800\" fill=\"#F59E0B\">3 分</text><rect x=\"52\" y=\"120\" width=\"218\" height=\"23\" rx=\"5\" fill=\"#FEFCE8\" stroke=\"#CA8A04\" stroke-width=\"1.3\"/>\n               <text x=\"64\" y=\"135.5\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1E293B\">过程内聚</text>\n               <text x=\"260\" y=\"135.5\" text-anchor=\"end\" font-size=\"11.5\" font-weight=\"800\" fill=\"#CA8A04\">5 分</text><rect x=\"52\" y=\"148\" width=\"218\" height=\"23\" rx=\"5\" fill=\"#F0FDF4\" stroke=\"#22C55E\" stroke-width=\"1.3\"/>\n               <text x=\"64\" y=\"163.5\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1E293B\">通信内聚</text>\n               <text x=\"260\" y=\"163.5\" text-anchor=\"end\" font-size=\"11.5\" font-weight=\"800\" fill=\"#22C55E\">7 分</text><rect x=\"52\" y=\"176\" width=\"218\" height=\"23\" rx=\"5\" fill=\"#ECFDF5\" stroke=\"#10B981\" stroke-width=\"1.3\"/>\n               <text x=\"64\" y=\"191.5\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1E293B\">信息内聚</text>\n               <text x=\"260\" y=\"191.5\" text-anchor=\"end\" font-size=\"11.5\" font-weight=\"800\" fill=\"#10B981\">9 分</text><rect x=\"52\" y=\"204\" width=\"218\" height=\"23\" rx=\"5\" fill=\"#D1FAE5\" stroke=\"#059669\" stroke-width=\"1.3\"/>\n               <text x=\"64\" y=\"219.5\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1E293B\">功能内聚（最佳）</text>\n               <text x=\"260\" y=\"219.5\" text-anchor=\"end\" font-size=\"11.5\" font-weight=\"800\" fill=\"#059669\">10 分</text>\n\n        <!-- Right: Coupling -->\n        <text x=\"448\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#9F1239\">耦合度（模块间依赖度：越低越好）</text>\n        <line x1=\"322\" y1=\"42\" x2=\"322\" y2=\"222\" stroke=\"#DC2626\" stroke-width=\"2.5\" marker-end=\"url(#mmd9-arr-red)\"/>\n        <text x=\"306\" y=\"48\" font-size=\"11\" font-weight=\"700\" fill=\"#059669\">低</text>\n        <text x=\"306\" y=\"224\" font-size=\"11\" font-weight=\"700\" fill=\"#DC2626\">强</text>\n\n        <rect x=\"340\" y=\"36\" width=\"234\" height=\"23\" rx=\"5\" fill=\"#D1FAE5\" stroke=\"#059669\" stroke-width=\"1.3\"/>\n               <text x=\"352\" y=\"51.5\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1E293B\">非直接耦合</text>\n               <text x=\"564\" y=\"51.5\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#059669\">低耦合</text><rect x=\"340\" y=\"64\" width=\"234\" height=\"23\" rx=\"5\" fill=\"#ECFDF5\" stroke=\"#10B981\" stroke-width=\"1.3\"/>\n               <text x=\"352\" y=\"79.5\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1E293B\">数据耦合（推荐）</text>\n               <text x=\"564\" y=\"79.5\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#10B981\">低耦合</text><rect x=\"340\" y=\"92\" width=\"234\" height=\"23\" rx=\"5\" fill=\"#F0FDF4\" stroke=\"#22C55E\" stroke-width=\"1.3\"/>\n               <text x=\"352\" y=\"107.5\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1E293B\">标记耦合（特征）</text>\n               <text x=\"564\" y=\"107.5\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#22C55E\">低耦合</text><rect x=\"340\" y=\"120\" width=\"234\" height=\"23\" rx=\"5\" fill=\"#FFFBEB\" stroke=\"#D97706\" stroke-width=\"1.3\"/>\n               <text x=\"352\" y=\"135.5\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1E293B\">控制耦合</text>\n               <text x=\"564\" y=\"135.5\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#D97706\">中耦合</text><rect x=\"340\" y=\"148\" width=\"234\" height=\"23\" rx=\"5\" fill=\"#FFF7ED\" stroke=\"#EA580C\" stroke-width=\"1.3\"/>\n               <text x=\"352\" y=\"163.5\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1E293B\">外部耦合</text>\n               <text x=\"564\" y=\"163.5\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#EA580C\">较高耦合</text><rect x=\"340\" y=\"176\" width=\"234\" height=\"23\" rx=\"5\" fill=\"#FEF2F2\" stroke=\"#EF4444\" stroke-width=\"1.3\"/>\n               <text x=\"352\" y=\"191.5\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1E293B\">公共耦合</text>\n               <text x=\"564\" y=\"191.5\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#EF4444\">较高耦合</text><rect x=\"340\" y=\"204\" width=\"234\" height=\"23\" rx=\"5\" fill=\"#FFE4E6\" stroke=\"#BE123C\" stroke-width=\"1.3\"/>\n               <text x=\"352\" y=\"219.5\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1E293B\">内容耦合（最差）</text>\n               <text x=\"564\" y=\"219.5\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"#BE123C\">强耦合</text>\n        </svg>"
+                  }
+                ]
+              },
+              {
+                "id": "ch4-arch-sc",
+                "title": "结构图（SC）与四大度量指标",
+                "mappedChapters": [
+                  "第 7 章 软件设计基础",
+                  "第 8 章 软件体系结构设计"
+                ],
+                "searchKeywords": [
+                  "结构图",
+                  "扇出",
+                  "扇入",
+                  "深度",
+                  "宽度"
+                ],
+                "details": [
+                  "作用：描述软件结构，反映模块之间的层次调用关系和联系（上层调下层，同层一般从左到右）。",
+                  "主要符号：矩形(模块)、实线箭头(调用)、空心圆尾箭头 ○→(数据信息)、实心圆尾箭头 ●→(控制信息)、底部菱形(条件调用)、弧形箭头(循环调用)。",
+                  "四大指标：深度(控制层数)、宽度(同一层模块总数)、扇出(直接控制下层模块数)、扇入(直接受多少上层模块控制)。"
+                ],
+                "keyPoints": [
+                  "设计准则：适当控制扇出（通常 3~4，不超过 7），提高公用模块的扇入，控制深度与宽度。"
+                ],
+                "diagrams": [
+                  {
+                    "id": "diag-sc-metrics",
+                    "title": "软件结构图（SC）：深度 / 宽度 / 扇出 / 扇入与传递符号图解",
+                    "caption": "深度=总层数，宽度=同层最多模块数，扇出=直接调用下层数，扇入=被上层调用数",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 228\" width=\"100%\" style=\"max-width:620px;height:auto;display:block;font-family:'PingFang SC','Microsoft YaHei',sans-serif;\"><defs>\n  <marker id=\"mmd10-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n  </marker>\n  <marker id=\"mmd10-arr-teal\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0F766E\"/>\n  </marker>\n  <marker id=\"mmd10-arr-red\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#DC2626\"/>\n  </marker>\n  <marker id=\"mmd10-tri-open\" viewBox=\"0 0 12 12\" refX=\"11\" refY=\"6\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto\">\n    <path d=\"M 1 1 L 11 6 L 1 11 z\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  </marker>\n  <marker id=\"mmd10-open-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\">\n    <path d=\"M 1 1 L 9 5 L 1 9\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  </marker>\n</defs><rect x=\"0\" y=\"0\" width=\"620\" height=\"228\" rx=\"8\" fill=\"#FFFFFF\"/>\n        <!-- Left tree -->\n        <text x=\"200\" y=\"20\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#1E3A8A\">结构图四大度量指标示意</text>\n        <line x1=\"24\" y1=\"36\" x2=\"24\" y2=\"196\" stroke=\"#0F766E\" stroke-width=\"1.6\" marker-start=\"url(#mmd10-arr-teal)\" marker-end=\"url(#mmd10-arr-teal)\"/>\n        <text x=\"14\" y=\"120\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0F766E\" transform=\"rotate(-90,14,120)\">深度 = 4</text>\n\n        <rect x=\"176\" y=\"34\" width=\"48\" height=\"26\" rx=\"4\" fill=\"#DBEAFE\" stroke=\"#2563EB\" stroke-width=\"1.6\"/>\n        <text x=\"200\" y=\"51\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#1E3A8A\">M</text>\n        <text x=\"268\" y=\"50\" font-size=\"10.5\" font-weight=\"700\" fill=\"#D97706\">← 扇出 = 3</text>\n\n        <!-- L2: A, B, C -->\n        <line x1=\"200\" y1=\"60\" x2=\"96\" y2=\"86\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n        <line x1=\"200\" y1=\"60\" x2=\"200\" y2=\"86\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n        <line x1=\"200\" y1=\"60\" x2=\"304\" y2=\"86\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n        <rect x=\"76\" y=\"86\" width=\"40\" height=\"24\" rx=\"4\" fill=\"#F8FAFC\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n               <text x=\"96\" y=\"102\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0F172A\">A</text><rect x=\"180\" y=\"86\" width=\"40\" height=\"24\" rx=\"4\" fill=\"#F8FAFC\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n               <text x=\"200\" y=\"102\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0F172A\">B</text><rect x=\"284\" y=\"86\" width=\"40\" height=\"24\" rx=\"4\" fill=\"#F8FAFC\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n               <text x=\"304\" y=\"102\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0F172A\">C</text>\n\n        <!-- L3: D, E, H, L, P -->\n        <line x1=\"96\" y1=\"110\" x2=\"66\" y2=\"134\" stroke=\"#334155\" stroke-width=\"1.3\"/>\n        <line x1=\"96\" y1=\"110\" x2=\"126\" y2=\"134\" stroke=\"#334155\" stroke-width=\"1.3\"/>\n        <line x1=\"200\" y1=\"110\" x2=\"200\" y2=\"134\" stroke=\"#334155\" stroke-width=\"1.3\"/>\n        <line x1=\"304\" y1=\"110\" x2=\"274\" y2=\"134\" stroke=\"#334155\" stroke-width=\"1.3\"/>\n        <line x1=\"304\" y1=\"110\" x2=\"334\" y2=\"134\" stroke=\"#334155\" stroke-width=\"1.3\"/>\n        <rect x=\"50\" y=\"134\" width=\"32\" height=\"22\" rx=\"4\" fill=\"#F8FAFC\" stroke=\"#334155\" stroke-width=\"1.3\"/>\n               <text x=\"66\" y=\"149\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0F172A\">D</text><rect x=\"110\" y=\"134\" width=\"32\" height=\"22\" rx=\"4\" fill=\"#F8FAFC\" stroke=\"#334155\" stroke-width=\"1.3\"/>\n               <text x=\"126\" y=\"149\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0F172A\">E</text><rect x=\"184\" y=\"134\" width=\"32\" height=\"22\" rx=\"4\" fill=\"#F8FAFC\" stroke=\"#334155\" stroke-width=\"1.3\"/>\n               <text x=\"200\" y=\"149\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0F172A\">H</text><rect x=\"258\" y=\"134\" width=\"32\" height=\"22\" rx=\"4\" fill=\"#F8FAFC\" stroke=\"#334155\" stroke-width=\"1.3\"/>\n               <text x=\"274\" y=\"149\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0F172A\">L</text><rect x=\"318\" y=\"134\" width=\"32\" height=\"22\" rx=\"4\" fill=\"#F8FAFC\" stroke=\"#334155\" stroke-width=\"1.3\"/>\n               <text x=\"334\" y=\"149\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0F172A\">P</text>\n\n        <!-- L4: T (high fan-in) -->\n        <line x1=\"126\" y1=\"156\" x2=\"200\" y2=\"180\" stroke=\"#334155\" stroke-width=\"1.3\"/>\n        <line x1=\"200\" y1=\"156\" x2=\"200\" y2=\"180\" stroke=\"#334155\" stroke-width=\"1.3\"/>\n        <line x1=\"274\" y1=\"156\" x2=\"200\" y2=\"180\" stroke=\"#334155\" stroke-width=\"1.3\"/>\n        <rect x=\"180\" y=\"180\" width=\"40\" height=\"24\" rx=\"4\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.6\"/>\n        <text x=\"200\" y=\"196\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"800\" fill=\"#064E3B\">T</text>\n        <text x=\"266\" y=\"196\" font-size=\"10.5\" font-weight=\"700\" fill=\"#059669\">← 扇入 = 3</text>\n\n        <line x1=\"50\" y1=\"214\" x2=\"350\" y2=\"214\" stroke=\"#7C3AED\" stroke-width=\"1.5\" marker-start=\"url(#mmd10-arr)\" marker-end=\"url(#mmd10-arr)\"/>\n        <text x=\"200\" y=\"225\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#6D28D9\">宽度（第3层最多 = 5）</text>\n\n        <!-- Right: SC Symbols Legend -->\n        <rect x=\"396\" y=\"24\" width=\"208\" height=\"190\" rx=\"8\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\"/>\n        <text x=\"500\" y=\"44\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#0F172A\">SC 核心符号图例</text>\n\n        <circle cx=\"422\" cy=\"70\" r=\"4.5\" fill=\"#FFFFFF\" stroke=\"#0284C7\" stroke-width=\"1.8\"/>\n        <line x1=\"427\" y1=\"70\" x2=\"464\" y2=\"70\" stroke=\"#0284C7\" stroke-width=\"1.6\" marker-end=\"url(#mmd10-arr)\"/>\n        <text x=\"474\" y=\"74\" font-size=\"11\" font-weight=\"600\" fill=\"#1E293B\">空心圆尾：数据信息</text>\n\n        <circle cx=\"422\" cy=\"102\" r=\"4.5\" fill=\"#DC2626\"/>\n        <line x1=\"427\" y1=\"102\" x2=\"464\" y2=\"102\" stroke=\"#DC2626\" stroke-width=\"1.6\" marker-end=\"url(#mmd10-arr-red)\"/>\n        <text x=\"474\" y=\"106\" font-size=\"11\" font-weight=\"600\" fill=\"#1E293B\">实心圆尾：控制信息</text>\n\n        <polygon points=\"442,126 452,135 442,144 432,135\" fill=\"#FEF3C7\" stroke=\"#D97706\" stroke-width=\"1.5\"/>\n        <line x1=\"436\" y1=\"140\" x2=\"424\" y2=\"152\" stroke=\"#334155\" stroke-width=\"1.3\"/>\n        <line x1=\"448\" y1=\"140\" x2=\"460\" y2=\"152\" stroke=\"#334155\" stroke-width=\"1.3\"/>\n        <text x=\"474\" y=\"142\" font-size=\"11\" font-weight=\"600\" fill=\"#1E293B\">菱形：条件调用</text>\n\n        <line x1=\"426\" y1=\"172\" x2=\"426\" y2=\"198\" stroke=\"#334155\" stroke-width=\"1.3\"/>\n        <line x1=\"454\" y1=\"172\" x2=\"454\" y2=\"198\" stroke=\"#334155\" stroke-width=\"1.3\"/>\n        <path d=\"M418,186 A22,12 0 1,1 462,186\" fill=\"none\" stroke=\"#7C3AED\" stroke-width=\"1.6\" marker-end=\"url(#mmd10-arr)\"/>\n        <text x=\"474\" y=\"190\" font-size=\"11\" font-weight=\"600\" fill=\"#1E293B\">弧箭头：循环调用</text>\n        </svg>"
+                  }
+                ]
+              },
+              {
+                "id": "ch4-arch-hipo",
+                "title": "HIPO 图（H 图 + IPO 图）",
+                "mappedChapters": [
+                  "第 8 章 软件体系结构设计",
+                  "第 10 章 软件详细设计"
+                ],
+                "searchKeywords": [
+                  "HIPO",
+                  "IPO",
+                  "数据流图转换"
+                ],
+                "details": [
+                  "总体结构图（H 图）：利用数据流程图转换法，将顶层/一级/二级/三级 DFD 对应映射为结构图顶层/第一/二/三层模块。",
+                  "模块描述（IPO 图）：描述单个模块的输入（Input）、处理（Process）、输出（Output）以及系统名、模块代码、调用/被调用模块。"
+                ]
+              },
+              {
+                "id": "ch4-arch-ood",
+                "title": "面向对象设计（OOD）与 UML 类图",
+                "mappedChapters": [
+                  "第 7 章 软件设计基础",
+                  "第 8 章 软件体系结构设计"
+                ],
+                "searchKeywords": [
+                  "类图",
+                  "可见性",
+                  "依赖",
+                  "泛化",
+                  "关联",
+                  "实现"
+                ],
+                "details": [
+                  "OOD 任务与原则：将 OOA 模型转为 OOM 设计模型；遵循抽象、信息隐藏（封装）、模块化/高内聚、低耦合、可重用原则。",
+                  "类的构成：类名（名词首字母大写，正体可实例化，斜体抽象类）、属性（[可见性]属性名[:类型][=初始值]）、操作（[可见性]操作名([参数]):返回类型）、职责栏。",
+                  "四种可见性：+ 公有(public)、- 私有(private，默认)、# 保护(protected，类及派生类)、~ 包内可见(package)。"
+                ],
+                "keyPoints": [
+                  "类图四大关系箭头必考：",
+                  "① 依赖（虚线箭头 --->）：方法参数/局部变量临时使用；",
+                  "② 泛化（实线空心三角 ──▷）：子类继承父类；",
+                  "③ 关联（实线 —— / 单向实线箭头 ──>）：成员变量长期持有引用；",
+                  "④ 实现（虚线空心三角 --▷）：类实现接口。"
+                ],
+                "diagrams": [
+                  {
+                    "id": "diag-uml-class",
+                    "title": "UML 类图：Student 类构成与四大关系箭头速查",
+                    "caption": "可见性：+ 公有、- 私有、# 保护、~ 包内；牢记依赖/泛化/关联/实现的虚实与箭头形状",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 228\" width=\"100%\" style=\"max-width:640px;height:auto;display:block;font-family:'PingFang SC','Microsoft YaHei',sans-serif;\"><defs>\n  <marker id=\"mmd11-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n  </marker>\n  <marker id=\"mmd11-arr-teal\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0F766E\"/>\n  </marker>\n  <marker id=\"mmd11-arr-red\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#DC2626\"/>\n  </marker>\n  <marker id=\"mmd11-tri-open\" viewBox=\"0 0 12 12\" refX=\"11\" refY=\"6\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto\">\n    <path d=\"M 1 1 L 11 6 L 1 11 z\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  </marker>\n  <marker id=\"mmd11-open-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\">\n    <path d=\"M 1 1 L 9 5 L 1 9\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  </marker>\n</defs><rect x=\"0\" y=\"0\" width=\"640\" height=\"228\" rx=\"8\" fill=\"#FFFFFF\"/>\n        <!-- Student Class Box -->\n        <rect x=\"20\" y=\"22\" width=\"198\" height=\"184\" rx=\"6\" fill=\"#FFFBEB\" stroke=\"#D97706\" stroke-width=\"1.8\"/>\n        <rect x=\"20\" y=\"22\" width=\"198\" height=\"32\" rx=\"6\" fill=\"#FEF3C7\" stroke=\"#D97706\" stroke-width=\"1.8\"/>\n        <text x=\"119\" y=\"43\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"800\" fill=\"#78350F\">Student</text>\n        <line x1=\"20\" y1=\"98\" x2=\"218\" y2=\"98\" stroke=\"#D97706\" stroke-width=\"1.3\"/>\n        <text x=\"30\" y=\"72\" font-size=\"11.5\" font-family=\"Consolas,monospace\" fill=\"#1E293B\">- studentId: String</text>\n        <text x=\"30\" y=\"89\" font-size=\"11.5\" font-family=\"Consolas,monospace\" fill=\"#1E293B\">- studentName: String</text>\n        <line x1=\"20\" y1=\"152\" x2=\"218\" y2=\"152\" stroke=\"#D97706\" stroke-width=\"1.3\"/>\n        <text x=\"30\" y=\"118\" font-size=\"11.5\" font-family=\"Consolas,monospace\" fill=\"#065F46\">+ attendLesson(): void</text>\n        <text x=\"30\" y=\"135\" font-size=\"11.5\" font-family=\"Consolas,monospace\" fill=\"#B45309\"># doSports(): void</text>\n        <text x=\"30\" y=\"148\" font-size=\"10.5\" font-family=\"Consolas,monospace\" fill=\"#9F1239\">- showName(): void</text>\n        <text x=\"30\" y=\"170\" font-size=\"10.5\" font-weight=\"700\" fill=\"#78350F\">职责说明：</text>\n        <text x=\"30\" y=\"186\" font-size=\"10.5\" fill=\"#475569\">完成课程学习并通过考试；</text>\n        <text x=\"30\" y=\"200\" font-size=\"10.5\" fill=\"#475569\">完成毕业论文并通过答辩。</text>\n\n        <!-- Right: 4 Class Relationships -->\n        <text x=\"430\" y=\"24\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1E3A8A\">类间四大关系（实/虚线 + 箭头形状）</text>\n\n        <!-- 1. Dependency -->\n        <rect x=\"242\" y=\"38\" width=\"76\" height=\"28\" rx=\"4\" fill=\"#F8FAFC\" stroke=\"#334155\"/>\n        <text x=\"280\" y=\"56\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\">Person</text>\n        <line x1=\"318\" y1=\"52\" x2=\"404\" y2=\"52\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-dasharray=\"5,3\" marker-end=\"url(#mmd11-open-arr)\"/>\n        <rect x=\"408\" y=\"38\" width=\"70\" height=\"28\" rx=\"4\" fill=\"#F8FAFC\" stroke=\"#334155\"/>\n        <text x=\"443\" y=\"56\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\">Car</text>\n        <text x=\"492\" y=\"56\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0F766E\">依赖（虚线箭头）</text>\n\n        <!-- 2. Generalization -->\n        <rect x=\"242\" y=\"82\" width=\"76\" height=\"28\" rx=\"4\" fill=\"#F8FAFC\" stroke=\"#334155\"/>\n        <text x=\"280\" y=\"100\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\">Bird / Dog</text>\n        <line x1=\"318\" y1=\"96\" x2=\"404\" y2=\"96\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#mmd11-tri-open)\"/>\n        <rect x=\"408\" y=\"82\" width=\"70\" height=\"28\" rx=\"4\" fill=\"#F8FAFC\" stroke=\"#334155\"/>\n        <text x=\"443\" y=\"100\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\">Animal</text>\n        <text x=\"492\" y=\"100\" font-size=\"11.5\" font-weight=\"700\" fill=\"#2563EB\">泛化（实线空心三角）</text>\n\n        <!-- 3. Association -->\n        <rect x=\"242\" y=\"126\" width=\"76\" height=\"28\" rx=\"4\" fill=\"#F8FAFC\" stroke=\"#334155\"/>\n        <text x=\"280\" y=\"144\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\">Customer</text>\n        <line x1=\"318\" y1=\"140\" x2=\"404\" y2=\"140\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#mmd11-open-arr)\"/>\n        <rect x=\"408\" y=\"126\" width=\"70\" height=\"28\" rx=\"4\" fill=\"#F8FAFC\" stroke=\"#334155\"/>\n        <text x=\"443\" y=\"144\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\">Address</text>\n        <text x=\"492\" y=\"144\" font-size=\"11.5\" font-weight=\"700\" fill=\"#7C3AED\">关联（实线/单向箭头）</text>\n\n        <!-- 4. Realization -->\n        <rect x=\"242\" y=\"170\" width=\"76\" height=\"28\" rx=\"4\" fill=\"#F8FAFC\" stroke=\"#334155\"/>\n        <text x=\"280\" y=\"188\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\">ImplClass</text>\n        <line x1=\"318\" y1=\"184\" x2=\"404\" y2=\"184\" stroke=\"#334155\" stroke-width=\"1.6\" stroke-dasharray=\"5,3\" marker-end=\"url(#mmd11-tri-open)\"/>\n        <rect x=\"408\" y=\"170\" width=\"70\" height=\"28\" rx=\"4\" fill=\"#F8FAFC\" stroke=\"#334155\"/>\n        <text x=\"443\" y=\"188\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\">&lt;&lt;Iface&gt;&gt;</text>\n        <text x=\"492\" y=\"188\" font-size=\"11.5\" font-weight=\"700\" fill=\"#BE123C\">实现（虚线空心三角）</text>\n        </svg>"
+                  }
+                ]
+              },
+              {
+                "id": "ch4-arch-deploy",
+                "title": "UML 部署图",
+                "mappedChapters": [
+                  "第 8 章 软件体系结构设计",
+                  "第 14 章 软件部署"
+                ],
+                "searchKeywords": [
+                  "部署图",
+                  "节点",
+                  "处理器"
+                ],
+                "details": [
+                  "作用：描述系统硬件的物理拓扑结构以及节点上运行的软件工件。",
+                  "节点（3D 立方体）：处理器节点（具备计算能力，如服务器）与设备节点（无计算能力，如显示器、打印机）。",
+                  "关系：节点间的通信路径（实线连线并标注通信协议，如千兆以太网、<<TCP/IP>>）。"
+                ],
+                "diagrams": [
+                  {
+                    "id": "diag-uml-deploy",
+                    "title": "UML 部署图案例：应用服务器 ↔ 数据库服务器物理拓扑",
+                    "caption": "三维立方体表示硬件节点（处理器/设备），连线标注通信协议（千兆以太网 / TCP/IP）",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 152\" width=\"100%\" style=\"max-width:560px;height:auto;display:block;font-family:'PingFang SC','Microsoft YaHei',sans-serif;\"><defs>\n  <marker id=\"mmd12-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n  </marker>\n  <marker id=\"mmd12-arr-teal\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0F766E\"/>\n  </marker>\n  <marker id=\"mmd12-arr-red\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#DC2626\"/>\n  </marker>\n  <marker id=\"mmd12-tri-open\" viewBox=\"0 0 12 12\" refX=\"11\" refY=\"6\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto\">\n    <path d=\"M 1 1 L 11 6 L 1 11 z\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  </marker>\n  <marker id=\"mmd12-open-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\">\n    <path d=\"M 1 1 L 9 5 L 1 9\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  </marker>\n</defs><rect x=\"0\" y=\"0\" width=\"560\" height=\"152\" rx=\"8\" fill=\"#FFFFFF\"/>\n        <!-- Node 1: App Server -->\n        <polygon points=\"36,36 52,22 212,22 196,36\" fill=\"#E0F2FE\" stroke=\"#0284C7\" stroke-width=\"1.6\"/>\n        <polygon points=\"196,36 212,22 212,114 196,128\" fill=\"#BAE6FD\" stroke=\"#0284C7\" stroke-width=\"1.6\"/>\n        <rect x=\"36\" y=\"36\" width=\"160\" height=\"92\" fill=\"#F0F9FF\" stroke=\"#0284C7\" stroke-width=\"1.6\"/>\n        <text x=\"116\" y=\"56\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#0369A1\">&lt;&lt;application server&gt;&gt;</text>\n        <text x=\"116\" y=\"73\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#0C4A6E\">应用服务器（处理器）</text>\n        <rect x=\"54\" y=\"84\" width=\"124\" height=\"32\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#0284C7\" stroke-width=\"1.2\"/>\n        <text x=\"116\" y=\"104\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#1E293B\">Web / EJB 运行环境</text>\n\n        <!-- Comm Link -->\n        <line x1=\"212\" y1=\"76\" x2=\"348\" y2=\"76\" stroke=\"#334155\" stroke-width=\"2\"/>\n        <rect x=\"234\" y=\"50\" width=\"92\" height=\"20\" rx=\"4\" fill=\"#FEF3C7\" stroke=\"#D97706\" stroke-width=\"1\"/>\n        <text x=\"280\" y=\"64\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#78350F\">&lt;&lt;TCP/IP&gt;&gt;</text>\n        <text x=\"280\" y=\"94\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">千兆以太网通信路径</text>\n\n        <!-- Node 2: DB Server -->\n        <polygon points=\"348,36 364,22 524,22 508,36\" fill=\"#EDE9FE\" stroke=\"#7C3AED\" stroke-width=\"1.6\"/>\n        <polygon points=\"508,36 524,22 524,114 508,128\" fill=\"#DDD6FE\" stroke=\"#7C3AED\" stroke-width=\"1.6\"/>\n        <rect x=\"348\" y=\"36\" width=\"160\" height=\"92\" fill=\"#F5F3FF\" stroke=\"#7C3AED\" stroke-width=\"1.6\"/>\n        <text x=\"428\" y=\"56\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6D28D9\">&lt;&lt;database server&gt;&gt;</text>\n        <text x=\"428\" y=\"73\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#4C1D95\">数据库服务器（处理器）</text>\n        <rect x=\"366\" y=\"84\" width=\"124\" height=\"32\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#7C3AED\" stroke-width=\"1.2\"/>\n        <text x=\"428\" y=\"104\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#1E293B\">Oracle / SQL DBMS</text>\n        </svg>"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ch4-detail",
+            "title": "二、详细设计",
+            "subtitle": "图形工具 · PDL · 序列图 · 活动图",
+            "videoTimestamp": 1950,
+            "mappedChapters": [
+              "第 10 章 软件详细设计"
+            ],
+            "searchKeywords": [
+              "详细设计",
+              "程序流程图",
+              "盒图",
+              "N-S图",
+              "PAD",
+              "判定表",
+              "PDL",
+              "顺序图",
+              "活动图"
+            ],
+            "details": [
+              "详细阐述总体设计中每个模块的内部算法与交互过程。"
+            ],
+            "children": [
+              {
+                "id": "ch4-detail-flow",
+                "title": "图形工具：程序流程图",
+                "videoTimestamp": 2037,
+                "mappedChapters": [
+                  "第 10 章 软件详细设计"
+                ],
+                "searchKeywords": [
+                  "程序流程图",
+                  "伪码",
+                  "控制结构"
+                ],
+                "details": [
+                  "作用：用于描述程序控制流程（15 项标准符号：起止、输入输出、处理、预处理、预定义处理、判断、循环上下限、文档、连接/换页、流向、并行、注释等）。",
+                  "五种基本控制结构：①顺序型 ②选择型(IF) ③先判定型循环(DO-WHILE) ④后判定型循环(DO-UNTIL) ⑤多情况选择型(CASE)。",
+                  "视频 33:57 真题：START / IF A THEN X1; DO UNTIL B ELSE X2; Y END IF; Z; STOP。",
+                  "答案要点（34:07）：A(T)→执行 X1→判 B（F 回到 X1 上方形成后判定循环，T 汇入 Z）；A(F)→X2→Y→汇入 Z→STOP。"
+                ],
+                "keyPoints": [
+                  "区分易错点：DO-WHILE 先判后做；DO-UNTIL 先做后判，条件为假(F)继续循环、为真(T)跳出！"
+                ],
+                "diagrams": [
+                  {
+                    "id": "diag-flowchart-ex3357",
+                    "title": "程序流程图试题标准答案（视频 33:57 伪码画流程图）",
+                    "caption": "重点：DO UNTIL B 为后判定循环——先执行 X1 再判 B，B 为 F 回到 X1 上方继续循环，B 为 T 退出汇入 Z",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" width=\"100%\" style=\"max-width:600px;height:auto;display:block;font-family:'PingFang SC','Microsoft YaHei',sans-serif;\"><defs>\n  <marker id=\"mmd13-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n  </marker>\n  <marker id=\"mmd13-arr-teal\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0F766E\"/>\n  </marker>\n  <marker id=\"mmd13-arr-red\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#DC2626\"/>\n  </marker>\n  <marker id=\"mmd13-tri-open\" viewBox=\"0 0 12 12\" refX=\"11\" refY=\"6\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto\">\n    <path d=\"M 1 1 L 11 6 L 1 11 z\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  </marker>\n  <marker id=\"mmd13-open-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\">\n    <path d=\"M 1 1 L 9 5 L 1 9\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  </marker>\n</defs><rect x=\"0\" y=\"0\" width=\"600\" height=\"310\" rx=\"8\" fill=\"#FFFFFF\"/>\n        <!-- Left: Pseudocode card -->\n        <rect x=\"18\" y=\"24\" width=\"194\" height=\"248\" rx=\"8\" fill=\"#0F172A\"/>\n        <text x=\"32\" y=\"48\" font-size=\"12\" font-weight=\"700\" fill=\"#38BDF8\">题目伪码（33:57）</text>\n        <text x=\"32\" y=\"76\" font-size=\"12.5\" font-family=\"Consolas,monospace\" fill=\"#F8FAFC\">START</text>\n        <text x=\"32\" y=\"98\" font-size=\"12.5\" font-family=\"Consolas,monospace\" fill=\"#FDE68A\">  IF A THEN</text>\n        <text x=\"32\" y=\"120\" font-size=\"12.5\" font-family=\"Consolas,monospace\" fill=\"#A7F3D0\">    X1</text>\n        <text x=\"32\" y=\"142\" font-size=\"12.5\" font-family=\"Consolas,monospace\" fill=\"#FCA5A5\">    DO UNTIL B</text>\n        <text x=\"32\" y=\"164\" font-size=\"12.5\" font-family=\"Consolas,monospace\" fill=\"#FDE68A\">  ELSE</text>\n        <text x=\"32\" y=\"186\" font-size=\"12.5\" font-family=\"Consolas,monospace\" fill=\"#BAE6FD\">    X2</text>\n        <text x=\"32\" y=\"208\" font-size=\"12.5\" font-family=\"Consolas,monospace\" fill=\"#BAE6FD\">    Y</text>\n        <text x=\"32\" y=\"230\" font-size=\"12.5\" font-family=\"Consolas,monospace\" fill=\"#FDE68A\">  END IF</text>\n        <text x=\"32\" y=\"250\" font-size=\"12.5\" font-family=\"Consolas,monospace\" fill=\"#F8FAFC\">  Z  /  STOP</text>\n\n        <!-- Right: Flowchart Answer -->\n        <rect x=\"358\" y=\"14\" width=\"84\" height=\"28\" rx=\"14\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.8\"/>\n        <text x=\"400\" y=\"33\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#064E3B\">START</text>\n        <line x1=\"400\" y1=\"42\" x2=\"400\" y2=\"58\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#mmd13-arr)\"/>\n\n        <!-- Diamond A -->\n        <polygon points=\"400,60 444,82 400,104 356,82\" fill=\"#FEF3C7\" stroke=\"#D97706\" stroke-width=\"1.8\"/>\n        <text x=\"400\" y=\"87\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#78350F\">A</text>\n\n        <!-- T Branch (Left: X1 + DO UNTIL B) -->\n        <path d=\"M356,82 L308,82 L308,116\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#mmd13-arr)\"/>\n        <text x=\"334\" y=\"75\" font-size=\"11.5\" font-weight=\"800\" fill=\"#059669\">T</text>\n\n        <rect x=\"274\" y=\"118\" width=\"68\" height=\"30\" rx=\"4\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.7\"/>\n        <text x=\"308\" y=\"138\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#1E3A8A\">X1</text>\n        <line x1=\"308\" y1=\"148\" x2=\"308\" y2=\"168\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#mmd13-arr)\"/>\n\n        <polygon points=\"308,170 344,190 308,210 272,190\" fill=\"#FFF1F2\" stroke=\"#E11D48\" stroke-width=\"1.8\"/>\n        <text x=\"308\" y=\"195\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#881337\">B</text>\n\n        <!-- Loop back F -->\n        <path d=\"M272,190 L242,190 L242,108 L305,108\" fill=\"none\" stroke=\"#DC2626\" stroke-width=\"1.7\" marker-end=\"url(#mmd13-arr-red)\"/>\n        <text x=\"256\" y=\"183\" font-size=\"11\" font-weight=\"800\" fill=\"#DC2626\">F</text>\n        <text x=\"242\" y=\"101\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#DC2626\">循环回X1前</text>\n\n        <!-- Exit B (T) -->\n        <path d=\"M308,210 L308,228 L398,228\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n        <text x=\"318\" y=\"222\" font-size=\"11\" font-weight=\"800\" fill=\"#059669\">T</text>\n\n        <!-- F Branch (Right: X2 -> Y) -->\n        <path d=\"M444,82 L500,82 L500,116\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#mmd13-arr)\"/>\n        <text x=\"468\" y=\"75\" font-size=\"11.5\" font-weight=\"800\" fill=\"#DC2626\">F</text>\n\n        <rect x=\"466\" y=\"118\" width=\"68\" height=\"30\" rx=\"4\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.7\"/>\n        <text x=\"500\" y=\"138\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#1E3A8A\">X2</text>\n        <line x1=\"500\" y1=\"148\" x2=\"500\" y2=\"168\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#mmd13-arr)\"/>\n\n        <rect x=\"466\" y=\"170\" width=\"68\" height=\"30\" rx=\"4\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.7\"/>\n        <text x=\"500\" y=\"190\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#1E3A8A\">Y</text>\n\n        <path d=\"M500,200 L500,228 L402,228\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n\n        <!-- Merge -> Z -> STOP -->\n        <line x1=\"400\" y1=\"228\" x2=\"400\" y2=\"241\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#mmd13-arr)\"/>\n        <rect x=\"366\" y=\"243\" width=\"68\" height=\"26\" rx=\"4\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.7\"/>\n        <text x=\"400\" y=\"261\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#1E3A8A\">Z</text>\n        <line x1=\"400\" y1=\"269\" x2=\"400\" y2=\"278\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#mmd13-arr)\"/>\n        <rect x=\"362\" y=\"280\" width=\"76\" height=\"24\" rx=\"12\" fill=\"#FFF1F2\" stroke=\"#E11D48\" stroke-width=\"1.6\"/>\n        <text x=\"400\" y=\"296\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"800\" fill=\"#881337\">STOP</text>\n        </svg>"
+                  }
+                ]
+              },
+              {
+                "id": "ch4-detail-ns-pad",
+                "title": "图形工具：盒图（N-S图）& 问题分析图（PAD）",
+                "videoTimestamp": 2059,
+                "mappedChapters": [
+                  "第 10 章 软件详细设计"
+                ],
+                "searchKeywords": [
+                  "N-S",
+                  "盒图",
+                  "PAD"
+                ],
+                "details": [
+                  "盒图（N-S 图）：无流程线，强制结构化，用嵌套矩形盒表达顺序、选择、WHILE、UNTIL、CASE 五种基本控制结构。",
+                  "问题分析图（PAD）：使用二维树形结构和图形符号表示五种基本控制结构，支持递归展开，易于直接转换为高级语言代码。"
+                ],
+                "diagrams": [
+                  {
+                    "id": "diag-ns-pad-structures",
+                    "title": "盒图（N-S图）五种基本控制结构速览",
+                    "caption": "N-S 图完全取消流程线，所有结构严格嵌套；PAD 图以二维树形向右展开，支持递归",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 152\" width=\"100%\" style=\"max-width:640px;height:auto;display:block;font-family:'PingFang SC','Microsoft YaHei',sans-serif;\"><defs>\n  <marker id=\"mmd14-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n  </marker>\n  <marker id=\"mmd14-arr-teal\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0F766E\"/>\n  </marker>\n  <marker id=\"mmd14-arr-red\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#DC2626\"/>\n  </marker>\n  <marker id=\"mmd14-tri-open\" viewBox=\"0 0 12 12\" refX=\"11\" refY=\"6\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto\">\n    <path d=\"M 1 1 L 11 6 L 1 11 z\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  </marker>\n  <marker id=\"mmd14-open-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\">\n    <path d=\"M 1 1 L 9 5 L 1 9\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  </marker>\n</defs><rect x=\"0\" y=\"0\" width=\"640\" height=\"152\" rx=\"8\" fill=\"#FFFFFF\"/>\n        <!-- 1. Sequence -->\n        <rect x=\"18\" y=\"24\" width=\"84\" height=\"44\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.6\"/>\n        <text x=\"60\" y=\"51\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1E3A8A\">A</text>\n        <rect x=\"18\" y=\"68\" width=\"84\" height=\"44\" fill=\"#E0F2FE\" stroke=\"#2563EB\" stroke-width=\"1.6\"/>\n        <text x=\"60\" y=\"95\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1E3A8A\">B</text>\n        <text x=\"60\" y=\"134\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">① 顺序型</text>\n\n        <!-- 2. Selection -->\n        <rect x=\"122\" y=\"24\" width=\"110\" height=\"88\" fill=\"#FFFFFF\" stroke=\"#059669\" stroke-width=\"1.6\"/>\n        <polygon points=\"122,24 232,24 177,60\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.4\"/>\n        <line x1=\"122\" y1=\"60\" x2=\"232\" y2=\"60\" stroke=\"#059669\" stroke-width=\"1.4\"/>\n        <line x1=\"177\" y1=\"60\" x2=\"177\" y2=\"112\" stroke=\"#059669\" stroke-width=\"1.4\"/>\n        <text x=\"177\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#064E3B\">P</text>\n        <text x=\"136\" y=\"55\" font-size=\"10.5\" font-weight=\"700\" fill=\"#059669\">T</text>\n        <text x=\"214\" y=\"55\" font-size=\"10.5\" font-weight=\"700\" fill=\"#DC2626\">F</text>\n        <text x=\"150\" y=\"90\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0F172A\">A</text>\n        <text x=\"204\" y=\"90\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0F172A\">B</text>\n        <text x=\"177\" y=\"134\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">② 选择型</text>\n\n        <!-- 3. DO-WHILE -->\n        <rect x=\"252\" y=\"24\" width=\"104\" height=\"88\" fill=\"#FEF3C7\" stroke=\"#D97706\" stroke-width=\"1.6\"/>\n        <rect x=\"276\" y=\"52\" width=\"80\" height=\"60\" fill=\"#FFFFFF\" stroke=\"#D97706\" stroke-width=\"1.5\"/>\n        <text x=\"304\" y=\"42\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#78350F\">WHILE P</text>\n        <text x=\"316\" y=\"86\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0F172A\">S</text>\n        <text x=\"304\" y=\"134\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">③ WHILE型</text>\n\n        <!-- 4. DO-UNTIL -->\n        <rect x=\"376\" y=\"24\" width=\"104\" height=\"88\" fill=\"#FFF1F2\" stroke=\"#E11D48\" stroke-width=\"1.6\"/>\n        <rect x=\"400\" y=\"24\" width=\"80\" height=\"60\" fill=\"#FFFFFF\" stroke=\"#E11D48\" stroke-width=\"1.5\"/>\n        <text x=\"440\" y=\"58\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0F172A\">S</text>\n        <text x=\"428\" y=\"102\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#881337\">UNTIL P</text>\n        <text x=\"428\" y=\"134\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">④ UNTIL型</text>\n\n        <!-- 5. CASE -->\n        <rect x=\"500\" y=\"24\" width=\"122\" height=\"88\" fill=\"#FFFFFF\" stroke=\"#7C3AED\" stroke-width=\"1.6\"/>\n        <line x1=\"500\" y1=\"54\" x2=\"622\" y2=\"54\" stroke=\"#7C3AED\" stroke-width=\"1.4\"/>\n        <line x1=\"500\" y1=\"24\" x2=\"540\" y2=\"54\" stroke=\"#7C3AED\" stroke-width=\"1.2\"/>\n        <line x1=\"622\" y1=\"24\" x2=\"582\" y2=\"54\" stroke=\"#7C3AED\" stroke-width=\"1.2\"/>\n        <line x1=\"540\" y1=\"54\" x2=\"540\" y2=\"112\" stroke=\"#7C3AED\" stroke-width=\"1.3\"/>\n        <line x1=\"582\" y1=\"54\" x2=\"582\" y2=\"112\" stroke=\"#7C3AED\" stroke-width=\"1.3\"/>\n        <text x=\"561\" y=\"42\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#4C1D95\">CASE P</text>\n        <text x=\"520\" y=\"86\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\">A1</text>\n        <text x=\"561\" y=\"86\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\">A2</text>\n        <text x=\"602\" y=\"86\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\">An</text>\n        <text x=\"561\" y=\"134\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">⑤ CASE多分支</text>\n        </svg>"
+                  }
+                ]
+              },
+              {
+                "id": "ch4-detail-dt",
+                "title": "图形工具：判定表 & 判定树",
+                "mappedChapters": [
+                  "第 10 章 软件详细设计"
+                ],
+                "searchKeywords": [
+                  "判定表",
+                  "判定树"
+                ],
+                "details": [
+                  "判定表：适合描述多条件组合与对应动作的复杂逻辑（四象限：条件桩/条件项/动作桩/动作项）。案例：职工重新分配工作（年龄3档 × 性别2档 × 文化3档 = 18 列原始表，再合并无关项 '-' 逐步化简）。",
+                  "判定树：判定表的图形化树形等价形式，直观易读（案例：按里程 1000km 与时间 4 小时/欠款 60 天决定服务或供货策略）。"
+                ],
+                "diagrams": [
+                  {
+                    "id": "diag-decision-tree",
+                    "title": "判定树例题答案（航空服务策略判定树）",
+                    "caption": "判定树直观展示“里程”与“时间”两层条件组合对应的 4 条结果路径",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 175\" width=\"100%\" style=\"max-width:560px;height:auto;display:block;font-family:'PingFang SC','Microsoft YaHei',sans-serif;\"><defs>\n  <marker id=\"mmd15-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n  </marker>\n  <marker id=\"mmd15-arr-teal\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0F766E\"/>\n  </marker>\n  <marker id=\"mmd15-arr-red\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#DC2626\"/>\n  </marker>\n  <marker id=\"mmd15-tri-open\" viewBox=\"0 0 12 12\" refX=\"11\" refY=\"6\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto\">\n    <path d=\"M 1 1 L 11 6 L 1 11 z\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  </marker>\n  <marker id=\"mmd15-open-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\">\n    <path d=\"M 1 1 L 9 5 L 1 9\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  </marker>\n</defs><rect x=\"0\" y=\"0\" width=\"560\" height=\"175\" rx=\"8\" fill=\"#FFFFFF\"/>\n        <rect x=\"20\" y=\"70\" width=\"90\" height=\"34\" rx=\"6\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.7\"/>\n        <text x=\"65\" y=\"92\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#1E3A8A\">服务规则</text>\n\n        <path d=\"M110,87 L154,48 L228,48\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n        <text x=\"190\" y=\"42\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0F766E\">里程 &lt; 1000km</text>\n        <path d=\"M110,87 L154,128 L228,128\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n        <text x=\"190\" y=\"122\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#7C3AED\">里程 ≥ 1000km</text>\n\n        <!-- Sub-branches top -->\n        <path d=\"M228,48 L268,28 L354,28\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n        <text x=\"312\" y=\"23\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">时间 &lt; 4小时</text>\n        <rect x=\"358\" y=\"14\" width=\"178\" height=\"26\" rx=\"5\" fill=\"#FFF1F2\" stroke=\"#E11D48\" stroke-width=\"1.3\"/>\n        <text x=\"447\" y=\"31\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#881337\">不供应餐饮</text>\n\n        <path d=\"M228,48 L268,68 L354,68\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n        <text x=\"312\" y=\"63\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">时间 ≥ 4小时</text>\n        <rect x=\"358\" y=\"54\" width=\"178\" height=\"26\" rx=\"5\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.3\"/>\n        <text x=\"447\" y=\"71\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#064E3B\">免费茶水、免费餐</text>\n\n        <!-- Sub-branches bottom -->\n        <path d=\"M228,128 L268,108 L354,108\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n        <text x=\"312\" y=\"103\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">时间 &lt; 4小时</text>\n        <rect x=\"358\" y=\"94\" width=\"178\" height=\"26\" rx=\"5\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.3\"/>\n        <text x=\"447\" y=\"111\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#064E3B\">免费茶水、免费餐</text>\n\n        <path d=\"M228,128 L268,148 L354,148\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n        <text x=\"312\" y=\"143\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">时间 ≥ 4小时</text>\n        <rect x=\"358\" y=\"134\" width=\"178\" height=\"26\" rx=\"5\" fill=\"#FEF3C7\" stroke=\"#D97706\" stroke-width=\"1.4\"/>\n        <text x=\"447\" y=\"151\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#78350F\">免费茶水、免费餐、送小礼物</text>\n        </svg>"
+                  }
+                ]
+              },
+              {
+                "id": "ch4-detail-pdl",
+                "title": "语言工具：过程设计语言（PDL）",
+                "videoTimestamp": 2160,
+                "mappedChapters": [
+                  "第 10 章 软件详细设计"
+                ],
+                "searchKeywords": [
+                  "PDL",
+                  "过程设计语言",
+                  "伪码"
+                ],
+                "details": [
+                  "即描述性伪码，只允许使用三种基本逻辑结构：顺序结构、选择结构、循环结构。"
+                ]
+              },
+              {
+                "id": "ch4-detail-seq",
+                "title": "UML 序列图（顺序图）",
+                "mappedChapters": [
+                  "第 10 章 软件详细设计"
+                ],
+                "searchKeywords": [
+                  "序列图",
+                  "顺序图",
+                  "生命线",
+                  "激活"
+                ],
+                "details": [
+                  "作用：描述对象行为的交互视图，强调对象间消息传递的时间顺序（时间自上而下递增）。",
+                  "四大组成：对象（对象名:类名 / 仅对象名 / :类名匿名对象，带下划线）、生命线（垂直虚线）、消息、激活（生命线上的竖向细长矩形条）。",
+                  "四类消息：①简单消息（不区分同步异步） ②异步消息（开放箭头，发送后不等待继续工作） ③同步消息（实心三角箭头，等待返回消息虚线箭头） ④自反消息（对象发给自身）。"
+                ],
+                "diagrams": [
+                  {
+                    "id": "diag-uml-sequence",
+                    "title": "UML 序列图（顺序图）交互案例：客户 / 收银员 / 收银机",
+                    "caption": "包含对象框（带下划线）、垂直虚线生命线、竖向激活条、同步/自反/返回消息箭头",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 220\" width=\"100%\" style=\"max-width:560px;height:auto;display:block;font-family:'PingFang SC','Microsoft YaHei',sans-serif;\"><defs>\n  <marker id=\"mmd16-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n  </marker>\n  <marker id=\"mmd16-arr-teal\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0F766E\"/>\n  </marker>\n  <marker id=\"mmd16-arr-red\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#DC2626\"/>\n  </marker>\n  <marker id=\"mmd16-tri-open\" viewBox=\"0 0 12 12\" refX=\"11\" refY=\"6\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto\">\n    <path d=\"M 1 1 L 11 6 L 1 11 z\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  </marker>\n  <marker id=\"mmd16-open-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\">\n    <path d=\"M 1 1 L 9 5 L 1 9\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  </marker>\n</defs><rect x=\"0\" y=\"0\" width=\"560\" height=\"220\" rx=\"8\" fill=\"#FFFFFF\"/>\n        <!-- Objects -->\n        <rect x=\"38\" y=\"14\" width=\"104\" height=\"32\" rx=\"4\" fill=\"#FEF9C3\" stroke=\"#CA8A04\" stroke-width=\"1.6\"/>\n               <text x=\"90\" y=\"35\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" text-decoration=\"underline\" fill=\"#713F12\">客户</text>\n               <line x1=\"90\" y1=\"46\" x2=\"90\" y2=\"206\" stroke=\"#64748B\" stroke-width=\"1.4\" stroke-dasharray=\"5,4\"/><rect x=\"228\" y=\"14\" width=\"104\" height=\"32\" rx=\"4\" fill=\"#FEF9C3\" stroke=\"#CA8A04\" stroke-width=\"1.6\"/>\n               <text x=\"280\" y=\"35\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" text-decoration=\"underline\" fill=\"#713F12\">收银员</text>\n               <line x1=\"280\" y1=\"46\" x2=\"280\" y2=\"206\" stroke=\"#64748B\" stroke-width=\"1.4\" stroke-dasharray=\"5,4\"/><rect x=\"418\" y=\"14\" width=\"104\" height=\"32\" rx=\"4\" fill=\"#FEF9C3\" stroke=\"#CA8A04\" stroke-width=\"1.6\"/>\n               <text x=\"470\" y=\"35\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" text-decoration=\"underline\" fill=\"#713F12\">收银机: 硬件</text>\n               <line x1=\"470\" y1=\"46\" x2=\"470\" y2=\"206\" stroke=\"#64748B\" stroke-width=\"1.4\" stroke-dasharray=\"5,4\"/>\n\n        <!-- Activations -->\n        <rect x=\"84\" y=\"64\" width=\"12\" height=\"126\" fill=\"#E0F2FE\" stroke=\"#0284C7\" stroke-width=\"1.3\"/>\n        <rect x=\"274\" y=\"72\" width=\"12\" height=\"110\" fill=\"#E0F2FE\" stroke=\"#0284C7\" stroke-width=\"1.3\"/>\n        <rect x=\"464\" y=\"94\" width=\"12\" height=\"62\" fill=\"#E0F2FE\" stroke=\"#0284C7\" stroke-width=\"1.3\"/>\n\n        <!-- Messages -->\n        <line x1=\"96\" y1=\"76\" x2=\"272\" y2=\"76\" stroke=\"#334155\" stroke-width=\"1.7\" marker-end=\"url(#mmd16-arr)\"/>\n        <text x=\"184\" y=\"70\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#0F172A\">1: 提交商品（同步消息）</text>\n\n        <line x1=\"286\" y1=\"98\" x2=\"462\" y2=\"98\" stroke=\"#334155\" stroke-width=\"1.7\" marker-end=\"url(#mmd16-arr)\"/>\n        <text x=\"374\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#0F172A\">2: 扫码录入</text>\n\n        <!-- Self message -->\n        <path d=\"M476,112 L512,112 L512,130 L478,130\" fill=\"none\" stroke=\"#7C3AED\" stroke-width=\"1.5\" marker-end=\"url(#mmd16-arr)\"/>\n        <text x=\"518\" y=\"124\" font-size=\"10\" font-weight=\"700\" fill=\"#6D28D9\">自反</text>\n\n        <line x1=\"464\" y1=\"150\" x2=\"288\" y2=\"150\" stroke=\"#0F766E\" stroke-width=\"1.5\" stroke-dasharray=\"5,3\" marker-end=\"url(#mmd16-open-arr)\"/>\n        <text x=\"374\" y=\"144\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0F766E\">3: 返回金额（返回消息）</text>\n\n        <line x1=\"274\" y1=\"178\" x2=\"98\" y2=\"178\" stroke=\"#0F766E\" stroke-width=\"1.5\" stroke-dasharray=\"5,3\" marker-end=\"url(#mmd16-open-arr)\"/>\n        <text x=\"184\" y=\"172\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0F766E\">4: 打印小票并找零</text>\n        </svg>"
+                  }
+                ]
+              },
+              {
+                "id": "ch4-detail-act",
+                "title": "UML 活动图",
+                "mappedChapters": [
+                  "第 10 章 软件详细设计"
+                ],
+                "searchKeywords": [
+                  "活动图",
+                  "泳道",
+                  "分叉",
+                  "汇合",
+                  "对象流"
+                ],
+                "details": [
+                  "作用：描述操作执行过程中的角色、工作流、规则和对象流转。",
+                  "核心元素：动作状态（原子最小单位）、活动状态（非原子，可含 entry/do/exit）、组合活动（嵌套子活动）。",
+                  "控制流：分叉与汇合（粗黑同步条，表示并发拆合）；分支与合并（菱形条件判定与路径合并）。",
+                  "泳道：纵向分区按执行者/对象分组，活动不可跨越泳道但转移箭头可以跨越。",
+                  "对象流：矩形对象框（对象名:类名 + 状态）与动作间用虚线箭头连接。"
+                ],
+                "diagrams": [
+                  {
+                    "id": "diag-uml-activity",
+                    "title": "UML 活动图核心元素综合图：分叉汇合 + 泳道 + 对象流",
+                    "caption": "粗黑同步条表示并发分叉与汇合；纵向分隔线为泳道；虚线箭头连接矩形对象流节点",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 580 220\" width=\"100%\" style=\"max-width:580px;height:auto;display:block;font-family:'PingFang SC','Microsoft YaHei',sans-serif;\"><defs>\n  <marker id=\"mmd17-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n  </marker>\n  <marker id=\"mmd17-arr-teal\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0F766E\"/>\n  </marker>\n  <marker id=\"mmd17-arr-red\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#DC2626\"/>\n  </marker>\n  <marker id=\"mmd17-tri-open\" viewBox=\"0 0 12 12\" refX=\"11\" refY=\"6\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto\">\n    <path d=\"M 1 1 L 11 6 L 1 11 z\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  </marker>\n  <marker id=\"mmd17-open-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\">\n    <path d=\"M 1 1 L 9 5 L 1 9\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  </marker>\n</defs><rect x=\"0\" y=\"0\" width=\"580\" height=\"220\" rx=\"8\" fill=\"#FFFFFF\"/>\n        <!-- Swimlanes -->\n        <rect x=\"16\" y=\"14\" width=\"274\" height=\"192\" fill=\"#F8FAFC\" stroke=\"#94A3B8\" stroke-width=\"1.3\"/>\n        <rect x=\"290\" y=\"14\" width=\"274\" height=\"192\" fill=\"#F8FAFC\" stroke=\"#94A3B8\" stroke-width=\"1.3\"/>\n        <rect x=\"16\" y=\"14\" width=\"274\" height=\"26\" fill=\"#E0F2FE\" stroke=\"#94A3B8\" stroke-width=\"1.3\"/>\n        <rect x=\"290\" y=\"14\" width=\"274\" height=\"26\" fill=\"#FEF3C7\" stroke=\"#94A3B8\" stroke-width=\"1.3\"/>\n        <text x=\"153\" y=\"31\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#0C4A6E\">泳道 A：客户</text>\n        <text x=\"427\" y=\"31\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#78350F\">泳道 B：订单系统</text>\n\n        <!-- Start -> Submit -->\n        <circle cx=\"54\" cy=\"72\" r=\"8\" fill=\"#0F172A\"/>\n        <line x1=\"62\" y1=\"72\" x2=\"98\" y2=\"72\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#mmd17-arr)\"/>\n        <rect x=\"102\" y=\"54\" width=\"110\" height=\"36\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#0284C7\" stroke-width=\"1.6\"/>\n        <text x=\"157\" y=\"77\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0C4A6E\">提交订单</text>\n\n        <!-- Object flow -->\n        <line x1=\"157\" y1=\"90\" x2=\"157\" y2=\"128\" stroke=\"#7C3AED\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\" marker-end=\"url(#mmd17-open-arr)\"/>\n        <rect x=\"92\" y=\"132\" width=\"130\" height=\"36\" fill=\"#F5F3FF\" stroke=\"#7C3AED\" stroke-width=\"1.5\"/>\n        <text x=\"157\" y=\"148\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#4C1D95\">订单: Order</text>\n        <text x=\"157\" y=\"162\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6D28D9\">[已创建]</text>\n\n        <!-- Cross swimlane to Fork bar -->\n        <line x1=\"212\" y1=\"72\" x2=\"328\" y2=\"72\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#mmd17-arr)\"/>\n        <rect x=\"332\" y=\"54\" width=\"6\" height=\"84\" rx=\"2\" fill=\"#0F172A\"/>\n        <text x=\"335\" y=\"152\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#0F172A\">分叉</text>\n\n        <!-- Parallel branches -->\n        <line x1=\"338\" y1=\"72\" x2=\"372\" y2=\"72\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#mmd17-arr)\"/>\n        <rect x=\"376\" y=\"56\" width=\"84\" height=\"32\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.5\"/>\n        <text x=\"418\" y=\"76\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#064E3B\">扣减库存</text>\n\n        <line x1=\"338\" y1=\"120\" x2=\"372\" y2=\"120\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#mmd17-arr)\"/>\n        <rect x=\"376\" y=\"104\" width=\"84\" height=\"32\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.5\"/>\n        <text x=\"418\" y=\"124\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#064E3B\">生成运单</text>\n\n        <!-- Join bar -->\n        <line x1=\"460\" y1=\"72\" x2=\"492\" y2=\"72\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#mmd17-arr)\"/>\n        <line x1=\"460\" y1=\"120\" x2=\"492\" y2=\"120\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#mmd17-arr)\"/>\n        <rect x=\"496\" y=\"54\" width=\"6\" height=\"84\" rx=\"2\" fill=\"#0F172A\"/>\n        <text x=\"499\" y=\"152\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#0F172A\">汇合</text>\n\n        <!-- End -->\n        <line x1=\"502\" y1=\"96\" x2=\"530\" y2=\"96\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#mmd17-arr)\"/>\n        <circle cx=\"542\" cy=\"96\" r=\"9\" fill=\"#FFFFFF\" stroke=\"#0F172A\" stroke-width=\"1.8\"/>\n        <circle cx=\"542\" cy=\"96\" r=\"5\" fill=\"#0F172A\"/>\n        </svg>"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch5",
+        "title": "五、软件测试与维护",
+        "subtitle": "测试阶段 · 黑盒测试 · 白盒逻辑覆盖",
+        "colorKey": "rose",
+        "videoTimestamp": 2365,
+        "mappedChapters": [
+          "第 13 章 软件测试",
+          "第 15 章 软件维护和演化"
+        ],
+        "searchKeywords": [
+          "软件测试",
+          "黑盒测试",
+          "白盒测试",
+          "等价类",
+          "边界值",
+          "因果图",
+          "逻辑覆盖"
+        ],
+        "children": [
+          {
+            "id": "ch5-overview",
+            "title": "测试概述与阶段对应（V 模型）",
+            "videoTimestamp": 2365,
+            "mappedChapters": [
+              "第 13 章 软件测试"
+            ],
+            "searchKeywords": [
+              "测试目的",
+              "单元测试",
+              "集成测试",
+              "确认测试"
+            ],
+            "details": [
+              "作用：发现程序错误，衡量软件质量。",
+              "目的：尽可能多地找到软件中隐藏的错误，而不是证明程序是正确的！",
+              "过程：自底向上，逐步集成（单元测试 → 集成测试 → 确认测试）。",
+              "阶段对应：详细设计/源程序 ↔ 单元测试；概要设计 ↔ 集成测试；需求分析说明书 ↔ 确认测试。"
+            ],
+            "keyPoints": [
+              "必考判断/简答：测试的目的是发现错误，不是证明程序无错！"
+            ],
+            "diagrams": [
+              {
+                "id": "diag-test-vmodel",
+                "title": "测试阶段与开发阶段对应关系（V 型与文档对应链）",
+                "caption": "自底向上逐步集成：单元测试 ↔ 详细设计/代码；集成测试 ↔ 概要设计；确认测试 ↔ 需求分析",
+                "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 162\" width=\"100%\" style=\"max-width:600px;height:auto;display:block;font-family:'PingFang SC','Microsoft YaHei',sans-serif;\"><defs>\n  <marker id=\"mmd18-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n  </marker>\n  <marker id=\"mmd18-arr-teal\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0F766E\"/>\n  </marker>\n  <marker id=\"mmd18-arr-red\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#DC2626\"/>\n  </marker>\n  <marker id=\"mmd18-tri-open\" viewBox=\"0 0 12 12\" refX=\"11\" refY=\"6\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto\">\n    <path d=\"M 1 1 L 11 6 L 1 11 z\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  </marker>\n  <marker id=\"mmd18-open-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\">\n    <path d=\"M 1 1 L 9 5 L 1 9\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  </marker>\n</defs><rect x=\"0\" y=\"0\" width=\"600\" height=\"162\" rx=\"8\" fill=\"#FFFFFF\"/>\n        <!-- Top row: Dev -->\n        <rect x=\"24\" y=\"18\" width=\"122\" height=\"36\" rx=\"6\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.6\"/>\n               <text x=\"85\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0F172A\">需求分析说明书</text><rect x=\"168\" y=\"18\" width=\"122\" height=\"36\" rx=\"6\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.6\"/>\n               <text x=\"229\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0F172A\">概要设计说明书</text><rect x=\"312\" y=\"18\" width=\"122\" height=\"36\" rx=\"6\" fill=\"#FEF3C7\" stroke=\"#D97706\" stroke-width=\"1.6\"/>\n               <text x=\"373\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0F172A\">详细设计说明书</text><rect x=\"456\" y=\"18\" width=\"122\" height=\"36\" rx=\"6\" fill=\"#F5F3FF\" stroke=\"#7C3AED\" stroke-width=\"1.6\"/>\n               <text x=\"517\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0F172A\">源程序代码</text>\n        <line x1=\"146\" y1=\"36\" x2=\"164\" y2=\"36\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#mmd18-arr)\"/>\n        <line x1=\"290\" y1=\"36\" x2=\"308\" y2=\"36\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#mmd18-arr)\"/>\n        <line x1=\"434\" y1=\"36\" x2=\"452\" y2=\"36\" stroke=\"#334155\" stroke-width=\"1.5\" marker-end=\"url(#mmd18-arr)\"/>\n\n        <!-- Bottom row: Test -->\n        <rect x=\"24\" y=\"106\" width=\"150\" height=\"36\" rx=\"6\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.8\"/>\n               <text x=\"99\" y=\"128\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0F172A\">确认测试（验证需求）</text><rect x=\"196\" y=\"106\" width=\"150\" height=\"36\" rx=\"6\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.8\"/>\n               <text x=\"271\" y=\"128\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0F172A\">集成测试（验证接口）</text><rect x=\"390\" y=\"106\" width=\"150\" height=\"36\" rx=\"6\" fill=\"#FEF3C7\" stroke=\"#D97706\" stroke-width=\"1.8\"/>\n               <text x=\"465\" y=\"128\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0F172A\">单元测试（白盒模块）</text>\n\n        <!-- Bottom-up test flow -->\n        <line x1=\"390\" y1=\"124\" x2=\"350\" y2=\"124\" stroke=\"#E11D48\" stroke-width=\"1.8\" marker-end=\"url(#mmd18-arr-red)\"/>\n        <line x1=\"196\" y1=\"124\" x2=\"178\" y2=\"124\" stroke=\"#E11D48\" stroke-width=\"1.8\" marker-end=\"url(#mmd18-arr-red)\"/>\n\n        <!-- Vertical correspondence arrows -->\n        <line x1=\"85\" y1=\"54\" x2=\"85\" y2=\"104\" stroke=\"#2563EB\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\" marker-start=\"url(#mmd18-arr)\" marker-end=\"url(#mmd18-arr)\"/>\n        <line x1=\"246\" y1=\"54\" x2=\"262\" y2=\"104\" stroke=\"#059669\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\" marker-start=\"url(#mmd18-arr)\" marker-end=\"url(#mmd18-arr)\"/>\n        <line x1=\"388\" y1=\"54\" x2=\"442\" y2=\"104\" stroke=\"#D97706\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\" marker-start=\"url(#mmd18-arr)\" marker-end=\"url(#mmd18-arr)\"/>\n        <line x1=\"514\" y1=\"54\" x2=\"486\" y2=\"104\" stroke=\"#7C3AED\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\" marker-start=\"url(#mmd18-arr)\" marker-end=\"url(#mmd18-arr)\"/>\n        </svg>"
+              }
+            ]
+          },
+          {
+            "id": "ch5-blackbox",
+            "title": "黑盒测试（功能测试）",
+            "subtitle": "只看外部接口，不看内部逻辑",
+            "mappedChapters": [
+              "第 13 章 软件测试"
+            ],
+            "searchKeywords": [
+              "黑盒测试",
+              "等价类",
+              "边界值",
+              "因果图"
+            ],
+            "details": [
+              "特点：测试人员只需知道软件的界面和外部接口规格，不必考虑程序内部逻辑结构。"
+            ],
+            "children": [
+              {
+                "id": "ch5-bb-eq",
+                "title": "1. 等价类划分法",
+                "mappedChapters": [
+                  "第 13 章 软件测试"
+                ],
+                "searchKeywords": [
+                  "等价类"
+                ],
+                "details": [
+                  "两步法：①划分等价类（有效等价类=合理有意义输入；无效等价类=不合理无意义输入） ②建立等价类表并选取测试用例。",
+                  "5 条划分原则：范围/个数(1有效+2无效)、集合/必须条件(1有效+1无效)、布尔量(1有效+1无效)、一组分别处理的值(每值1有效+1无效)、必须遵守的规则(1有效+若干违反规则的无效)。",
+                  "案例 5（Pascal 标识符，字母开头、1~8 有效字符、最大 80、先说明再使用）：共划分 15 个等价类，用 9 个测试用例全覆盖。"
+                ],
+                "keyPoints": [
+                  "选例黄金法则：1 条用例尽可能多覆盖【有效等价类】；1 条用例只能覆盖【1 个】未覆盖的【无效等价类】！"
+                ],
+                "diagrams": [
+                  {
+                    "id": "diag-eq-axis",
+                    "title": "等价类划分原则 1 数轴示意（1 ≤ 项数 ≤ 999）",
+                    "caption": "范围条件划分为 1 个有效等价类 + 2 个无效等价类；无效等价类必须每条用例单独覆盖 1 个",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 104\" width=\"100%\" style=\"max-width:560px;height:auto;display:block;font-family:'PingFang SC','Microsoft YaHei',sans-serif;\"><defs>\n  <marker id=\"mmd19-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n  </marker>\n  <marker id=\"mmd19-arr-teal\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0F766E\"/>\n  </marker>\n  <marker id=\"mmd19-arr-red\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#DC2626\"/>\n  </marker>\n  <marker id=\"mmd19-tri-open\" viewBox=\"0 0 12 12\" refX=\"11\" refY=\"6\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto\">\n    <path d=\"M 1 1 L 11 6 L 1 11 z\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  </marker>\n  <marker id=\"mmd19-open-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\">\n    <path d=\"M 1 1 L 9 5 L 1 9\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  </marker>\n</defs><rect x=\"0\" y=\"0\" width=\"560\" height=\"104\" rx=\"8\" fill=\"#FFFFFF\"/>\n        <line x1=\"28\" y1=\"58\" x2=\"532\" y2=\"58\" stroke=\"#334155\" stroke-width=\"2\" marker-end=\"url(#mmd19-arr)\"/>\n        <rect x=\"44\" y=\"48\" width=\"130\" height=\"20\" rx=\"4\" fill=\"#FFE4E6\" stroke=\"#E11D48\" stroke-width=\"1.3\"/>\n        <rect x=\"178\" y=\"46\" width=\"204\" height=\"24\" rx=\"4\" fill=\"#D1FAE5\" stroke=\"#059669\" stroke-width=\"1.8\"/>\n        <rect x=\"386\" y=\"48\" width=\"130\" height=\"20\" rx=\"4\" fill=\"#FFE4E6\" stroke=\"#E11D48\" stroke-width=\"1.3\"/>\n\n        <text x=\"109\" y=\"62\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#9F1239\">项数 &lt; 1</text>\n        <text x=\"280\" y=\"62\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#065F46\">1 ≤ 项数 ≤ 999</text>\n        <text x=\"451\" y=\"62\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#9F1239\">项数 &gt; 999</text>\n\n        <text x=\"109\" y=\"34\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#DC2626\">无效等价类 ①</text>\n        <text x=\"280\" y=\"34\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"800\" fill=\"#059669\">有效等价类</text>\n        <text x=\"451\" y=\"34\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#DC2626\">无效等价类 ②</text>\n\n        <circle cx=\"178\" cy=\"58\" r=\"4\" fill=\"#059669\"/>\n        <circle cx=\"382\" cy=\"58\" r=\"4\" fill=\"#059669\"/>\n        <text x=\"178\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0F172A\">1</text>\n        <text x=\"382\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0F172A\">999</text>\n        </svg>"
+                  }
+                ]
+              },
+              {
+                "id": "ch5-bb-bva",
+                "title": "2. 边界值分析法",
+                "mappedChapters": [
+                  "第 13 章 软件测试"
+                ],
+                "searchKeywords": [
+                  "边界值"
+                ],
+                "details": [
+                  "基本思想：大量错误发生在输入/输出范围边界，选取正好等于、刚刚大于、刚刚小于边界的值。",
+                  "两条原则：①范围边界取端点及刚超出端点的值；②个数边界取最大、最小、最大+1、最小-1。",
+                  "案例 6（三角形边长整数 1~100）：固定两腰 50，第三边取 1(等腰)、2(等腰)、50(等边)、99(等腰)、100(非三角形)。"
+                ],
+                "diagrams": [
+                  {
+                    "id": "diag-bva-triangle",
+                    "title": "边界值分析案例 6：三角形边长（1~100）测试用例表",
+                    "caption": "固定两腰取正常中间值 50，另一边取最小值 1、次小值 2、正常值 50、次大值 99、最大值 100",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 186\" width=\"100%\" style=\"max-width:560px;height:auto;display:block;font-family:'PingFang SC','Microsoft YaHei',sans-serif;\"><defs>\n  <marker id=\"mmd20-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n  </marker>\n  <marker id=\"mmd20-arr-teal\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0F766E\"/>\n  </marker>\n  <marker id=\"mmd20-arr-red\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#DC2626\"/>\n  </marker>\n  <marker id=\"mmd20-tri-open\" viewBox=\"0 0 12 12\" refX=\"11\" refY=\"6\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto\">\n    <path d=\"M 1 1 L 11 6 L 1 11 z\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  </marker>\n  <marker id=\"mmd20-open-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\">\n    <path d=\"M 1 1 L 9 5 L 1 9\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  </marker>\n</defs><rect x=\"0\" y=\"0\" width=\"560\" height=\"186\" rx=\"8\" fill=\"#FFFFFF\"/>\n        <rect x=\"20\" y=\"16\" width=\"520\" height=\"28\" rx=\"4\" fill=\"#DBEAEE\" stroke=\"#9EB5C4\"/>\n        <text x=\"72\" y=\"34\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"800\" fill=\"#18334A\">测试用例</text>\n        <text x=\"166\" y=\"34\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"800\" fill=\"#18334A\">边长 a</text>\n        <text x=\"242\" y=\"34\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"800\" fill=\"#18334A\">边长 b</text>\n        <text x=\"318\" y=\"34\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"800\" fill=\"#18334A\">边长 c（边界）</text>\n        <text x=\"454\" y=\"34\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"800\" fill=\"#18334A\">预期输出</text>\n\n        \n              <rect x=\"20\" y=\"44\" width=\"520\" height=\"26\" fill=\"#FFFFFF\" stroke=\"#E2E8F0\"/>\n              <text x=\"72\" y=\"61\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0F172A\">Test 1</text>\n              <text x=\"166\" y=\"61\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#334155\">50</text>\n              <text x=\"242\" y=\"61\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#334155\">50</text>\n              <text x=\"318\" y=\"61\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#B45309\">1（下边界）</text>\n              <text x=\"454\" y=\"61\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#059669\">等腰三角形</text>\n            \n              <rect x=\"20\" y=\"70\" width=\"520\" height=\"26\" fill=\"#F8FAFC\" stroke=\"#E2E8F0\"/>\n              <text x=\"72\" y=\"87\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0F172A\">Test 2</text>\n              <text x=\"166\" y=\"87\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#334155\">50</text>\n              <text x=\"242\" y=\"87\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#334155\">50</text>\n              <text x=\"318\" y=\"87\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#B45309\">2（次下界）</text>\n              <text x=\"454\" y=\"87\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#059669\">等腰三角形</text>\n            \n              <rect x=\"20\" y=\"96\" width=\"520\" height=\"26\" fill=\"#FFFFFF\" stroke=\"#E2E8F0\"/>\n              <text x=\"72\" y=\"113\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0F172A\">Test 3</text>\n              <text x=\"166\" y=\"113\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#334155\">50</text>\n              <text x=\"242\" y=\"113\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#334155\">50</text>\n              <text x=\"318\" y=\"113\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#B45309\">50（正常值）</text>\n              <text x=\"454\" y=\"113\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0284C7\">等边三角形</text>\n            \n              <rect x=\"20\" y=\"122\" width=\"520\" height=\"26\" fill=\"#F8FAFC\" stroke=\"#E2E8F0\"/>\n              <text x=\"72\" y=\"139\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0F172A\">Test 4</text>\n              <text x=\"166\" y=\"139\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#334155\">50</text>\n              <text x=\"242\" y=\"139\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#334155\">50</text>\n              <text x=\"318\" y=\"139\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#B45309\">99（次上界）</text>\n              <text x=\"454\" y=\"139\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#059669\">等腰三角形</text>\n            \n              <rect x=\"20\" y=\"148\" width=\"520\" height=\"26\" fill=\"#FFF1F2\" stroke=\"#E2E8F0\"/>\n              <text x=\"72\" y=\"165\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0F172A\">Test 5</text>\n              <text x=\"166\" y=\"165\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#334155\">50</text>\n              <text x=\"242\" y=\"165\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#334155\">50</text>\n              <text x=\"318\" y=\"165\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#B45309\">100（上边界）</text>\n              <text x=\"454\" y=\"165\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#DC2626\">非三角形（50+50=100）</text>\n            \n        </svg>"
+                  }
+                ]
+              },
+              {
+                "id": "ch5-bb-ceg",
+                "title": "3. 因果图法",
+                "mappedChapters": [
+                  "第 13 章 软件测试"
+                ],
+                "searchKeywords": [
+                  "因果图",
+                  "约束"
+                ],
+                "details": [
+                  "思想：将输入条件作为“因”、输出作为“果”，画因果网络图后转换为判定表生成测试用例，擅长处理多输入条件组合。",
+                  "5 步骤：1.分析规格 → 2.标识因果 → 3.画因果图加约束 → 4.转为判定表 → 5.每列作为一个测试用例。",
+                  "4 个基本符号：恒等、非(~)、或(∨)、与(∧)（0 不出现，1 出现）。",
+                  "5 种约束符号：E 互斥(不能同为1)、I 包含(不能同为0)、O 唯一(仅有一个为1)、R 要求(a=1则b=1)、M 强制屏蔽(a=1则b=0)。",
+                  "经典案例（首字符 #/* 且次字符为数字则修改文件，否则报 N/M）：c1(#), c2(*) 间加 E 约束经 ∨ 得中间结点 11，转 8 列判定表（2 列不可能，产出 6 条有效用例）。"
+                ],
+                "diagrams": [
+                  {
+                    "id": "diag-ceg-case",
+                    "title": "因果图经典例题答案（首字符 #/* 且次字符为数字 → 修改文件）",
+                    "caption": "c1 与 c2 间加互斥约束 E，经 ∨ 得中间结点 11；再转 8 列判定表（前 2 列因 E 约束不可能，得 6 条用例）",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 228\" width=\"100%\" style=\"max-width:600px;height:auto;display:block;font-family:'PingFang SC','Microsoft YaHei',sans-serif;\"><defs>\n  <marker id=\"mmd21-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n  </marker>\n  <marker id=\"mmd21-arr-teal\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0F766E\"/>\n  </marker>\n  <marker id=\"mmd21-arr-red\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#DC2626\"/>\n  </marker>\n  <marker id=\"mmd21-tri-open\" viewBox=\"0 0 12 12\" refX=\"11\" refY=\"6\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto\">\n    <path d=\"M 1 1 L 11 6 L 1 11 z\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  </marker>\n  <marker id=\"mmd21-open-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\">\n    <path d=\"M 1 1 L 9 5 L 1 9\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  </marker>\n</defs><rect x=\"0\" y=\"0\" width=\"600\" height=\"228\" rx=\"8\" fill=\"#FFFFFF\"/>\n        <!-- Left Causes -->\n        <circle cx=\"132\" cy=\"48\" r=\"18\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.8\"/>\n        <text x=\"132\" y=\"53\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1E3A8A\">c1</text>\n        <text x=\"104\" y=\"52\" text-anchor=\"end\" font-size=\"11\" font-weight=\"600\" fill=\"#1E293B\">首字符是 #</text>\n\n        <circle cx=\"132\" cy=\"112\" r=\"18\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.8\"/>\n        <text x=\"132\" y=\"117\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1E3A8A\">c2</text>\n        <text x=\"104\" y=\"116\" text-anchor=\"end\" font-size=\"11\" font-weight=\"600\" fill=\"#1E293B\">首字符是 *</text>\n\n        <!-- E constraint -->\n        <path d=\"M114,56 Q96,80 114,104\" fill=\"none\" stroke=\"#DC2626\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>\n        <rect x=\"92\" y=\"71\" width=\"16\" height=\"17\" rx=\"3\" fill=\"#FFF1F2\" stroke=\"#DC2626\"/>\n        <text x=\"100\" y=\"83\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"800\" fill=\"#DC2626\">E</text>\n\n        <circle cx=\"132\" cy=\"182\" r=\"18\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.8\"/>\n        <text x=\"132\" y=\"187\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1E3A8A\">c3</text>\n        <text x=\"104\" y=\"186\" text-anchor=\"end\" font-size=\"11\" font-weight=\"600\" fill=\"#1E293B\">次字符是数字</text>\n\n        <!-- Intermediate node 11 -->\n        <line x1=\"150\" y1=\"50\" x2=\"262\" y2=\"78\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n        <line x1=\"150\" y1=\"110\" x2=\"262\" y2=\"84\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n        <path d=\"M222,64 Q236,81 222,98\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"1.8\"/>\n        <text x=\"206\" y=\"85\" font-size=\"13\" font-weight=\"800\" fill=\"#0F766E\">∨</text>\n\n        <circle cx=\"282\" cy=\"81\" r=\"19\" fill=\"#FEF3C7\" stroke=\"#D97706\" stroke-width=\"1.8\"/>\n        <text x=\"282\" y=\"86\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#78350F\">11</text>\n        <text x=\"282\" y=\"54\" text-anchor=\"middle\" font-size=\"10\" fill=\"#B45309\">中间结点</text>\n\n        <!-- Effects -->\n        <circle cx=\"446\" cy=\"48\" r=\"18\" fill=\"#FFF1F2\" stroke=\"#E11D48\" stroke-width=\"1.8\"/>\n        <text x=\"446\" y=\"53\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#881337\">e1</text>\n        <text x=\"472\" y=\"52\" font-size=\"11.5\" font-weight=\"700\" fill=\"#9F1239\">给出信息 N</text>\n\n        <circle cx=\"446\" cy=\"118\" r=\"18\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.8\"/>\n        <text x=\"446\" y=\"123\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#064E3B\">e2</text>\n        <text x=\"472\" y=\"122\" font-size=\"11.5\" font-weight=\"700\" fill=\"#065F46\">修改文件</text>\n\n        <circle cx=\"446\" cy=\"182\" r=\"18\" fill=\"#FFF1F2\" stroke=\"#E11D48\" stroke-width=\"1.8\"/>\n        <text x=\"446\" y=\"187\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#881337\">e3</text>\n        <text x=\"472\" y=\"186\" font-size=\"11.5\" font-weight=\"700\" fill=\"#9F1239\">给出信息 M</text>\n\n        <!-- 11 --~--> e1 -->\n        <line x1=\"300\" y1=\"76\" x2=\"426\" y2=\"50\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#mmd21-arr)\"/>\n        <text x=\"364\" y=\"56\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#DC2626\">~</text>\n\n        <!-- 11 & c3 --^--> e2 -->\n        <line x1=\"300\" y1=\"86\" x2=\"426\" y2=\"116\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n        <line x1=\"150\" y1=\"178\" x2=\"426\" y2=\"122\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n        <path d=\"M388,104 Q374,120 388,136\" fill=\"none\" stroke=\"#059669\" stroke-width=\"1.8\"/>\n        <text x=\"364\" y=\"124\" font-size=\"13\" font-weight=\"800\" fill=\"#059669\">∧</text>\n\n        <!-- c3 --~--> e3 -->\n        <line x1=\"150\" y1=\"182\" x2=\"426\" y2=\"182\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#mmd21-arr)\"/>\n        <text x=\"364\" y=\"176\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#DC2626\">~</text>\n\n        <text x=\"300\" y=\"216\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">6 条用例：#1(改文件) · #A(报M) · *1(改文件) · *A(报M) · A1(报N) · AA(报N和M)</text>\n        </svg>"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ch5-whitebox",
+            "title": "白盒测试（结构测试）",
+            "subtitle": "依据内部逻辑结构，主要用于单元测试",
+            "videoTimestamp": 2640,
+            "mappedChapters": [
+              "第 13 章 软件测试"
+            ],
+            "searchKeywords": [
+              "白盒测试",
+              "逻辑覆盖",
+              "语句覆盖",
+              "判定覆盖",
+              "条件组合覆盖",
+              "环形复杂度"
+            ],
+            "details": [
+              "四大原则：①所有独立执行路径至少测一次 ②所有逻辑判定真/假至少各测一次 ③检查内部数据结构有效性 ④在循环边界及运行界限内执行循环体。"
+            ],
+            "children": [
+              {
+                "id": "ch5-wb-cfg",
+                "title": "基本概念：控制流图 · 环形复杂度 · 图矩阵",
+                "mappedChapters": [
+                  "第 13 章 软件测试"
+                ],
+                "searchKeywords": [
+                  "控制流图",
+                  "环形复杂度",
+                  "圈复杂度",
+                  "图矩阵"
+                ],
+                "details": [
+                  "控制流图：节点 ○ 表示语句序列或判断框，边 → 表示控制流方向；含条件的节点叫判断/谓词结点；复合条件（AND/OR）必须拆成单个条件节点。",
+                  "环形复杂度（圈复杂度 V(G)）：定量度量程序逻辑复杂度（= 区域数 = 边数-节点数+2 = 判定节点数+1）。",
+                  "图矩阵：阶等于流图节点数，矩阵元素记录对应有向边。"
+                ],
+                "diagrams": [
+                  {
+                    "id": "diag-wb-graph-matrix",
+                    "title": "白盒基础：流图与图矩阵（连接矩阵）对应示例",
+                    "caption": "图矩阵阶数 = 节点数，矩阵元素 (i, j) 标出节点 i → j 的有向边名称；圈复杂度 V(G) = E - N + 2",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 168\" width=\"100%\" style=\"max-width:520px;height:auto;display:block;font-family:'PingFang SC','Microsoft YaHei',sans-serif;\"><defs>\n  <marker id=\"mmd22-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n  </marker>\n  <marker id=\"mmd22-arr-teal\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0F766E\"/>\n  </marker>\n  <marker id=\"mmd22-arr-red\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#DC2626\"/>\n  </marker>\n  <marker id=\"mmd22-tri-open\" viewBox=\"0 0 12 12\" refX=\"11\" refY=\"6\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto\">\n    <path d=\"M 1 1 L 11 6 L 1 11 z\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  </marker>\n  <marker id=\"mmd22-open-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\">\n    <path d=\"M 1 1 L 9 5 L 1 9\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  </marker>\n</defs><rect x=\"0\" y=\"0\" width=\"520\" height=\"168\" rx=\"8\" fill=\"#FFFFFF\"/>\n        <!-- Flow Graph -->\n        <text x=\"128\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#1E3A8A\">控制流图（N=4, E=4）</text>\n        <circle cx=\"80\" cy=\"58\" r=\"16\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.8\"/>\n        <text x=\"80\" y=\"63\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1E3A8A\">1</text>\n\n        <circle cx=\"176\" cy=\"58\" r=\"16\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.8\"/>\n        <text x=\"176\" y=\"63\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1E3A8A\">2</text>\n\n        <circle cx=\"176\" cy=\"134\" r=\"16\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.8\"/>\n        <text x=\"176\" y=\"139\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1E3A8A\">3</text>\n\n        <circle cx=\"80\" cy=\"134\" r=\"16\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.8\"/>\n        <text x=\"80\" y=\"139\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1E3A8A\">4</text>\n\n        <line x1=\"96\" y1=\"58\" x2=\"158\" y2=\"58\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#mmd22-arr)\"/>\n        <text x=\"128\" y=\"51\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#DC2626\">a</text>\n\n        <line x1=\"176\" y1=\"74\" x2=\"176\" y2=\"116\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#mmd22-arr)\"/>\n        <text x=\"190\" y=\"99\" font-size=\"12\" font-weight=\"700\" fill=\"#DC2626\">b</text>\n\n        <line x1=\"160\" y1=\"134\" x2=\"98\" y2=\"134\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#mmd22-arr)\"/>\n        <text x=\"128\" y=\"150\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#DC2626\">c</text>\n\n        <line x1=\"80\" y1=\"118\" x2=\"80\" y2=\"76\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#mmd22-arr)\"/>\n        <text x=\"66\" y=\"99\" font-size=\"12\" font-weight=\"700\" fill=\"#DC2626\">d</text>\n\n        <!-- Arrow -->\n        <text x=\"242\" y=\"102\" font-size=\"20\" font-weight=\"800\" fill=\"#0F766E\">⇒</text>\n\n        <!-- Matrix -->\n        <text x=\"392\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#065F46\">对应图矩阵（4 × 4）</text>\n        <line x1=\"286\" y1=\"34\" x2=\"496\" y2=\"34\" stroke=\"#CBD5E1\"/><line x1=\"286\" y1=\"58\" x2=\"496\" y2=\"58\" stroke=\"#CBD5E1\"/><line x1=\"286\" y1=\"82\" x2=\"496\" y2=\"82\" stroke=\"#CBD5E1\"/><line x1=\"286\" y1=\"106\" x2=\"496\" y2=\"106\" stroke=\"#CBD5E1\"/><line x1=\"286\" y1=\"130\" x2=\"496\" y2=\"130\" stroke=\"#CBD5E1\"/>\n        <line x1=\"286\" y1=\"154\" x2=\"496\" y2=\"154\" stroke=\"#CBD5E1\"/>\n        <line x1=\"286\" y1=\"34\" x2=\"286\" y2=\"154\" stroke=\"#CBD5E1\"/><line x1=\"328\" y1=\"34\" x2=\"328\" y2=\"154\" stroke=\"#CBD5E1\"/><line x1=\"370\" y1=\"34\" x2=\"370\" y2=\"154\" stroke=\"#CBD5E1\"/><line x1=\"412\" y1=\"34\" x2=\"412\" y2=\"154\" stroke=\"#CBD5E1\"/><line x1=\"454\" y1=\"34\" x2=\"454\" y2=\"154\" stroke=\"#CBD5E1\"/><line x1=\"496\" y1=\"34\" x2=\"496\" y2=\"154\" stroke=\"#CBD5E1\"/>\n        <rect x=\"286\" y=\"34\" width=\"210\" height=\"24\" fill=\"#DBEAEE\" opacity=\"0.7\"/>\n        <rect x=\"286\" y=\"58\" width=\"42\" height=\"96\" fill=\"#F1F5F9\" opacity=\"0.7\"/>\n        <text x=\"307\" y=\"50\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\">节点</text>\n        \n              <text x=\"349\" y=\"50\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\">1</text>\n              <text x=\"307\" y=\"74\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\">1</text>\n            \n              <text x=\"391\" y=\"50\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\">2</text>\n              <text x=\"307\" y=\"98\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\">2</text>\n            \n              <text x=\"433\" y=\"50\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\">3</text>\n              <text x=\"307\" y=\"122\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\">3</text>\n            \n              <text x=\"475\" y=\"50\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\">4</text>\n              <text x=\"307\" y=\"146\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\">4</text>\n            \n        <text x=\"391\" y=\"74\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#DC2626\">a</text>\n        <text x=\"433\" y=\"98\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#DC2626\">b</text>\n        <text x=\"475\" y=\"122\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#DC2626\">c</text>\n        <text x=\"349\" y=\"146\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#DC2626\">d</text>\n        </svg>"
+                  }
+                ]
+              },
+              {
+                "id": "ch5-wb-cov",
+                "title": "六大逻辑覆盖标准（由弱到强）",
+                "mappedChapters": [
+                  "第 13 章 软件测试"
+                ],
+                "searchKeywords": [
+                  "语句覆盖",
+                  "判定覆盖",
+                  "条件覆盖",
+                  "判定条件覆盖",
+                  "条件组合覆盖",
+                  "路径覆盖"
+                ],
+                "details": [
+                  "1. 语句覆盖（最弱）：每条可执行语句至少执行一次。",
+                  "2. 判定覆盖（分支覆盖）：每个判定的 T 和 F 分支至少执行一次。",
+                  "3. 条件覆盖：每个判定中的每个单条件均取到真、假两种可能值（注意：满足条件覆盖不一定满足判定覆盖！）。",
+                  "4. 判定/条件覆盖：同时满足判定覆盖和条件覆盖。",
+                  "5. 条件组合覆盖：每个判定中各种条件的每一种取值组合至少出现一次。",
+                  "6. 路径覆盖（最强）：程序中每一条可能执行路径至少执行一次。",
+                  "4 步法：①选定覆盖标准 ②列出满足情况 ③设计最少且高效的用例（必须含输入数据+预期输出！） ④对比运行与预期结果。"
+                ],
+                "keyPoints": [
+                  "顺序必背（弱→强）：语句 < 判定 < 条件 < 判定-条件 < 条件组合 < 路径。"
+                ]
+              },
+              {
+                "id": "ch5-wb-ex",
+                "title": "经典大题详解（IF A>1 AND B=0 / IF A=2 OR X>1）",
+                "videoTimestamp": 2640,
+                "mappedChapters": [
+                  "第 13 章 软件测试"
+                ],
+                "searchKeywords": [
+                  "白盒",
+                  "条件组合覆盖",
+                  "用例"
+                ],
+                "details": [
+                  "程序段：IF (A>1) AND (B=0) THEN X:=X/A;  IF (A=2) OR (X>1) THEN X:=X+1;（边 a,b,c,d,e）。",
+                  "语句覆盖（路径 ace）：[(2,0,4), (2,0,3)]。",
+                  "判定覆盖（ace+abd 或 acd+abe）：方案1 [(2,0,4),(2,0,3)] & [(1,1,1),(1,1,1)]；方案2 [(3,0,3),(3,0,1)] & [(2,1,1),(2,1,2)]。",
+                  "条件覆盖反例：[(1,0,3),(1,0,4)] 与 [(2,1,1),(2,1,2)] 均走 abe，覆盖了全部 8 个单条件却不满足判定覆盖。",
+                  "条件组合覆盖（8 组合 ①~⑧ 需 4 组用例）：①⑤[(2,0,4),(2,0,3)]、②⑥[(2,1,1),(2,1,2)]、③⑦[(1,0,2),(1,0,3)]、④⑧[(1,1,1),(1,1,1)]。"
+                ],
+                "keyPoints": [
+                  "写大题千万别忘写【预期输出】，格式：[(输入 A,B,X), (预期输出 A,B,X)]！"
+                ],
+                "diagrams": [
+                  {
+                    "id": "diag-wb-coverage-ex",
+                    "title": "白盒逻辑覆盖综合大题：程序流程图与控制流图（边 a, b, c, d, e）",
+                    "caption": "红色实线为语句覆盖路径 ace；判定覆盖需 ace+abd 或 acd+abe；条件组合覆盖需 4 组用例覆盖 ①~⑧",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 296\" width=\"100%\" style=\"max-width:640px;height:auto;display:block;font-family:'PingFang SC','Microsoft YaHei',sans-serif;\"><defs>\n  <marker id=\"mmd23-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#334155\"/>\n  </marker>\n  <marker id=\"mmd23-arr-teal\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0F766E\"/>\n  </marker>\n  <marker id=\"mmd23-arr-red\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n    <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#DC2626\"/>\n  </marker>\n  <marker id=\"mmd23-tri-open\" viewBox=\"0 0 12 12\" refX=\"11\" refY=\"6\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto\">\n    <path d=\"M 1 1 L 11 6 L 1 11 z\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n  </marker>\n  <marker id=\"mmd23-open-arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\">\n    <path d=\"M 1 1 L 9 5 L 1 9\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.6\"/>\n  </marker>\n</defs><rect x=\"0\" y=\"0\" width=\"640\" height=\"296\" rx=\"8\" fill=\"#FFFFFF\"/>\n        <!-- Left: Flowchart -->\n        <text x=\"165\" y=\"20\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1E3A8A\">程序流程图（标红路径 = ace）</text>\n        <line x1=\"165\" y1=\"28\" x2=\"165\" y2=\"48\" stroke=\"#DC2626\" stroke-width=\"2\" marker-end=\"url(#mmd23-arr-red)\"/>\n        <text x=\"177\" y=\"42\" font-size=\"12\" font-weight=\"800\" fill=\"#DC2626\">a</text>\n\n        <!-- Decision 1 -->\n        <polygon points=\"165,50 245,80 165,110 85,80\" fill=\"#FEF3C7\" stroke=\"#D97706\" stroke-width=\"1.8\"/>\n        <text x=\"165\" y=\"84\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"800\" fill=\"#78350F\">A&gt;1 AND B=0</text>\n\n        <!-- Branch c (T) -> X=X/A -->\n        <path d=\"M245,80 L282,80 L282,116\" fill=\"none\" stroke=\"#DC2626\" stroke-width=\"2\" marker-end=\"url(#mmd23-arr-red)\"/>\n        <text x=\"264\" y=\"73\" font-size=\"11\" font-weight=\"800\" fill=\"#DC2626\">T (c)</text>\n        <rect x=\"244\" y=\"118\" width=\"76\" height=\"30\" rx=\"4\" fill=\"#FFF1F2\" stroke=\"#DC2626\" stroke-width=\"1.7\"/>\n        <text x=\"282\" y=\"138\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#9F1239\">X = X / A</text>\n        <path d=\"M282,148 L282,162 L168,162\" fill=\"none\" stroke=\"#DC2626\" stroke-width=\"2\"/>\n\n        <!-- Branch b (F) -->\n        <line x1=\"165\" y1=\"110\" x2=\"165\" y2=\"176\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#mmd23-arr)\"/>\n        <text x=\"148\" y=\"144\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">F (b)</text>\n\n        <!-- Decision 2 -->\n        <polygon points=\"165,178 245,208 165,238 85,208\" fill=\"#FEF3C7\" stroke=\"#D97706\" stroke-width=\"1.8\"/>\n        <text x=\"165\" y=\"212\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"800\" fill=\"#78350F\">A=2 OR X&gt;1</text>\n\n        <!-- Branch e (T) -> X=X+1 -->\n        <path d=\"M245,208 L282,208 L282,238\" fill=\"none\" stroke=\"#DC2626\" stroke-width=\"2\" marker-end=\"url(#mmd23-arr-red)\"/>\n        <text x=\"264\" y=\"201\" font-size=\"11\" font-weight=\"800\" fill=\"#DC2626\">T (e)</text>\n        <rect x=\"244\" y=\"240\" width=\"76\" height=\"28\" rx=\"4\" fill=\"#FFF1F2\" stroke=\"#DC2626\" stroke-width=\"1.7\"/>\n        <text x=\"282\" y=\"259\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#9F1239\">X = X + 1</text>\n        <path d=\"M282,268 L282,282 L168,282\" fill=\"none\" stroke=\"#DC2626\" stroke-width=\"2\"/>\n\n        <!-- Branch d (F) -->\n        <line x1=\"165\" y1=\"238\" x2=\"165\" y2=\"288\" stroke=\"#334155\" stroke-width=\"1.6\" marker-end=\"url(#mmd23-arr)\"/>\n        <text x=\"148\" y=\"266\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">F (d)</text>\n\n        <!-- Right: Compact CFG + Test Case Summary Table -->\n        <rect x=\"356\" y=\"26\" width=\"268\" height=\"256\" rx=\"8\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\"/>\n        <text x=\"490\" y=\"48\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"800\" fill=\"#0F766E\">4 组条件组合覆盖必背用例表</text>\n        <text x=\"490\" y=\"66\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">格式：[(输入 A, B, X), (预期输出 A, B, X)]</text>\n\n        \n              <rect x=\"370\" y=\"78\" width=\"240\" height=\"34\" rx=\"5\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"1.2\"/>\n              <text x=\"380\" y=\"99\" font-size=\"11\" font-weight=\"800\" fill=\"#059669\">用例 1（①⑤）</text>\n              <text x=\"462\" y=\"99\" font-size=\"11\" font-family=\"Consolas,monospace\" font-weight=\"700\" fill=\"#0F172A\">(2, 0, 4) → (2, 0, 3)</text>\n              <text x=\"602\" y=\"99\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"800\" fill=\"#059669\">ace</text>\n            \n              <rect x=\"370\" y=\"120\" width=\"240\" height=\"34\" rx=\"5\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"1.2\"/>\n              <text x=\"380\" y=\"141\" font-size=\"11\" font-weight=\"800\" fill=\"#2563EB\">用例 2（②⑥）</text>\n              <text x=\"462\" y=\"141\" font-size=\"11\" font-family=\"Consolas,monospace\" font-weight=\"700\" fill=\"#0F172A\">(2, 1, 1) → (2, 1, 2)</text>\n              <text x=\"602\" y=\"141\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"800\" fill=\"#2563EB\">abe</text>\n            \n              <rect x=\"370\" y=\"162\" width=\"240\" height=\"34\" rx=\"5\" fill=\"#FEF3C7\" stroke=\"#D97706\" stroke-width=\"1.2\"/>\n              <text x=\"380\" y=\"183\" font-size=\"11\" font-weight=\"800\" fill=\"#D97706\">用例 3（③⑦）</text>\n              <text x=\"462\" y=\"183\" font-size=\"11\" font-family=\"Consolas,monospace\" font-weight=\"700\" fill=\"#0F172A\">(1, 0, 2) → (1, 0, 3)</text>\n              <text x=\"602\" y=\"183\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"800\" fill=\"#D97706\">abe</text>\n            \n              <rect x=\"370\" y=\"204\" width=\"240\" height=\"34\" rx=\"5\" fill=\"#FFF1F2\" stroke=\"#E11D48\" stroke-width=\"1.2\"/>\n              <text x=\"380\" y=\"225\" font-size=\"11\" font-weight=\"800\" fill=\"#E11D48\">用例 4（④⑧）</text>\n              <text x=\"462\" y=\"225\" font-size=\"11\" font-family=\"Consolas,monospace\" font-weight=\"700\" fill=\"#0F172A\">(1, 1, 1) → (1, 1, 1)</text>\n              <text x=\"602\" y=\"225\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"800\" fill=\"#E11D48\">abd</text>\n            \n\n        <text x=\"490\" y=\"258\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">①A&gt;1,B=0 ②A&gt;1,B≠0 ③A≤1,B=0 ④A≤1,B≠0</text>\n        <text x=\"490\" y=\"274\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#334155\">⑤A=2,X&gt;1 ⑥A=2,X≤1 ⑦A≠2,X&gt;1 ⑧A≠2,X≤1</text>\n        </svg>"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch6",
+        "title": "六、软件项目管理",
+        "subtitle": "估算 · 进度计划 · 配置管理",
+        "colorKey": "teal",
+        "videoTimestamp": 2708,
+        "mappedChapters": [
+          "第 16 章 软件项目管理"
+        ],
+        "searchKeywords": [
+          "项目管理",
+          "甘特图",
+          "网络工程图",
+          "基线",
+          "配置管理"
+        ],
+        "children": [
+          {
+            "id": "ch6-est",
+            "title": "软件规模与工作量估算",
+            "mappedChapters": [
+              "第 16 章 软件项目管理"
+            ],
+            "searchKeywords": [
+              "千行代码",
+              "工作量",
+              "人月"
+            ],
+            "details": [
+              "软件规模度量单位：千行代码（KLOC）。",
+              "工作量度量单位：人年、人月、人日。"
+            ]
+          },
+          {
+            "id": "ch6-plan",
+            "title": "任务安排计划",
+            "mappedChapters": [
+              "第 16 章 软件项目管理"
+            ],
+            "searchKeywords": [
+              "甘特图",
+              "网络工程图",
+              "关键路径"
+            ],
+            "details": [
+              "甘特图（Gantt 图）：直观展示任务起止时间与进度，但不易清晰表达任务间的依赖关系。",
+              "网络工程图（PERT / CPM 工程网络图）：清晰表达任务依赖关系并用于计算关键路径。"
+            ]
+          },
+          {
+            "id": "ch6-scm",
+            "title": "配置管理要素（SCM）",
+            "mappedChapters": [
+              "第 16 章 软件项目管理"
+            ],
+            "searchKeywords": [
+              "配置项",
+              "基线",
+              "配置管理"
+            ],
+            "details": [
+              "软件配置项（SCI）",
+              "基线（Baseline）",
+              "配置管理机构（变更控制委员会 CCB 等）"
+            ],
+            "keyPoints": [
+              "高频简答/填空：软件配置管理三要素 = 软件配置项 + 基线 + 配置管理机构。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

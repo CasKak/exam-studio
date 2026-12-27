@@ -77,12 +77,12 @@ describe('Paper Generator Engine', () => {
       {
         courseId: 'course-se-2026',
         mode: 'type_practice',
-        sections: [{ type: 'term_definition', count: 20, scoreEach: 3 }],
+        sections: [{ type: 'term_definition', count: 80, scoreEach: 3 }],
       },
       emptyHistory,
     );
 
-    expect(paper.items.length).toBe(9);
+    expect(paper.items.length).toBe(59);
     expect(paper.preview.warnings.length).toBe(1);
     expect(paper.preview.warnings[0]).toContain('库存不足');
   });
@@ -252,13 +252,13 @@ describe('Paper Generator Engine', () => {
       ),
     ).toBe(true);
 
-    // 4. Shortfall warning when a chapter has insufficient inventory (Ch 14 has only 1 TF question)
+    // 4. Shortfall warning when a chapter has insufficient inventory (Ch 14 has 3 questions, cannot reach 50 pts)
     const shortfall = generatePaper(
       seedQuestions,
       {
         courseId: 'course-se-2026',
         mode: 'mock_exam',
-        chapterScoreTargets: [{ chapter: '第 14 章 软件部署', targetScore: 10 }],
+        chapterScoreTargets: [{ chapter: '第 14 章 软件部署', targetScore: 50 }],
       },
       emptyHistory,
     );
@@ -266,8 +266,8 @@ describe('Paper Generator Engine', () => {
     expect(shortfall.preview.warnings[0]).toContain('库存不足');
     expect(shortfall.preview.chapterBreakdown?.[0]).toMatchObject({
       chapter: '第 14 章 软件部署',
-      targetScore: 10,
+      targetScore: 50,
     });
-    expect((shortfall.preview.chapterBreakdown?.[0].score || 0) < 10).toBe(true);
+    expect((shortfall.preview.chapterBreakdown?.[0].score || 0) < 50).toBe(true);
   });
 });

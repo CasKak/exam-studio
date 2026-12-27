@@ -7,6 +7,9 @@ import { Layout } from './components/Layout';
 const DashboardPage = lazy(() =>
   import('./pages/DashboardPage').then((m) => ({ default: m.DashboardPage })),
 );
+const MindMapPage = lazy(() =>
+  import('./pages/MindMapPage').then((m) => ({ default: m.MindMapPage })),
+);
 const PracticeBuilderPage = lazy(() =>
   import('./pages/PracticeBuilderPage').then((m) => ({ default: m.PracticeBuilderPage })),
 );
@@ -40,6 +43,7 @@ export const App: React.FC = () => {
             <Suspense fallback={<RouteFallback />}>
               <Routes>
                 <Route path="/" element={<DashboardPage />} />
+                <Route path="/mindmap" element={<MindMapPage />} />
                 <Route path="/practice" element={<PracticeBuilderPage />} />
                 <Route path="/exam/:sessionId" element={<ExamSessionPage />} />
                 <Route path="/wrong-book" element={<WrongBookPage />} />

@@ -22,13 +22,13 @@ describe('ExamStudio End-to-End API Integration', () => {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
 
-  it('auto-seeds 728 Software Engineering questions across 4 banks + 10 diagrams on first boot', async () => {
+  it('auto-seeds 808 Software Engineering questions across 6 banks + 10 diagrams on first boot', async () => {
     const coursesRes = await request(bundle.app).get('/api/courses').expect(200);
     expect(coursesRes.body.courses.length).toBe(1);
     const se = coursesRes.body.courses[0];
     expect(se.name).toBe('软件工程');
-    expect(se.questionCount).toBe(728);
-    expect(se.bankCount).toBe(4);
+    expect(se.questionCount).toBe(808);
+    expect(se.bankCount).toBe(6);
 
     // Weighted mock exam blueprints exposed and runnable end-to-end
     const bpRes = await request(bundle.app).get('/api/sessions/blueprints').expect(200);
@@ -223,6 +223,6 @@ D. 网络接口层
     const backupRes = await request(bundle.app).get('/api/settings/backup').expect(200);
     const backup = JSON.parse(backupRes.text);
     expect(backup.courses.length).toBe(2);
-    expect(backup.questions.length).toBe(731);
+    expect(backup.questions.length).toBe(811);
   });
 });
