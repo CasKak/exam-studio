@@ -12,6 +12,7 @@ import {
 } from '@phosphor-icons/react';
 import {
   QUESTION_TYPE_LABELS,
+  type ChapterScoreStyle,
   type ChapterStat,
   type ExamBlueprint,
   type ExamBlueprintSection,
@@ -26,7 +27,53 @@ import { useApp } from '../context/AppContext';
 import { useToast } from '../components/Toast';
 import { Badge } from '../components/Badge';
 
-type BuilderTab = 'mock_exam' | 'type_practice' | 'chapter_practice';
+type BuilderTab = 'mock_exam' | 'chapter_score' | 'type_practice' | 'chapter_practice';
+
+const SE_2026_DEFAULT_CHAPTER_SCORES: Record<string, number> = {
+  '第 1 章 从程序到软件': 1,
+  '第 2 章 软件工程概述': 2,
+  '第 3 章 软件过程模型和开发方法': 8,
+  '第 4 章 软件需求工程基础': 2,
+  '第 5 章 获取软件需求': 11,
+  '第 6 章 分析软件需求': 15,
+  '第 7 章 软件设计基础': 9,
+  '第 8 章 软件体系结构设计': 7,
+  '第 9 章 用户界面设计': 2,
+  '第 10 章 软件详细设计': 4,
+  '第 11 章 软件实现基础': 0,
+  '第 12 章 编写代码': 2,
+  '第 13 章 软件测试': 25,
+  '第 14 章 软件部署': 1,
+  '第 15 章 软件维护和演化': 4,
+  '第 16 章 软件项目管理': 7,
+};
+
+function distributeTotalAcrossChapters(
+  chapters: ChapterStat[],
+  total: number,
+  mode: 'proportional' | 'equal',
+): Record<string, number> {
+  const nonEmpty = chapters.filter((c) => c.total > 0);
+  const result: Record<string, number> = {};
+  for (const ch of chapters) result[ch.chapter] = 0;
+  if (nonEmpty.length === 0 || total <= 0) return result;
+
+  const weights = nonEmpty.map((c) => (mode === 'proportional' ? c.total : 1));
+  const sumW = weights.reduce((s, w) => s + w, 0);
+  const exact = weights.map((w) => (total * w) / sumW);
+  const floors = exact.map((v) => Math.floor(v));
+  let rem = total - floors.reduce((s, v) => s + v, 0);
+  const order = nonEmpty
+    .map((_, idx) => idx)
+    .sort((a, b) => (exact[b] - floors[b]) - (exact[a] - floors[a]));
+  for (let i = 0; i < rem; i++) {
+    floors[order[i % order.length]] += 1;
+  }
+  nonEmpty.forEach((c, idx) => {
+    result[c.chapter] = floors[idx];
+  });
+  return result;
+}
 
 const ALL_TYPES: QuestionType[] = [
   'single_choice',
@@ -56,17 +103,24 @@ export const PracticeBuilderPage: React.FC = () => {
 
   const initialMode = (searchParams.get('mode') as BuilderTab) || 'mock_exam';
   const [tab, setTab] = useState<BuilderTab>(
-    ['mock_exam', 'type_practice', 'chapter_practice'].includes(initialMode)
+    ['mock_exam', 'chapter_score', 'type_practice', 'chapter_practice'].includes(initialMode)
       ? initialMode
       : 'mock_exam',
   );
+
+  useEffect(() => {
+    const mode = searchParams.get('mode') as BuilderTab | null;
+    if (mode && ['mock_exam', 'chapter_score', 'type_practice', 'chapter_practice'].includes(mode)) {
+      setTab(mode);
+    }
+  }, [searchParams]);
 
   const [blueprints, setBlueprints] = useState<ExamBlueprint[]>([]);
   const [banks, setBanks] = useState<QuestionBank[]>([]);
   const [chapters, setChapters] = useState<ChapterStat[]>([]);
 
   // Mock exam state
-  const [selectedBlueprintId, setSelectedBlueprintId] = useState<string>('se_final_a');
+  const [selectedBlueprintId, setSelectedBlueprintId] = useState<string>('se_weighted_set1');
   const [useCustomBlueprint, setUseCustomBlueprint] = useState(false);
   const [customTitle, setCustomTitle] = useState('');
   const [durationMinutes, setDurationMinutes] = useState(120);
@@ -79,6 +133,11 @@ export const PracticeBuilderPage: React.FC = () => {
     short_answer: { count: 3, scoreEach: 6 },
     comprehensive: { count: 2, scoreEach: 7 },
   });
+
+  // Chapter-score custom exam state
+  const [chapterScores, setChapterScores] = useState<Record<string, number>>({});
+  const [chapterScoreStyle, setChapterScoreStyle] = useState<ChapterScoreStyle>('auto');
+  const [chapterScoreDuration, setChapterScoreDuration] = useState(120);
 
   // Type practice state
   const [selectedTypes, setSelectedTypes] = useState<QuestionType[]>(['single_choice', 'fill_blank']);
@@ -109,9 +168,18 @@ export const PracticeBuilderPage: React.FC = () => {
         setChapters(c.chapters);
         setSelectedBankIds([]);
         setSelectedChapters([]);
+        if (activeCourse?.code === 'SE-2026') {
+          const initial: Record<string, number> = {};
+          for (const ch of c.chapters) {
+            initial[ch.chapter] = SE_2026_DEFAULT_CHAPTER_SCORES[ch.chapter] ?? 0;
+          }
+          setChapterScores(initial);
+        } else {
+          setChapterScores(distributeTotalAcrossChapters(c.chapters, 100, 'proportional'));
+        }
       })
       .catch(() => {});
-  }, [activeCourseId]);
+  }, [activeCourseId, activeCourse?.code]);
 
   useEffect(() => {
     if (activeCourse && activeCourse.code !== 'SE-2026' && selectedBlueprintId.startsWith('se_')) {
@@ -121,7 +189,7 @@ export const PracticeBuilderPage: React.FC = () => {
 
   // Switch sensible default feedback mode per tab
   useEffect(() => {
-    if (tab === 'mock_exam') setFeedbackMode('after_submit');
+    if (tab === 'mock_exam' || tab === 'chapter_score') setFeedbackMode('after_submit');
     else setFeedbackMode('instant');
   }, [tab]);
 
@@ -155,6 +223,28 @@ export const PracticeBuilderPage: React.FC = () => {
         feedbackMode,
         blueprintId: selectedBlueprintId,
         durationMinutes: bp?.durationMinutes || 120,
+        bankIds: selectedBankIds.length ? selectedBankIds : undefined,
+        strategy,
+        onlyUnpracticed,
+      };
+    }
+
+    if (tab === 'chapter_score') {
+      const targets = chapters
+        .map((ch) => ({
+          chapter: ch.chapter,
+          targetScore: Math.max(0, Math.round(Number(chapterScores[ch.chapter]) || 0)),
+        }))
+        .filter((t) => t.targetScore > 0);
+      const targetTotal = targets.reduce((s, t) => s + t.targetScore, 0);
+      return {
+        courseId: activeCourseId,
+        title: customTitle.trim() || `${activeCourse?.name || ''}按章节分值模拟卷（${targetTotal} 分）`,
+        mode: 'mock_exam',
+        feedbackMode,
+        durationMinutes: chapterScoreDuration,
+        chapterScoreTargets: targets,
+        chapterScoreStyle,
         bankIds: selectedBankIds.length ? selectedBankIds : undefined,
         strategy,
         onlyUnpracticed,
@@ -214,6 +304,10 @@ export const PracticeBuilderPage: React.FC = () => {
     typeCountEach,
     selectedChapters,
     chapterLimit,
+    chapters,
+    chapterScores,
+    chapterScoreStyle,
+    chapterScoreDuration,
     feedbackMode,
     strategy,
     onlyUnpracticed,
@@ -274,6 +368,39 @@ export const PracticeBuilderPage: React.FC = () => {
     );
   };
 
+  const selectedBlueprint = useMemo(
+    () => blueprints.find((b) => b.id === selectedBlueprintId) || null,
+    [blueprints, selectedBlueprintId],
+  );
+  const isCuratedMockSet = tab === 'mock_exam' && !useCustomBlueprint && Boolean(selectedBlueprint?.isCuratedSet);
+
+  const targetScoreSum = useMemo(
+    () =>
+      chapters.reduce((sum, ch) => sum + Math.max(0, Math.round(Number(chapterScores[ch.chapter]) || 0)), 0),
+    [chapters, chapterScores],
+  );
+
+  const previewByChapter = useMemo(() => {
+    const map = new Map<string, { count: number; score: number; targetScore?: number }>();
+    for (const item of preview?.chapterBreakdown || []) {
+      map.set(item.chapter, item);
+    }
+    return map;
+  }, [preview]);
+
+  const setSingleChapterScore = (chapter: string, val: number) => {
+    const safe = Math.max(0, Math.min(200, Math.round(Number.isFinite(val) ? val : 0)));
+    setChapterScores((prev) => ({ ...prev, [chapter]: safe }));
+  };
+
+  const applySe2026Preset = () => {
+    const next: Record<string, number> = {};
+    for (const ch of chapters) {
+      next[ch.chapter] = SE_2026_DEFAULT_CHAPTER_SCORES[ch.chapter] ?? 0;
+    }
+    setChapterScores(next);
+  };
+
   const totalActual = preview?.sections.reduce((s, x) => s + x.actual, 0) ?? 0;
 
   return (
@@ -292,11 +419,12 @@ export const PracticeBuilderPage: React.FC = () => {
 
       {/* Mode Tabs */}
       <div
-        className="inline-flex rounded-md border p-1"
+        className="inline-flex flex-wrap rounded-md border p-1"
         style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-default)' }}
       >
         {[
           { id: 'mock_exam' as BuilderTab, label: '模拟考试' },
+          { id: 'chapter_score' as BuilderTab, label: '按章节分值组卷' },
           { id: 'type_practice' as BuilderTab, label: '按题型专项刷题' },
           { id: 'chapter_practice' as BuilderTab, label: '按章节 / 题库包练习' },
         ].map((item) => (
@@ -350,7 +478,10 @@ export const PracticeBuilderPage: React.FC = () => {
                         }}
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="font-semibold text-sm">{bp.name}</span>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-semibold text-sm">{bp.name}</span>
+                            {bp.badge && <Badge variant={selected ? 'accent' : 'neutral'}>{bp.badge}</Badge>}
+                          </div>
                           <div className="flex items-center gap-2 text-xs tabular-nums">
                             <Badge variant={selected ? 'accent' : 'neutral'}>{bp.totalScore} 分</Badge>
                             <Badge variant="neutral">
@@ -358,23 +489,37 @@ export const PracticeBuilderPage: React.FC = () => {
                             </Badge>
                           </div>
                         </div>
-                        <p className="mt-1.5 m-0 text-xs" style={{ color: 'var(--text-secondary)' }}>
+                        <p className="mt-1.5 m-0 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                           {bp.description}
                         </p>
                         <div className="mt-2.5 flex flex-wrap gap-1.5">
-                          {bp.sections.map((s) => (
-                            <span
-                              key={s.type}
-                              className="rounded-md px-2 py-0.5 text-[11px] tabular-nums"
-                              style={{
-                                backgroundColor: 'var(--bg-subtle)',
-                                color: 'var(--text-secondary)',
-                              }}
-                            >
-                              {QUESTION_TYPE_LABELS[s.type]} {s.count}×{s.scoreEach}分
-                            </span>
-                          ))}
+                          {bp.sections.map((s) => {
+                            const uniformScore =
+                              s.totalScore === undefined || Math.abs(s.count * s.scoreEach - s.totalScore) < 0.05;
+                            return (
+                              <span
+                                key={s.type}
+                                className="rounded-md px-2 py-0.5 text-[11px] tabular-nums"
+                                style={{
+                                  backgroundColor: 'var(--bg-subtle)',
+                                  color: 'var(--text-secondary)',
+                                }}
+                              >
+                                {uniformScore
+                                  ? `${QUESTION_TYPE_LABELS[s.type]} ${s.count}×${s.scoreEach}分`
+                                  : `${QUESTION_TYPE_LABELS[s.type]} ${s.count}题·共${s.totalScore}分`}
+                              </span>
+                            );
+                          })}
                         </div>
+                        {bp.chapterWeights && bp.chapterWeights.length > 0 && (
+                          <div
+                            className="mt-2 text-[11px] tabular-nums"
+                            style={{ color: 'var(--text-muted)' }}
+                          >
+                            考纲分值：第13章 25分 · 第6章 15分 · 第5章 11分 · 第7章 9分 · 第3章 8分 · 第8/16章 各7分 · 第10/15章 各4分 · 第11章 0分
+                          </div>
+                        )}
                       </button>
                     );
                   })}
@@ -447,6 +592,228 @@ export const PracticeBuilderPage: React.FC = () => {
                       </div>
                     ))}
                   </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {tab === 'chapter_score' && (
+            <div className="surface-card space-y-4 p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 className="m-0 text-sm font-bold">自定义各章节目标分值</h2>
+                  <p className="mt-0.5 m-0 text-xs" style={{ color: 'var(--text-muted)' }}>
+                    为每个章节填写目标分值（设为 0 则跳过该章），引擎将自动搭配客观题与主观大题精确凑齐各章分值。
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {activeCourse?.code === 'SE-2026' && (
+                    <button
+                      type="button"
+                      onClick={applySe2026Preset}
+                      className="btn-secondary px-2.5 py-1 text-xs"
+                    >
+                      16 章考纲分值（100 分）
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setChapterScores(distributeTotalAcrossChapters(chapters, 100, 'proportional'))
+                    }
+                    className="btn-ghost px-2.5 py-1 text-xs"
+                  >
+                    按题量配 100 分
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setChapterScores(distributeTotalAcrossChapters(chapters, 100, 'equal'))}
+                    className="btn-ghost px-2.5 py-1 text-xs"
+                  >
+                    各章均分 100 分
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const zeroed: Record<string, number> = {};
+                      for (const ch of chapters) zeroed[ch.chapter] = 0;
+                      setChapterScores(zeroed);
+                    }}
+                    className="btn-ghost px-2.5 py-1 text-xs"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    全部归零
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div>
+                  <label className="mb-1 block text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+                    试卷名称（可选）
+                  </label>
+                  <input
+                    className="input-field"
+                    placeholder="自动按设定总分命名"
+                    value={customTitle}
+                    onChange={(e) => setCustomTitle(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+                    考试时长（分钟）
+                  </label>
+                  <input
+                    type="number"
+                    min={10}
+                    max={300}
+                    className="input-field tabular-nums"
+                    value={chapterScoreDuration}
+                    onChange={(e) => setChapterScoreDuration(Math.max(10, Number(e.target.value) || 120))}
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+                    章节内题型配比风格
+                  </label>
+                  <select
+                    className="input-field text-xs"
+                    value={chapterScoreStyle}
+                    onChange={(e) => setChapterScoreStyle(e.target.value as ChapterScoreStyle)}
+                  >
+                    <option value="auto">智能配比（推荐：小分客观 / 大分含主观）</option>
+                    <option value="objective_only">仅抽客观题（判断 / 单选 / 多选 / 填空）</option>
+                    <option value="subjective_first">优先多配主观大题（≥3 分即配简答/综合）</option>
+                  </select>
+                </div>
+              </div>
+
+              <div
+                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3.5 py-2 text-xs"
+                style={{
+                  backgroundColor: targetScoreSum === 100 ? 'var(--accent-soft)' : 'var(--bg-subtle)',
+                  borderColor: targetScoreSum === 100 ? 'var(--accent-border)' : 'var(--border-default)',
+                }}
+              >
+                <span style={{ color: 'var(--text-secondary)' }}>
+                  已选{' '}
+                  <strong className="tabular-nums" style={{ color: 'var(--text-primary)' }}>
+                    {chapters.filter((ch) => (chapterScores[ch.chapter] || 0) > 0).length}
+                  </strong>{' '}
+                  / {chapters.length} 个章节
+                </span>
+                <span className="tabular-nums">
+                  当前设定总分：
+                  <strong
+                    className="ml-1 text-sm"
+                    style={{ color: targetScoreSum === 100 ? 'var(--accent)' : 'var(--text-primary)' }}
+                  >
+                    {targetScoreSum} 分
+                  </strong>
+                  {targetScoreSum !== 100 && targetScoreSum > 0 && (
+                    <span className="ml-1.5" style={{ color: 'var(--text-muted)' }}>
+                      （距 100 分{targetScoreSum < 100 ? `还差 ${100 - targetScoreSum}` : `超出 ${targetScoreSum - 100}`} 分）
+                    </span>
+                  )}
+                </span>
+              </div>
+
+              {chapters.length === 0 ? (
+                <div className="rounded-xl border p-6 text-center text-xs" style={{ color: 'var(--text-muted)', borderColor: 'var(--border-default)' }}>
+                  当前课程暂无章节数据，请先导入题库。
+                </div>
+              ) : (
+                <div className="divide-y rounded-xl border" style={{ borderColor: 'var(--border-default)' }}>
+                  {chapters.map((ch) => {
+                    const target = Math.max(0, Math.round(Number(chapterScores[ch.chapter]) || 0));
+                    const objCount =
+                      (ch.byType.single_choice || 0) +
+                      (ch.byType.multiple_choice || 0) +
+                      (ch.byType.true_false || 0) +
+                      (ch.byType.fill_blank || 0);
+                    const subjCount =
+                      (ch.byType.term_definition || 0) +
+                      (ch.byType.short_answer || 0) +
+                      (ch.byType.comprehensive || 0);
+                    const pct = targetScoreSum > 0 ? Math.round((target / targetScoreSum) * 100) : 0;
+                    const live = previewByChapter.get(ch.chapter);
+                    const shortfall = target > 0 && live !== undefined && live.score < target;
+
+                    return (
+                      <div
+                        key={ch.chapter}
+                        className="flex flex-col gap-2 px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between"
+                        style={{
+                          backgroundColor: target > 0 ? 'transparent' : 'var(--bg-subtle)',
+                          opacity: target > 0 ? 1 : 0.72,
+                        }}
+                      >
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="truncate text-xs font-semibold" style={{ color: 'var(--text-primary)' }}>
+                              {ch.chapter}
+                            </span>
+                            <span className="text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                              客观 {objCount} · 主观 {subjCount}
+                            </span>
+                            {shortfall && (
+                              <span className="text-[11px] font-medium tabular-nums" style={{ color: 'var(--warning)' }}>
+                                实配 {live.score}/{target} 分
+                              </span>
+                            )}
+                          </div>
+                          {target > 0 && (
+                            <div className="mt-1.5 flex items-center gap-2">
+                              <div
+                                className="h-1.5 w-28 overflow-hidden rounded-full sm:w-36"
+                                style={{ backgroundColor: 'var(--bg-subtle)' }}
+                              >
+                                <div
+                                  className="h-full rounded-full transition-all"
+                                  style={{
+                                    width: `${Math.min(100, pct)}%`,
+                                    backgroundColor: shortfall ? 'var(--warning)' : 'var(--accent)',
+                                  }}
+                                />
+                              </div>
+                              <span className="text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                                占比 {pct}%{live ? ` · 抽 ${live.count} 题` : ''}
+                              </span>
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="flex shrink-0 items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => setSingleChapterScore(ch.chapter, target - 1)}
+                            disabled={target <= 0}
+                            className="btn-secondary h-7 w-7 justify-center p-0 text-sm font-bold"
+                            aria-label={`减少 ${ch.chapter} 分值`}
+                          >
+                            −
+                          </button>
+                          <input
+                            type="number"
+                            min={0}
+                            max={200}
+                            className="input-field h-7 w-16 py-0.5 text-center text-xs font-semibold tabular-nums"
+                            value={target}
+                            onChange={(e) => setSingleChapterScore(ch.chapter, Number(e.target.value))}
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setSingleChapterScore(ch.chapter, target + 1)}
+                            className="btn-secondary h-7 w-7 justify-center p-0 text-sm font-bold"
+                            aria-label={`增加 ${ch.chapter} 分值`}
+                          >
+                            +
+                          </button>
+                          <span className="w-4 text-xs" style={{ color: 'var(--text-muted)' }}>分</span>
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               )}
             </div>
@@ -582,7 +949,20 @@ export const PracticeBuilderPage: React.FC = () => {
           <div className="surface-card space-y-4 p-5">
             <h2 className="m-0 text-sm font-bold">题库来源与判题策略</h2>
 
-            {banks.length > 1 && (
+            {isCuratedMockSet && (
+              <div
+                className="rounded-lg border px-3.5 py-2.5 text-xs leading-relaxed"
+                style={{
+                  backgroundColor: 'var(--accent-soft)',
+                  borderColor: 'var(--accent-border)',
+                  color: 'var(--text-secondary)',
+                }}
+              >
+                当前为<strong style={{ color: 'var(--text-primary)' }}>精编固定模拟卷</strong>，已严格按 16 章考纲分值固定配题（三套卷主观大题零重复）；如需按题库包筛选或无限随机换题，可选择「考纲 16 章分值权重随机模拟卷」。
+              </div>
+            )}
+
+            {banks.length > 1 && !isCuratedMockSet && (
               <div>
                 <div className="mb-2 text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
                   限定题库包（不选则合并全部题库包）
@@ -637,32 +1017,36 @@ export const PracticeBuilderPage: React.FC = () => {
                 </div>
               </div>
 
-              <div>
-                <label className="mb-1.5 block text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
-                  智能抽题策略
-                </label>
-                <select
-                  className="input-field text-xs"
-                  value={strategy}
-                  onChange={(e) => setStrategy(e.target.value as PaperGenerationRequest['strategy'])}
-                >
-                  <option value="unpracticed_first">优先抽取未做过的新题（推荐）</option>
-                  <option value="difficulty_balanced">按考核大纲难度比例（易40% / 中40% / 难20%）</option>
-                  <option value="wrong_first">优先抽取高频错题</option>
-                  <option value="random">全范围纯随机抽题</option>
-                </select>
-              </div>
+              {!isCuratedMockSet && (
+                <div>
+                  <label className="mb-1.5 block text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+                    智能抽题策略
+                  </label>
+                  <select
+                    className="input-field text-xs"
+                    value={strategy}
+                    onChange={(e) => setStrategy(e.target.value as PaperGenerationRequest['strategy'])}
+                  >
+                    <option value="unpracticed_first">优先抽取未做过的新题（推荐）</option>
+                    <option value="difficulty_balanced">按考核大纲难度比例（易40% / 中40% / 难20%）</option>
+                    <option value="wrong_first">优先抽取高频错题</option>
+                    <option value="random">全范围纯随机抽题</option>
+                  </select>
+                </div>
+              )}
             </div>
 
-            <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium">
-              <input
-                type="checkbox"
-                checked={onlyUnpracticed}
-                onChange={(e) => setOnlyUnpracticed(e.target.checked)}
-                className="h-4 w-4 rounded accent-[var(--accent)]"
-              />
-              <span>仅从「尚未做过」的题目中抽题</span>
-            </label>
+            {!isCuratedMockSet && (
+              <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium">
+                <input
+                  type="checkbox"
+                  checked={onlyUnpracticed}
+                  onChange={(e) => setOnlyUnpracticed(e.target.checked)}
+                  className="h-4 w-4 rounded accent-[var(--accent)]"
+                />
+                <span>仅从「尚未做过」的题目中抽题</span>
+              </label>
+            )}
           </div>
         </div>
 
@@ -699,14 +1083,57 @@ export const PracticeBuilderPage: React.FC = () => {
             {preview && preview.sections.length > 0 && (
               <div className="space-y-1.5 border-t pt-3" style={{ borderColor: 'var(--border-default)' }}>
                 <div className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>题型明细</div>
-                {preview.sections.map((sec) => (
-                  <div key={sec.type} className="flex items-center justify-between text-xs tabular-nums">
-                    <span>{QUESTION_TYPE_LABELS[sec.type]}</span>
-                    <span style={{ color: sec.actual < sec.requested ? 'var(--warning)' : 'var(--text-secondary)' }}>
-                      {sec.actual} 题（库存 {sec.available}）· {sec.scoreEach}分/题
-                    </span>
-                  </div>
-                ))}
+                {preview.sections.map((sec) => {
+                  const secTotal = sec.totalScore ?? Number((sec.actual * sec.scoreEach).toFixed(1));
+                  const uniform = Math.abs(sec.actual * sec.scoreEach - secTotal) < 0.05;
+                  return (
+                    <div key={sec.type} className="flex items-center justify-between text-xs tabular-nums">
+                      <span>{QUESTION_TYPE_LABELS[sec.type]}</span>
+                      <span style={{ color: sec.actual < sec.requested ? 'var(--warning)' : 'var(--text-secondary)' }}>
+                        {uniform
+                          ? `${sec.actual} 题 · ${sec.scoreEach}分/题（共 ${secTotal} 分）`
+                          : `${sec.actual} 题 · 共 ${secTotal} 分`}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            {preview?.chapterBreakdown && preview.chapterBreakdown.length > 0 && (
+              <div className="space-y-1.5 border-t pt-3" style={{ borderColor: 'var(--border-default)' }}>
+                <div className="flex items-center justify-between text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
+                  <span>各章分值校验</span>
+                  <span className="tabular-nums" style={{ color: 'var(--accent)' }}>
+                    {preview.chapterBreakdown.length} 章 · {preview.totalScore} 分
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px] tabular-nums">
+                  {preview.chapterBreakdown.map((ch) => {
+                    const shortLabel = ch.chapter.match(/^第\s*\d+\s*章/)?.[0] || ch.chapter;
+                    const isShort = ch.targetScore !== undefined && ch.score < ch.targetScore;
+                    return (
+                      <div
+                        key={ch.chapter}
+                        className="flex items-center justify-between rounded px-1.5 py-0.5"
+                        style={{
+                          backgroundColor: isShort ? 'var(--warning-soft)' : 'var(--bg-subtle)',
+                        }}
+                        title={`${ch.chapter}：${ch.count} 题，实配 ${ch.score} 分${ch.targetScore !== undefined ? ` / 目标 ${ch.targetScore} 分` : ''}`}
+                      >
+                        <span style={{ color: isShort ? 'var(--warning)' : 'var(--text-secondary)' }}>
+                          {shortLabel}
+                        </span>
+                        <span
+                          className="font-semibold"
+                          style={{ color: isShort ? 'var(--warning)' : 'var(--text-primary)' }}
+                        >
+                          {isShort ? `${ch.score}/${ch.targetScore}` : `${ch.score} 分`}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             )}
 

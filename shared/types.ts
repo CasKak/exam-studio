@@ -220,7 +220,13 @@ export interface ExamBlueprintSection {
   type: QuestionType;
   count: number;
   scoreEach: number;
+  totalScore?: number;
   label?: string;
+}
+
+export interface ExamBlueprintChapterWeight {
+  chapter: string;
+  score: number;
 }
 
 export interface ExamBlueprint {
@@ -230,8 +236,18 @@ export interface ExamBlueprint {
   durationMinutes: number;
   totalScore: number;
   courseCode?: string;
+  badge?: string;
+  isCuratedSet?: boolean;
+  chapterWeights?: ExamBlueprintChapterWeight[];
   sections: ExamBlueprintSection[];
 }
+
+export interface ChapterScoreTarget {
+  chapter: string;
+  targetScore: number;
+}
+
+export type ChapterScoreStyle = 'auto' | 'objective_only' | 'subjective_first';
 
 export interface PaperGenerationRequest {
   courseId: string;
@@ -241,6 +257,8 @@ export interface PaperGenerationRequest {
   blueprintId?: string;
   bankIds?: string[];
   chapters?: string[];
+  chapterScoreTargets?: ChapterScoreTarget[];
+  chapterScoreStyle?: ChapterScoreStyle;
   durationMinutes?: number;
   sections?: ExamBlueprintSection[];
   strategy?: 'random' | 'unpracticed_first' | 'wrong_first' | 'difficulty_balanced';
@@ -262,6 +280,13 @@ export interface PaperPreviewResult {
     available: number;
     actual: number;
     scoreEach: number;
+    totalScore?: number;
+  }>;
+  chapterBreakdown?: Array<{
+    chapter: string;
+    count: number;
+    score: number;
+    targetScore?: number;
   }>;
 }
 

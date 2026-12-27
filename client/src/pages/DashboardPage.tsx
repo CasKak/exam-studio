@@ -59,11 +59,12 @@ export const DashboardPage: React.FC = () => {
     }
   }, [activeCourseId]);
 
-  const handleQuickMockExam = async () => {
+  const handleQuickMockExam = async (blueprintIdOverride?: string) => {
     if (!activeCourse) return;
     setBusy(true);
     try {
-      const blueprintId = activeCourse.code === 'SE-2026' ? 'se_final_a' : 'general_balanced';
+      const blueprintId =
+        blueprintIdOverride || (activeCourse.code === 'SE-2026' ? 'se_weighted_set1' : 'general_balanced');
       const res = await api.createSession({
         courseId: activeCourse.id,
         mode: 'mock_exam',
@@ -187,7 +188,7 @@ export const DashboardPage: React.FC = () => {
             <button
               type="button"
               disabled={busy || activeCourse.questionCount === 0}
-              onClick={handleQuickMockExam}
+              onClick={() => handleQuickMockExam()}
               className="btn-primary"
             >
               <Play size={15} weight="fill" />
@@ -195,11 +196,11 @@ export const DashboardPage: React.FC = () => {
             </button>
             <button
               type="button"
-              onClick={() => navigate('/practice')}
+              onClick={() => navigate('/practice?mode=chapter_score')}
               className="btn-secondary"
             >
               <SlidersHorizontal size={15} />
-              自定义组卷
+              按章节分值组卷
             </button>
           </div>
         </div>
@@ -283,6 +284,97 @@ export const DashboardPage: React.FC = () => {
       </section>
 
       {/* Quick Action Cards */}
+      {activeCourse.code === 'SE-2026' && (
+        <section className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="m-0 text-base font-bold">考纲 16 章分值精准模拟卷（100 分）</h2>
+              <p className="m-0 text-xs" style={{ color: 'var(--text-muted)' }}>
+                严格按第 13 章 25 分 · 第 6 章 15 分 · 第 5 章 11 分 · 第 7 章 9 分 · 第 3 章 8 分等权重编排（跳过第 11 章），三套精编卷主观题零重复
+              </p>
+            </div>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => navigate('/practice?mode=chapter_score')}
+                className="text-xs font-semibold hover:underline"
+                style={{ color: 'var(--accent)' }}
+              >
+                自定义章节分值组卷 →
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('/practice?mode=mock_exam')}
+                className="text-xs font-medium hover:underline"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                全部蓝图
+              </button>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                id: 'se_weighted_set1',
+                tag: '精编卷一',
+                title: 'UML 建模与黑白盒测试核心卷',
+                desc: '选课用例图 · 年级类图 · 白盒路径 + 黑盒边界值 · SCM 基线',
+              },
+              {
+                id: 'se_weighted_set2',
+                tag: '精编卷二',
+                title: '过程模型与状态/结构化设计卷',
+                desc: '瀑布模型 · 自助打印用例 · 状态图 · 逻辑覆盖 · 伪码/三角形 · 关键路径',
+              },
+              {
+                id: 'se_weighted_set3',
+                tag: '精编卷三',
+                title: '顺序图、集成验证与估算卷',
+                desc: '需求规格化 · 耗水日报顺序图 · OO 启发规则 · 桩/驱动集成 · COCOMO',
+              },
+              {
+                id: 'se_weighted_dynamic',
+                tag: '动态随机卷',
+                title: '16 章考纲分值随机换题卷',
+                desc: '每次重抽新题，严格锁死每章目标分值（含 2403 原版选项库）',
+              },
+            ].map((paper) => (
+              <button
+                key={paper.id}
+                type="button"
+                disabled={busy}
+                onClick={() => handleQuickMockExam(paper.id)}
+                className="surface-card group flex flex-col justify-between gap-2.5 p-4 text-left transition-all hover:border-[var(--accent)] hover:shadow-sm"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <Badge variant={paper.id === 'se_weighted_dynamic' ? 'neutral' : 'accent'}>
+                      {paper.tag}
+                    </Badge>
+                    <span className="text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                      100 分 / 120 分钟
+                    </span>
+                  </div>
+                  <div className="mt-2 text-sm font-semibold leading-snug" style={{ color: 'var(--text-primary)' }}>
+                    {paper.title}
+                  </div>
+                  <p className="mt-1 m-0 text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+                    {paper.desc}
+                  </p>
+                </div>
+                <div
+                  className="flex items-center justify-between pt-1 text-xs font-semibold"
+                  style={{ color: 'var(--accent)' }}
+                >
+                  <span>立即开考</span>
+                  <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {[
           {

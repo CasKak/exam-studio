@@ -25,15 +25,22 @@ describe('Question Bank Reader API (Facets, Natural Sorting & Filters)', () => {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
 
-  it('returns accurate bank-scoped facets matching Class Quiz (150), Final Bank (117), and Integrated Bank (421)', async () => {
+  it('returns accurate bank-scoped facets matching Class Quiz (150), Final Bank (117), Integrated Bank (421), and 2403 Bank (40)', async () => {
     const allRes = await request(bundle.app)
       .get('/api/questions/facets')
       .query({ courseId: seCourseId })
       .expect(200);
-    expect(allRes.body.facets.total).toBe(688);
+    expect(allRes.body.facets.total).toBe(728);
     expect(allRes.body.facets.withImagesCount).toBe(7);
     expect(allRes.body.facets.wrongCount).toBe(0);
     expect(allRes.body.facets.byType.multiple_choice).toBe(23);
+
+    const bank2403Res = await request(bundle.app)
+      .get('/api/questions/facets')
+      .query({ courseId: seCourseId, bankId: 'bank-se-quiz_2403' })
+      .expect(200);
+    expect(bank2403Res.body.facets.total).toBe(40);
+    expect(bank2403Res.body.facets.byType).toEqual({ single_choice: 40 });
 
     const integratedRes = await request(bundle.app)
       .get('/api/questions/facets')

@@ -15,14 +15,14 @@ import {
   saveExamItemProgress,
   submitExamSession,
 } from '../db/repositories';
-import { BUILTIN_BLUEPRINTS, generatePaper } from '../engines/paperGenerator';
+import { getPublicBlueprints, generatePaper } from '../engines/paperGenerator';
 import { regradeWithLLM } from '../engines/grader';
 
 export function createSessionsRouter(ctx: DatabaseContext): Router {
   const router = Router();
 
   router.get('/blueprints', (_req, res) => {
-    res.json({ blueprints: BUILTIN_BLUEPRINTS });
+    res.json({ blueprints: getPublicBlueprints() });
   });
 
   router.post('/preview', (req, res) => {

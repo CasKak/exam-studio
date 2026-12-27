@@ -1,9 +1,9 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "course": {
     "code": "SE-2026",
     "name": "软件工程",
-    "description": "预置《软件工程》核心题库（共 688 题），整合课堂测验题库（150 题）、期末考核大纲题库（117 题，含 14 道往年 A 卷与 10 张高清矢量参考图）与整合补充题库（421 题，覆盖多选/单选/判断/填空/主观大题，全部经教材核验去重）。",
+    "description": "预置《软件工程》核心题库（共 728 题），整合课堂测验题库（150 题）、期末考核大纲题库（117 题，含 14 道往年 A 卷与 10 张高清矢量参考图）、整合补充题库（421 题）与 2403 原版选项补充题库（40 题，经去重与 OCR 校正），并内置按 16 章考纲 100 分权重设计的精编模拟卷。",
     "color": "#2563EB",
     "isBuiltin": true
   },
@@ -24,6 +24,12 @@
       "key": "integrated_bank",
       "name": "软件工程整合补充题库（421 题）",
       "description": "整合模拟试卷、章节小测与历年复习题库并经严格去重与教材核验：含单选 163、多选 23、判断 190、填空 15、名词解释 4、简答 17、综合应用 9 题。",
+      "sourceType": "seed"
+    },
+    {
+      "key": "quiz_2403",
+      "name": "2403 课堂测验原版选项补充（40 题）",
+      "description": "经与 2404 课堂测验 150 题逐题核验去重（110 题完全重复已过滤），保留 2403 题库中 40 道具有不同原始选项与干扰项的高价值单选题，已修复 OCR 错字并按 16 章教材目录归类。",
       "sourceType": "seed"
     }
   ],
@@ -26978,6 +26984,1566 @@
         "系统测试题"
       ],
       "contentHash": "89f2db7593efc1231512016d"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C001",
+      "chapter": "第 5 章 获取软件需求",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 1,
+      "stem": "驿站管理员描述不清楚出库操作界面，只能描述业务目标，最合适的需求获取手段是",
+      "options": [
+        {
+          "key": "A",
+          "text": "发放调查问卷"
+        },
+        {
+          "key": "B",
+          "text": "查阅行业文档"
+        },
+        {
+          "key": "C",
+          "text": "专家评审会"
+        },
+        {
+          "key": "D",
+          "text": "原型法"
+        }
+      ],
+      "answer": "D",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：管理员能描述目标却难以描述界面。先让他试用一个出库界面原型，再根据操作反馈修正需求。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 43 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "4ac871e0f8a36d785b530bcf"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C002",
+      "chapter": "第 7 章 软件设计基础",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 1,
+      "stem": "模块化软件设计最主要目标是",
+      "options": [
+        {
+          "key": "A",
+          "text": "降低软件复杂度，提升可读性、可维护性"
+        },
+        {
+          "key": "B",
+          "text": "减少代码总行数"
+        },
+        {
+          "key": "C",
+          "text": "省略测试环节"
+        },
+        {
+          "key": "D",
+          "text": "减少并发人员数量"
+        }
+      ],
+      "answer": "A",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：模块化软件设计通过“分而治之”将复杂系统拆分为相对独立的模块，最主要目标是降低软件复杂度，提升代码可读性与后期可维护性。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 45 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "349f535b20c4d660abd0a607"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C003",
+      "chapter": "第 8 章 软件体系结构设计",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 1,
+      "stem": "智慧食堂系统分为展示层、业务逻辑层、数据访问层，上层仅调用下层接口，分层架构主要优点",
+      "options": [
+        {
+          "key": "A",
+          "text": "层与层紧耦合方便一次性开发"
+        },
+        {
+          "key": "B",
+          "text": "不需要定义接口"
+        },
+        {
+          "key": "C",
+          "text": "仅适合科学计算场景"
+        },
+        {
+          "key": "D",
+          "text": "模块便于替换复用，修改局限单层"
+        }
+      ],
+      "answer": "D",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：分层架构规定上层仅通过接口调用下层服务，使得单层实现修改不会扩散到其他层，模块便于替换和复用。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 46 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "0ba729d7f5b873b10b646143"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C004",
+      "chapter": "第 10 章 软件详细设计",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 1,
+      "stem": "下面选项中不属于图形化详细设计工具的是",
+      "options": [
+        {
+          "key": "A",
+          "text": "伪代码"
+        },
+        {
+          "key": "B",
+          "text": "程序流程图"
+        },
+        {
+          "key": "C",
+          "text": "判定表"
+        },
+        {
+          "key": "D",
+          "text": "N-S盒图"
+        }
+      ],
+      "answer": "A",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：程序流程图、判定表和 N-S 盒图均属于图形/表格化的详细设计工具；伪代码（PDL）属于文本/语言描述工具，不属于图形化工具。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 47 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "20e0a8bd0fde4cc61adb11e7"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C005",
+      "chapter": "第 16 章 软件项目管理",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "hard",
+      "defaultScore": 1,
+      "stem": "图书管理系统需求文档评审完成冻结 V2.0 版本，后续修改必须提交变更申请，该行为叫做",
+      "options": [
+        {
+          "key": "A",
+          "text": "版本回滚"
+        },
+        {
+          "key": "B",
+          "text": "代码评审"
+        },
+        {
+          "key": "C",
+          "text": "建立基线"
+        },
+        {
+          "key": "D",
+          "text": "回归测试"
+        }
+      ],
+      "answer": "C",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：配置项经正式评审通过并冻结版本（如 V2.0）即建立基线（Baseline），此后任何修改都必须走正式变更控制流程。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 49 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "a9aee3d37bf31c7c66599578"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C006",
+      "chapter": "第 13 章 软件测试",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 1,
+      "stem": "测试校园门禁刷卡判定模块，只关心输入卡号和输出结果，不看内部代码逻辑，适合的黑盒方法",
+      "options": [
+        {
+          "key": "A",
+          "text": "边界值分析"
+        },
+        {
+          "key": "B",
+          "text": "语句覆盖"
+        },
+        {
+          "key": "C",
+          "text": "基本路径测试"
+        },
+        {
+          "key": "D",
+          "text": "条件组合覆盖"
+        }
+      ],
+      "answer": "A",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：只关注输入卡号与输出结果、不看内部代码逻辑属于黑盒测试；选项中仅边界值分析为黑盒测试方法，其余语句覆盖、基本路径测试、条件组合覆盖均为白盒测试方法。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 50 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "a3cc3edee1512e8178b1b702"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C007",
+      "chapter": "第 16 章 软件项目管理",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 1,
+      "stem": "三组人员对校园系统做成本估算，估算结果差异巨大，此时优先做",
+      "options": [
+        {
+          "key": "A",
+          "text": "直接取三组平均值"
+        },
+        {
+          "key": "B",
+          "text": "核对假设条件与工作范围，查找差异原因"
+        },
+        {
+          "key": "C",
+          "text": "直接取最大保守数值"
+        },
+        {
+          "key": "D",
+          "text": "重复估算再取平均"
+        }
+      ],
+      "answer": "B",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：多组估算差异巨大时，应首先核对各组的假设条件、工作范围与估算依据，找出差异根源后再协调校准，而不是盲目取平均或最大保守值。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 51 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "7ba9f898d6bd5900302453e9"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C008",
+      "chapter": "第 3 章 软件过程模型和开发方法",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 1,
+      "stem": "校园开源社团共同开发校园报修系统，代码经过评审测试后合并，每 3 周交付新版本，该模式是",
+      "options": [
+        {
+          "key": "A",
+          "text": "瀑布开发"
+        },
+        {
+          "key": "B",
+          "text": "净室开发"
+        },
+        {
+          "key": "C",
+          "text": "形式化开发"
+        },
+        {
+          "key": "D",
+          "text": "开源协作+迭代开发"
+        }
+      ],
+      "answer": "D",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：校园开源社团共同维护代码、经评审测试合并并按每 3 周周期发布新版本，典型特征是开源协作结合短周期迭代开发。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 52 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "7545b5b063a7b1a01ca89c7e"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C009",
+      "chapter": "第 4 章 软件需求工程基础",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 1,
+      "stem": "下面哪一条属于可验证的需求描述",
+      "options": [
+        {
+          "key": "A",
+          "text": "系统界面美观大方"
+        },
+        {
+          "key": "B",
+          "text": "系统扩展性良好"
+        },
+        {
+          "key": "C",
+          "text": "单条报修提交响应时间小于2秒"
+        },
+        {
+          "key": "D",
+          "text": "尽量使用前沿技术"
+        }
+      ],
+      "answer": "C",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：可验证（可测试）的需求必须具备明确、可量化的检验指标，如“单条报修提交响应时间小于 2 秒”；美观大方、扩展性良好等表述均缺乏客观量化标准。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 53 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "4014e84d11626aee72d41eb3"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C010",
+      "chapter": "第 8 章 软件体系结构设计",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 1,
+      "stem": "校园日志处理系统流程：接收日志→过滤日志→解析日志→存储日志，每一步组件可以独立替换，适合架构是",
+      "options": [
+        {
+          "key": "A",
+          "text": "管道-过滤器"
+        },
+        {
+          "key": "B",
+          "text": "分层架构"
+        },
+        {
+          "key": "C",
+          "text": "仓库架构"
+        },
+        {
+          "key": "D",
+          "text": "事件驱动架构"
+        }
+      ],
+      "answer": "A",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：每一步处理输入并把输出交给下一步，相当于过滤器通过管道连接。接口稳定时可单独替换其中一步。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 55 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "380f3ceeeed32bff1d544ba6"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C011",
+      "chapter": "第 9 章 用户界面设计",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 1,
+      "stem": "食堂现场屏幕供远距离食堂工作人员查看，环境光线强，合适界面设计方案",
+      "options": [
+        {
+          "key": "A",
+          "text": "高密度铺满曲线"
+        },
+        {
+          "key": "B",
+          "text": "全部信息用表格罗列"
+        },
+        {
+          "key": "C",
+          "text": "大字号颜色标记结果，次要信息默认折叠"
+        },
+        {
+          "key": "D",
+          "text": "全部功能放入右键菜单"
+        }
+      ],
+      "answer": "C",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：远距离、强光环境下的展示界面应采用大字号、醒目颜色标识关键结果，并将次要信息默认折叠以降低视觉噪声。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 56 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "144c4f2ed0ffc352903538d1"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C012",
+      "chapter": "第 12 章 编写代码",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 1,
+      "stem": "代码评审发现判定函数 400 行，阈值数字硬编码写在代码，应当",
+      "options": [
+        {
+          "key": "A",
+          "text": "直接交给测试"
+        },
+        {
+          "key": "B",
+          "text": "等到系统测试阶段修改"
+        },
+        {
+          "key": "C",
+          "text": "删除注释缩短行数"
+        },
+        {
+          "key": "D",
+          "text": "重构，消除硬编码再提交测试"
+        }
+      ],
+      "answer": "D",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：过长函数（400 行）和魔数硬编码严重降低可读性与可维护性，应在代码评审阶段及时重构拆分函数并提取常量，再提交测试。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 58 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "0451c8c639cad53fbbdd82c1"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C013",
+      "chapter": "第 16 章 软件项目管理",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 1,
+      "stem": "已经上线的校园报修系统，客户提出修改冻结功能，开发直接在线上版本修改直接发布，主要风险",
+      "options": [
+        {
+          "key": "A",
+          "text": "绕过变更控制，缺少影响评估，文档、用例不同步，版本难以追溯"
+        },
+        {
+          "key": "B",
+          "text": "缺少性能测试"
+        },
+        {
+          "key": "C",
+          "text": "编码规范问题"
+        },
+        {
+          "key": "D",
+          "text": "缺少单元测试"
+        }
+      ],
+      "answer": "A",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：绕过变更控制直接在线上修改冻结版本，会导致缺少影响评估、文档与测试用例不同步以及版本无法追溯等严重配置管理风险。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 59 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "17c5764b6dce400da6532e16"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C014",
+      "chapter": "第 5 章 获取软件需求",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 1,
+      "stem": "可行性研究四个方面，下面不属于可行性研究的是",
+      "options": [
+        {
+          "key": "A",
+          "text": "技术可行性"
+        },
+        {
+          "key": "B",
+          "text": "经济可行性"
+        },
+        {
+          "key": "C",
+          "text": "操作可行性"
+        },
+        {
+          "key": "D",
+          "text": "销售可行性"
+        }
+      ],
+      "answer": "D",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：立项可行性研究通常包括技术可行性、经济可行性、操作（运行）可行性与法律/社会可行性，不包含“销售可行性”。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 61 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "ce9c7092b32db1ca35b1179b"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C015",
+      "chapter": "第 6 章 分析软件需求",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 1,
+      "stem": "描述学生报修：学生提交申请、系统校验、存入数据库，对象消息交互时间顺序，使用哪个 UML 图",
+      "options": [
+        {
+          "key": "A",
+          "text": "类图"
+        },
+        {
+          "key": "B",
+          "text": "时序图"
+        },
+        {
+          "key": "C",
+          "text": "状态图"
+        },
+        {
+          "key": "D",
+          "text": "用例图"
+        }
+      ],
+      "answer": "B",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：UML 时序图（顺序图）专门按时间先后顺序描述对象之间消息传递的交互过程。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 62 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "3d87b8dd543364dccc5a9398"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C016",
+      "chapter": "第 7 章 软件设计基础",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 1,
+      "stem": "软件设计分为概要设计和",
+      "options": [
+        {
+          "key": "A",
+          "text": "数据库设计"
+        },
+        {
+          "key": "B",
+          "text": "详细设计"
+        },
+        {
+          "key": "C",
+          "text": "接口设计"
+        },
+        {
+          "key": "D",
+          "text": "界面设计"
+        }
+      ],
+      "answer": "B",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：概要设计明确系统如何分解，详细设计继续确定各模块的算法、数据结构和处理细节。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 63 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "cebda7634af4734ae1dd5f70"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C017",
+      "chapter": "第 7 章 软件设计基础",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 1,
+      "stem": "模块独立性越高，则",
+      "options": [
+        {
+          "key": "A",
+          "text": "高内聚，低耦合"
+        },
+        {
+          "key": "B",
+          "text": "低内聚，高耦合"
+        },
+        {
+          "key": "C",
+          "text": "高内聚，高耦合"
+        },
+        {
+          "key": "D",
+          "text": "低内聚，低耦合"
+        }
+      ],
+      "answer": "A",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：模块独立性由内聚和耦合共同衡量，独立性越高意味着模块内部联系越紧密（高内聚）、模块之间依赖越少（低耦合）。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 64 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "af5af84d404fb97526711653"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C018",
+      "chapter": "第 16 章 软件项目管理",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 1,
+      "stem": "识别“第三方读卡器接口文档缺失”可能造成项目延期，评估概率和影响，制定备选方案属于",
+      "options": [
+        {
+          "key": "A",
+          "text": "进度管理"
+        },
+        {
+          "key": "B",
+          "text": "风险管理"
+        },
+        {
+          "key": "C",
+          "text": "成本管理"
+        },
+        {
+          "key": "D",
+          "text": "质量管理"
+        }
+      ],
+      "answer": "B",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：接口资料缺失是风险源，延期是可能后果。评估概率、影响并准备备选方案，正是风险管理的步骤。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 69 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "cdd497b0716771203743897c"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C019",
+      "chapter": "第 4 章 软件需求工程基础",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 1,
+      "stem": "下面哪一项不属于需求工程活动",
+      "options": [
+        {
+          "key": "A",
+          "text": "需求获取"
+        },
+        {
+          "key": "B",
+          "text": "需求分析"
+        },
+        {
+          "key": "C",
+          "text": "单元测试"
+        },
+        {
+          "key": "D",
+          "text": "需求验证"
+        }
+      ],
+      "answer": "C",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：需求工程包含需求获取、需求分析、需求规格说明、需求验证与需求管理；单元测试属于软件测试阶段，不属于需求工程活动。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 73 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "2d674551199f5cbdf2ddd7e5"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C020",
+      "chapter": "第 13 章 软件测试",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 1,
+      "stem": "判定覆盖属于",
+      "options": [
+        {
+          "key": "A",
+          "text": "黑盒测试"
+        },
+        {
+          "key": "B",
+          "text": "白盒测试"
+        },
+        {
+          "key": "C",
+          "text": "等价类"
+        },
+        {
+          "key": "D",
+          "text": "边界值"
+        }
+      ],
+      "answer": "B",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：要让每个判定的可能结果都至少出现一次，需要知道程序中有哪些判定，因此属于白盒测试。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 75 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "b96b4ead6a35b07f1ae79fca"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C021",
+      "chapter": "第 16 章 软件项目管理",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 1,
+      "stem": "软件配置管理核心工作不包含",
+      "options": [
+        {
+          "key": "A",
+          "text": "版本管理"
+        },
+        {
+          "key": "B",
+          "text": "变更控制"
+        },
+        {
+          "key": "C",
+          "text": "基线管理"
+        },
+        {
+          "key": "D",
+          "text": "随意直接修改正式基线版本"
+        }
+      ],
+      "answer": "D",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：软件配置管理（SCM）核心工作包括版本管理、基线管理、变更控制和配置审计，严禁随意直接修改正式基线版本。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 76 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "5a8b6b40019e54bfc61c408a"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C022",
+      "chapter": "第 3 章 软件过程模型和开发方法",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 1,
+      "stem": "增量模型主要特点",
+      "options": [
+        {
+          "key": "A",
+          "text": "全部功能开发完成一次性交付"
+        },
+        {
+          "key": "B",
+          "text": "分阶段交付可用版本"
+        },
+        {
+          "key": "C",
+          "text": "要求需求100%冻结"
+        },
+        {
+          "key": "D",
+          "text": "不需要做测试"
+        }
+      ],
+      "answer": "B",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：增量模型将软件划分为若干增量构件，分阶段逐步交付可用的软件版本。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 77 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "c8aa449fc2f6470e4d6d2b09"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C023",
+      "chapter": "第 5 章 获取软件需求",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 1,
+      "stem": "用例图主要组成元素",
+      "options": [
+        {
+          "key": "A",
+          "text": "参与者、用例、关系"
+        },
+        {
+          "key": "B",
+          "text": "对象、状态"
+        },
+        {
+          "key": "C",
+          "text": "消息、时间"
+        },
+        {
+          "key": "D",
+          "text": "类、属性"
+        }
+      ],
+      "answer": "A",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：UML 用例图由参与者（Actor）、用例（Use Case）以及它们之间的关系（关联、包含、扩展、泛化）构成。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 78 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "0b9e64f6bd1a2760081ef7b5"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C024",
+      "chapter": "第 3 章 软件过程模型和开发方法",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 1,
+      "stem": "下面不属于敏捷开发特点的是",
+      "options": [
+        {
+          "key": "A",
+          "text": "拥抱需求变化"
+        },
+        {
+          "key": "B",
+          "text": "频繁交付可用版本"
+        },
+        {
+          "key": "C",
+          "text": "拒绝一切文档"
+        },
+        {
+          "key": "D",
+          "text": "重视客户合作沟通"
+        }
+      ],
+      "answer": "C",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：敏捷开发强调“可工作软件高于详尽文档”，强调精简必要文档，但并非“拒绝一切文档”。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 81 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "cf6db94ec230b76660dca770"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C025",
+      "chapter": "第 13 章 软件测试",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 1,
+      "stem": "环形复杂度主要作用是",
+      "options": [
+        {
+          "key": "A",
+          "text": "度量程序逻辑复杂度，指导白盒测试"
+        },
+        {
+          "key": "B",
+          "text": "估算项目成本"
+        },
+        {
+          "key": "C",
+          "text": "计算耦合度"
+        },
+        {
+          "key": "D",
+          "text": "评估软件运行速度"
+        }
+      ],
+      "answer": "A",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：McCabe 环形复杂度（圈复杂度）用于度量程序控制流的逻辑复杂度，并确定白盒基本路径测试所需独立路径数量的上界。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 82 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "aec7b1c53a49a3556276f250"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C026",
+      "chapter": "第 13 章 软件测试",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 1,
+      "stem": "回归测试主要目的",
+      "options": [
+        {
+          "key": "A",
+          "text": "专门测试新增功能"
+        },
+        {
+          "key": "B",
+          "text": "代码修改后保证原有业务没有被破坏"
+        },
+        {
+          "key": "C",
+          "text": "只做性能检测"
+        },
+        {
+          "key": "D",
+          "text": "评估可行性"
+        }
+      ],
+      "answer": "B",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：回归测试在代码修改或缺陷修复后执行，主要目的是保证已有业务功能没有被改动破坏或引入新缺陷。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 83 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "2eeff66d92aac23d7e504483"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C027",
+      "chapter": "第 8 章 软件体系结构设计",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 1,
+      "stem": "下面不属于软件体系结构风格的是",
+      "options": [
+        {
+          "key": "A",
+          "text": "分层架构"
+        },
+        {
+          "key": "B",
+          "text": "管道-过滤器"
+        },
+        {
+          "key": "C",
+          "text": "程序流程图"
+        },
+        {
+          "key": "D",
+          "text": "事件驱动架构"
+        }
+      ],
+      "answer": "C",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：分层架构、管道-过滤器、事件驱动架构均属于软件体系结构风格；程序流程图是详细设计阶段的过程描述工具，不是体系结构风格。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 84 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "141bea3bd5222daa893c9b2a"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C028",
+      "chapter": "第 3 章 软件过程模型和开发方法",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 1,
+      "stem": "原型模型适合哪一类项目场景",
+      "options": [
+        {
+          "key": "A",
+          "text": "用户需求模糊不清"
+        },
+        {
+          "key": "B",
+          "text": "需求完全固定军工项目"
+        },
+        {
+          "key": "C",
+          "text": "安全关键项目"
+        },
+        {
+          "key": "D",
+          "text": "完全不需要用户参与"
+        }
+      ],
+      "answer": "A",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：原型模型通过快速构建可运行原型与用户反复确认，最适合用户需求模糊不清、难以一次性表述完整的项目场景。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 86 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "1399c3b50cfbfca8af5bc4e2"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C029",
+      "chapter": "第 3 章 软件过程模型和开发方法",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 1,
+      "stem": "螺旋模型四个象限不包含下面哪一项",
+      "options": [
+        {
+          "key": "A",
+          "text": "制定计划"
+        },
+        {
+          "key": "B",
+          "text": "风险分析"
+        },
+        {
+          "key": "C",
+          "text": "客户评估"
+        },
+        {
+          "key": "D",
+          "text": "代码性能调优"
+        }
+      ],
+      "answer": "D",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：螺旋模型的四个象限为制定计划（确定目标与方案）、风险分析、实施工程（开发验证）和客户评估，不包含单独的“代码性能调优”象限。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 87 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "188e5e9d9031814868c38a73"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C030",
+      "chapter": "第 15 章 软件维护和演化",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 1,
+      "stem": "软件逻辑老化产生主要原因",
+      "options": [
+        {
+          "key": "A",
+          "text": "计算机硬件损坏"
+        },
+        {
+          "key": "B",
+          "text": "软件多次修改迭代，软件结构退化混乱"
+        },
+        {
+          "key": "C",
+          "text": "编译器更新"
+        },
+        {
+          "key": "D",
+          "text": "操作系统升级"
+        }
+      ],
+      "answer": "B",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：软件逻辑老化（退化）并非硬件损坏引起，而是软件经过多次修改和迭代后原有架构逐渐混乱、维护成本不断上升所致。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 89 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "c09e437d6beeef254a4acd61"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C031",
+      "chapter": "第 16 章 软件项目管理",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 1,
+      "stem": "甘特图主要用于",
+      "options": [
+        {
+          "key": "A",
+          "text": "风险评估"
+        },
+        {
+          "key": "B",
+          "text": "项目进度展示安排"
+        },
+        {
+          "key": "C",
+          "text": "绘制UML类图"
+        },
+        {
+          "key": "D",
+          "text": "计算环形复杂度"
+        }
+      ],
+      "answer": "B",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：甘特图以横向条形图直观展示项目各任务的起止时间、进度安排与并行关系，但不易直接展示任务间依赖关系与关键路径。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 90 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "72e06b54107ec164b063ca69"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C032",
+      "chapter": "第 5 章 获取软件需求",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 1,
+      "stem": "可行性研究阶段主要产出文档",
+      "options": [
+        {
+          "key": "A",
+          "text": "需求规格说明书"
+        },
+        {
+          "key": "B",
+          "text": "可行性研究报告"
+        },
+        {
+          "key": "C",
+          "text": "概要设计"
+        },
+        {
+          "key": "D",
+          "text": "用户手册"
+        }
+      ],
+      "answer": "B",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：立项前要说明方案能否实现、投入是否值得，结论写入可行性研究报告。需求规格说明书进一步规定产品要做什么。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 91 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "26752b37c0b3393edada6bb9"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C033",
+      "chapter": "第 4 章 软件需求工程基础",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 1,
+      "stem": "下面属于非功能需求的是",
+      "options": [
+        {
+          "key": "A",
+          "text": "实现图书借阅"
+        },
+        {
+          "key": "B",
+          "text": "实现图书归还"
+        },
+        {
+          "key": "C",
+          "text": "系统并发支持200用户"
+        },
+        {
+          "key": "D",
+          "text": "实现图书查询"
+        }
+      ],
+      "answer": "C",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：非功能需求描述系统的性能、并发量、可靠性、安全性等质量属性，“系统并发支持 200 用户”属于典型的性能/并发非功能需求。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 94 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "0d2d876fbab3f7c723b59470"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C034",
+      "chapter": "第 4 章 软件需求工程基础",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 1,
+      "stem": "下面属于功能需求的是",
+      "options": [
+        {
+          "key": "A",
+          "text": "系统响应时间小于1秒"
+        },
+        {
+          "key": "B",
+          "text": "支持学生提交报修工单"
+        },
+        {
+          "key": "C",
+          "text": "系统可以连续运行7*24小时"
+        },
+        {
+          "key": "D",
+          "text": "数据保存3年"
+        }
+      ],
+      "answer": "B",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：功能需求描述系统必须完成的业务操作，“支持学生提交报修工单”属于功能需求，其余响应时间、7×24 运行、数据保存年限均为非功能需求。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 95 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "c9723e0c652be5e709213f2d"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C035",
+      "chapter": "第 13 章 软件测试",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 1,
+      "stem": "软件测试中，集成测试重点测试",
+      "options": [
+        {
+          "key": "A",
+          "text": "独立模块内部逻辑"
+        },
+        {
+          "key": "B",
+          "text": "模块之间接口交互"
+        },
+        {
+          "key": "C",
+          "text": "全部系统性能"
+        },
+        {
+          "key": "D",
+          "text": "用户体验"
+        }
+      ],
+      "answer": "B",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：集成测试将已通过单元测试的模块组装起来，重点检验模块之间的接口交互和数据传递是否正确。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 100 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "a14061ef89118d617c8c481d"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C036",
+      "chapter": "第 13 章 软件测试",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 1,
+      "stem": "单元测试主要测试对象是",
+      "options": [
+        {
+          "key": "A",
+          "text": "完整系统"
+        },
+        {
+          "key": "B",
+          "text": "模块、函数、类"
+        },
+        {
+          "key": "C",
+          "text": "硬件设备"
+        },
+        {
+          "key": "D",
+          "text": "部署环境"
+        }
+      ],
+      "answer": "B",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：单元测试针对软件最小可测单元开展，主要测试对象是独立模块、函数或类。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 101 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "8bd7a6fb4d575aeeae2cc8db"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C037",
+      "chapter": "第 10 章 软件详细设计",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 1,
+      "stem": "下面属于详细设计工具的是",
+      "options": [
+        {
+          "key": "A",
+          "text": "判定表"
+        },
+        {
+          "key": "B",
+          "text": "用例图"
+        },
+        {
+          "key": "C",
+          "text": "状态图"
+        },
+        {
+          "key": "D",
+          "text": "时序图"
+        }
+      ],
+      "answer": "A",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：判定表用于描述复杂多条件组合对应的动作规则，属于详细设计工具；用例图、状态图、时序图属于 UML 需求/行为建模图。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 102 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "3b15fb9b1cc87971dea22676"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C038",
+      "chapter": "第 3 章 软件过程模型和开发方法",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 1,
+      "stem": "瀑布模型缺点是",
+      "options": [
+        {
+          "key": "A",
+          "text": "适合需求变化频繁项目"
+        },
+        {
+          "key": "B",
+          "text": "需求变更代价很高"
+        },
+        {
+          "key": "C",
+          "text": "可以快速交付版本"
+        },
+        {
+          "key": "D",
+          "text": "风险提前暴露"
+        }
+      ],
+      "answer": "B",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：瀑布模型各阶段顺序推进且文档先行，一旦前期需求发生变更，后期返工和需求变更代价非常高。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 106 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "71afc5493bb5d09894dc5900"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C039",
+      "chapter": "第 3 章 软件过程模型和开发方法",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "medium",
+      "defaultScore": 1,
+      "stem": "增量模型的缺点是",
+      "options": [
+        {
+          "key": "A",
+          "text": "需求必须一次性全部冻结"
+        },
+        {
+          "key": "B",
+          "text": "需要做好架构设计，防止后期结构混乱"
+        },
+        {
+          "key": "C",
+          "text": "完全不能应对需求变更"
+        },
+        {
+          "key": "D",
+          "text": "不需要做测试"
+        }
+      ],
+      "answer": "B",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：增量模型虽能分批交付，但如果前期缺少良好的整体架构设计，随着增量不断叠加，后期极易出现结构混乱和集成困难。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 107 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "4389d39343f75a96e61019b4"
+    },
+    {
+      "bankKey": "quiz_2403",
+      "externalNo": "C040",
+      "chapter": "第 13 章 软件测试",
+      "type": "single_choice",
+      "subType": null,
+      "difficulty": "easy",
+      "defaultScore": 1,
+      "stem": "黑盒测试不关注",
+      "options": [
+        {
+          "key": "A",
+          "text": "输入数据"
+        },
+        {
+          "key": "B",
+          "text": "输出结果"
+        },
+        {
+          "key": "C",
+          "text": "程序内部源代码逻辑"
+        },
+        {
+          "key": "D",
+          "text": "业务功能"
+        }
+      ],
+      "answer": "C",
+      "acceptedAliases": [],
+      "scoringPoints": [],
+      "explanation": "2403 原题选项要点：黑盒测试把被测程序视为不透明的盒子，只依据规格说明书关注输入数据、业务功能和输出结果，不关注程序内部源代码逻辑。",
+      "explanationImages": [],
+      "sourceRef": "2403 课堂测验题库（150 题）第 108 题（原版选项）",
+      "tags": [
+        "2403原题选项",
+        "课堂测验"
+      ],
+      "contentHash": "7c064b5d77c2b8b5a708beaa"
     }
   ]
 }

@@ -575,7 +575,7 @@ export const SettingsPage: React.FC = () => {
                   className="rounded px-1.5 py-0.5 font-mono font-semibold"
                   style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--accent)' }}
                 >
-                  v{appVersion || '1.1.2'}
+                  v{appVersion || '1.1.3'}
                 </code>
 
                 {runtimeMode === 'desktop' && (

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Question } from '@shared/types';
-import { generatePaper } from '../engines/paperGenerator';
+import { SE_2026_CHAPTER_WEIGHTS, generatePaper } from '../engines/paperGenerator';
 
 function loadSeedQuestions(): Question[] {
   const seedPath = path.resolve(process.cwd(), 'seed/software_engineering.json');
@@ -104,5 +104,170 @@ describe('Paper Generator Engine', () => {
 
     expect(paper.items.length).toBe(2);
     expect(paper.items.every((it) => !practiced.has(it.question.id))).toBe(true);
+  });
+
+  it('generates all 3 curated 16-chapter weighted mock sets with exact 100-point chapter distribution and zero subjective overlap', () => {
+    const expectedWeights = new Map(
+      SE_2026_CHAPTER_WEIGHTS.filter((w) => w.score > 0).map((w) => [w.chapter, w.score]),
+    );
+
+    const setIds = ['se_weighted_set1', 'se_weighted_set2', 'se_weighted_set3'] as const;
+    const seenSubjective = new Set<string>();
+
+    for (const id of setIds) {
+      const paper = generatePaper(
+        seedQuestions,
+        {
+          courseId: 'course-se-2026',
+          mode: 'mock_exam',
+          blueprintId: id,
+        },
+        emptyHistory,
+      );
+
+      expect(paper.preview.totalScore).toBe(100);
+      expect(paper.preview.warnings).toEqual([]);
+      expect(paper.durationMinutes).toBe(120);
+
+      // Verify exact chapter score breakdown (15 non-zero chapters; Ch 11 = 0)
+      const actualMap = new Map(
+        (paper.preview.chapterBreakdown || []).map((c) => [c.chapter, c.score]),
+      );
+      expect(actualMap.has('第 11 章 软件实现基础')).toBe(false);
+      expect(actualMap.size).toBe(expectedWeights.size);
+      for (const [chapter, score] of expectedWeights.entries()) {
+        expect(actualMap.get(chapter)).toBe(score);
+      }
+
+      // Verify zero subjective overlap across the 3 curated sets
+      for (const it of paper.items) {
+        if (['term_definition', 'short_answer', 'comprehensive'].includes(it.question.type)) {
+          expect(seenSubjective.has(it.question.externalNo)).toBe(false);
+          seenSubjective.add(it.question.externalNo);
+        }
+      }
+    }
+  });
+
+  it('generates dynamic 16-chapter weighted random mock papers hitting exact 100-point weights across repeated draws', () => {
+    const expectedWeights = new Map(
+      SE_2026_CHAPTER_WEIGHTS.filter((w) => w.score > 0).map((w) => [w.chapter, w.score]),
+    );
+
+    for (let trial = 0; trial < 5; trial++) {
+      let seed = 1000 + trial * 97;
+      const rng = () => {
+        seed = (seed * 1664525 + 1013904223) % 4294967296;
+        return seed / 4294967296;
+      };
+      const paper = generatePaper(
+        seedQuestions,
+        {
+          courseId: 'course-se-2026',
+          mode: 'mock_exam',
+          blueprintId: 'se_weighted_dynamic',
+          strategy: 'random',
+        },
+        emptyHistory,
+        rng,
+      );
+
+      expect(paper.preview.totalScore).toBe(100);
+      expect(paper.preview.warnings).toEqual([]);
+      const actualMap = new Map(
+        (paper.preview.chapterBreakdown || []).map((c) => [c.chapter, c.score]),
+      );
+      expect(actualMap.has('第 11 章 软件实现基础')).toBe(false);
+      for (const [chapter, score] of expectedWeights.entries()) {
+        expect(actualMap.get(chapter)).toBe(score);
+      }
+    }
+  });
+
+  it('generates custom chapter-score-weighted papers hitting exact arbitrary chapter scores across styles', () => {
+    const targets = SE_2026_CHAPTER_WEIGHTS.map((w) => ({ chapter: w.chapter, targetScore: w.score }));
+
+    // 1. Auto style on full 16-chapter 100-point weights
+    const autoPaper = generatePaper(
+      seedQuestions,
+      {
+        courseId: 'course-se-2026',
+        mode: 'mock_exam',
+        chapterScoreTargets: targets,
+        chapterScoreStyle: 'auto',
+      },
+      emptyHistory,
+    );
+    expect(autoPaper.preview.totalScore).toBe(100);
+    expect(autoPaper.preview.warnings).toEqual([]);
+    const autoMap = new Map((autoPaper.preview.chapterBreakdown || []).map((c) => [c.chapter, c.score]));
+    for (const w of SE_2026_CHAPTER_WEIGHTS.filter((x) => x.score > 0)) {
+      expect(autoMap.get(w.chapter)).toBe(w.score);
+    }
+    expect(autoMap.has('第 11 章 软件实现基础')).toBe(false);
+
+    // 2. Objective-only focused 30-point quiz (Ch 3: 10, Ch 6: 10, Ch 13: 10)
+    const objOnly = generatePaper(
+      seedQuestions,
+      {
+        courseId: 'course-se-2026',
+        mode: 'mock_exam',
+        chapterScoreTargets: [
+          { chapter: '第 3 章 软件过程模型和开发方法', targetScore: 10 },
+          { chapter: '第 6 章 分析软件需求', targetScore: 10 },
+          { chapter: '第 13 章 软件测试', targetScore: 10 },
+        ],
+        chapterScoreStyle: 'objective_only',
+      },
+      emptyHistory,
+    );
+    expect(objOnly.preview.totalScore).toBe(30);
+    expect(objOnly.preview.warnings).toEqual([]);
+    expect(
+      objOnly.items.every((it) =>
+        ['single_choice', 'multiple_choice', 'true_false', 'fill_blank'].includes(it.question.type),
+      ),
+    ).toBe(true);
+
+    // 3. Subjective-first 50-point sprint (Ch 5: 15, Ch 6: 15, Ch 13: 20)
+    const subjFirst = generatePaper(
+      seedQuestions,
+      {
+        courseId: 'course-se-2026',
+        mode: 'mock_exam',
+        chapterScoreTargets: [
+          { chapter: '第 5 章 获取软件需求', targetScore: 15 },
+          { chapter: '第 6 章 分析软件需求', targetScore: 15 },
+          { chapter: '第 13 章 软件测试', targetScore: 20 },
+        ],
+        chapterScoreStyle: 'subjective_first',
+      },
+      emptyHistory,
+    );
+    expect(subjFirst.preview.totalScore).toBe(50);
+    expect(subjFirst.preview.warnings).toEqual([]);
+    expect(
+      subjFirst.items.some((it) =>
+        ['term_definition', 'short_answer', 'comprehensive'].includes(it.question.type),
+      ),
+    ).toBe(true);
+
+    // 4. Shortfall warning when a chapter has insufficient inventory (Ch 14 has only 1 TF question)
+    const shortfall = generatePaper(
+      seedQuestions,
+      {
+        courseId: 'course-se-2026',
+        mode: 'mock_exam',
+        chapterScoreTargets: [{ chapter: '第 14 章 软件部署', targetScore: 10 }],
+      },
+      emptyHistory,
+    );
+    expect(shortfall.preview.warnings.length).toBe(1);
+    expect(shortfall.preview.warnings[0]).toContain('库存不足');
+    expect(shortfall.preview.chapterBreakdown?.[0]).toMatchObject({
+      chapter: '第 14 章 软件部署',
+      targetScore: 10,
+    });
+    expect((shortfall.preview.chapterBreakdown?.[0].score || 0) < 10).toBe(true);
   });
 });

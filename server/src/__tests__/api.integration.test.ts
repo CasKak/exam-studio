@@ -22,13 +22,45 @@ describe('ExamStudio End-to-End API Integration', () => {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
 
-  it('auto-seeds 688 Software Engineering questions across 3 banks + 10 diagrams on first boot', async () => {
+  it('auto-seeds 728 Software Engineering questions across 4 banks + 10 diagrams on first boot', async () => {
     const coursesRes = await request(bundle.app).get('/api/courses').expect(200);
     expect(coursesRes.body.courses.length).toBe(1);
     const se = coursesRes.body.courses[0];
     expect(se.name).toBe('软件工程');
-    expect(se.questionCount).toBe(688);
-    expect(se.bankCount).toBe(3);
+    expect(se.questionCount).toBe(728);
+    expect(se.bankCount).toBe(4);
+
+    // Weighted mock exam blueprints exposed and runnable end-to-end
+    const bpRes = await request(bundle.app).get('/api/sessions/blueprints').expect(200);
+    expect(bpRes.body.blueprints.some((b: { id: string }) => b.id === 'se_weighted_set1')).toBe(true);
+    expect(bpRes.body.blueprints.some((b: { id: string }) => b.id === 'se_weighted_dynamic')).toBe(true);
+
+    const previewRes = await request(bundle.app)
+      .post('/api/sessions/preview')
+      .send({ courseId: se.id, mode: 'mock_exam', blueprintId: 'se_weighted_set1' })
+      .expect(200);
+    expect(previewRes.body.preview.totalScore).toBe(100);
+    expect(previewRes.body.preview.chapterBreakdown.length).toBe(15);
+
+    // Custom chapter-score-weighted generation end-to-end (preview + persisted session)
+    const customChReq = {
+      courseId: se.id,
+      mode: 'mock_exam',
+      title: '重点三章 50 分冲刺卷',
+      chapterScoreTargets: [
+        { chapter: '第 5 章 获取软件需求', targetScore: 11 },
+        { chapter: '第 6 章 分析软件需求', targetScore: 14 },
+        { chapter: '第 13 章 软件测试', targetScore: 25 },
+      ],
+      chapterScoreStyle: 'auto',
+    };
+    const chPreview = await request(bundle.app).post('/api/sessions/preview').send(customChReq).expect(200);
+    expect(chPreview.body.preview.totalScore).toBe(50);
+    expect(chPreview.body.preview.warnings).toEqual([]);
+
+    const chSess = await request(bundle.app).post('/api/sessions').send(customChReq).expect(201);
+    expect(chSess.body.session.maxScore).toBe(50);
+    expect(chSess.body.session.items.reduce((s: number, it: { maxScore: number }) => s + it.maxScore, 0)).toBe(50);
 
     const chaptersRes = await request(bundle.app).get(`/api/courses/${se.id}/chapters`).expect(200);
     expect(chaptersRes.body.chapters.length).toBeGreaterThanOrEqual(14);
@@ -173,6 +205,6 @@ D. 网络接口层
     const backupRes = await request(bundle.app).get('/api/settings/backup').expect(200);
     const backup = JSON.parse(backupRes.text);
     expect(backup.courses.length).toBe(2);
-    expect(backup.questions.length).toBe(691);
+    expect(backup.questions.length).toBe(731);
   });
 });

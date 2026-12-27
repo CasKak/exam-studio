@@ -59,7 +59,7 @@ describe('Audit Report Regression Suite (#01 - #34)', () => {
 
   it('#01 rejects empty {} or malformed backups without wiping live database', async () => {
     const before = await request(bundle.app).get('/api/courses').expect(200);
-    expect(before.body.courses[0].questionCount).toBe(688);
+    expect(before.body.courses[0].questionCount).toBe(728);
 
     // Empty object {}
     await request(bundle.app).post('/api/settings/restore').send({}).expect(422);
@@ -88,7 +88,7 @@ describe('Audit Report Regression Suite (#01 - #34)', () => {
     // Verify original data is 100% intact
     const after = await request(bundle.app).get('/api/courses').expect(200);
     expect(after.body.courses.length).toBe(1);
-    expect(after.body.courses[0].questionCount).toBe(688);
+    expect(after.body.courses[0].questionCount).toBe(728);
 
     // Valid full backup restores cleanly and creates a rollback copy
     const backupRes = await request(bundle.app).get('/api/settings/backup').expect(200);
@@ -98,7 +98,7 @@ describe('Audit Report Regression Suite (#01 - #34)', () => {
       .send(validBackup)
       .expect(200);
     expect(restoreRes.body.restoredCourses).toBe(1);
-    expect(restoreRes.body.restoredQuestions).toBe(688);
+    expect(restoreRes.body.restoredQuestions).toBe(728);
     expect(restoreRes.body.rollbackBackupPath).toBeTruthy();
   });
 
@@ -368,21 +368,21 @@ describe('Audit Report Regression Suite (#01 - #34)', () => {
     expect(afterDelete.items[0].question.stem).toBe('原始题干内容');
   });
 
-  it('#08 & #16 full 688-question Markdown and JSON export round-trips lose 0 questions and 0 diagrams', async () => {
+  it('#08 & #16 full 728-question Markdown and JSON export round-trips lose 0 questions and 0 diagrams', async () => {
     const seId = (await request(bundle.app).get('/api/courses').expect(200)).body.courses[0].id;
 
-    // 1. Full Markdown round-trip (688/688 questions, including pseudocode blocks & multi-choice)
+    // 1. Full Markdown round-trip (728/728 questions, including pseudocode blocks, multi-choice & 2403 options)
     const mdExport = await request(bundle.app)
       .get(`/api/questions/export?courseId=${seId}&format=markdown`)
       .expect(200);
     const mdParsed = parseMarkdownTemplate(mdExport.text, new Set());
-    expect(mdParsed.totalDetected).toBe(688);
+    expect(mdParsed.totalDetected).toBe(728);
     expect(mdParsed.items.filter((i) => i.warnings.length > 0).map((i) => ({ no: i.externalNo, w: i.warnings }))).toEqual([]);
-    expect(mdParsed.validCount).toBe(688);
+    expect(mdParsed.validCount).toBe(728);
     const mdDiagrams = mdParsed.items.reduce((sum, it) => sum + (it.explanationImages?.length || 0), 0);
     expect(mdDiagrams).toBe(10);
 
-    // 2. Full JSON export -> import into isolated course preserves all 688 questions + 10 diagrams + empty acceptedAliases
+    // 2. Full JSON export -> import into isolated course preserves all 728 questions + 10 diagrams + empty acceptedAliases
     const jsonExport = await request(bundle.app)
       .get(`/api/questions/export?courseId=${seId}&format=json`)
       .expect(200);
@@ -391,8 +391,8 @@ describe('Audit Report Regression Suite (#01 - #34)', () => {
     ).body.course;
 
     const jsonParsed = parseJsonTemplate(jsonExport.text, new Set());
-    expect(jsonParsed.totalDetected).toBe(688);
-    expect(jsonParsed.validCount).toBe(688);
+    expect(jsonParsed.totalDetected).toBe(728);
+    expect(jsonParsed.validCount).toBe(728);
 
     const commitRes = await request(bundle.app)
       .post('/api/import/commit')
@@ -403,13 +403,13 @@ describe('Audit Report Regression Suite (#01 - #34)', () => {
         items: jsonParsed.items,
       })
       .expect(201);
-    expect(commitRes.body.insertedCount).toBe(688);
+    expect(commitRes.body.insertedCount).toBe(728);
 
     const reExport = await request(bundle.app)
       .get(`/api/questions/export?courseId=${newCourse.id}&format=json`)
       .expect(200);
     const reQuestions = JSON.parse(reExport.text).questions as Question[];
-    expect(reQuestions.length).toBe(688);
+    expect(reQuestions.length).toBe(728);
     const totalImages = reQuestions.reduce((s, q) => s + q.explanationImages.length, 0);
     expect(totalImages).toBe(10);
     const scEmptyAliases = reQuestions.filter((q) => q.type === 'single_choice').every((q) => q.acceptedAliases.length === 0);
@@ -740,10 +740,10 @@ if x > 0:
     const sess = (
       await request(bundle.app)
         .post('/api/sessions')
-        .send({ courseId: seId, mode: 'chapter_practice', limit: 688 })
+        .send({ courseId: seId, mode: 'chapter_practice', limit: 728 })
         .expect(201)
     ).body.session;
-    expect(sess.items.length).toBe(688);
+    expect(sess.items.length).toBe(728);
 
     const progRes = await request(bundle.app)
       .patch(`/api/sessions/${sess.id}/progress`)
@@ -754,7 +754,7 @@ if x > 0:
     expect(progRes.body.progress.flagged).toBe(true);
   });
 
-  it('#34 syncBuiltinSeedUpdates upgrades legacy v1.1.0 database (267 -> 688) idempotently without losing user data', async () => {
+  it('#34 syncBuiltinSeedUpdates upgrades legacy v1.1.0 database (267 -> 728) idempotently without losing user data', async () => {
     // Simulate a legacy v1.0.5 / seed v1.1.0 database that only has class_quiz + final_bank + a custom user course
     const legacyDir = fs.mkdtempSync(path.join(os.tmpdir(), 'exam-studio-legacy-upgrade-'));
     const fullSeedDir = path.resolve(process.cwd(), 'seed');
@@ -764,8 +764,10 @@ if x > 0:
       const legacySeed = {
         ...fullSeed,
         version: '1.1.0',
-        banks: fullSeed.banks.filter((b: { key: string }) => b.key !== 'integrated_bank'),
-        questions: fullSeed.questions.filter((q: { bankKey: string }) => q.bankKey !== 'integrated_bank'),
+        banks: fullSeed.banks.filter((b: { key: string }) => !['integrated_bank', 'quiz_2403'].includes(b.key)),
+        questions: fullSeed.questions.filter(
+          (q: { bankKey: string }) => !['integrated_bank', 'quiz_2403'].includes(q.bankKey),
+        ),
       };
       fs.writeFileSync(path.join(legacySeedDir, 'software_engineering.json'), JSON.stringify(legacySeed), 'utf8');
 
@@ -777,21 +779,21 @@ if x > 0:
       await request(v1Bundle.app).post('/api/courses').send({ name: '用户自定义课程' }).expect(201);
       v1Bundle.ctx.close();
 
-      // Re-open same dataDir with new v1.2.0 seed -> should auto-merge integrated_bank without touching user course
+      // Re-open same dataDir with new v1.3.0 seed -> should auto-merge integrated_bank + quiz_2403 without touching user course
       const v2Bundle = createApp({ dataDir: legacyDir, seedDir: fullSeedDir });
       const afterCourses = (await request(v2Bundle.app).get('/api/courses').expect(200)).body.courses;
       expect(afterCourses.length).toBe(2);
       const upgradedSe = afterCourses.find((c: { id: string }) => c.id === 'course-se-2026');
-      expect(upgradedSe.questionCount).toBe(688);
-      expect(upgradedSe.bankCount).toBe(3);
+      expect(upgradedSe.questionCount).toBe(728);
+      expect(upgradedSe.bankCount).toBe(4);
       v2Bundle.ctx.close();
 
-      // Re-open again -> idempotent, still 688
+      // Re-open again -> idempotent, still 728
       const v3Bundle = createApp({ dataDir: legacyDir, seedDir: fullSeedDir });
       const againCourses = (await request(v3Bundle.app).get('/api/courses').expect(200)).body.courses;
       const seAgain = againCourses.find((c: { id: string }) => c.id === 'course-se-2026');
-      expect(seAgain.questionCount).toBe(688);
-      expect(seAgain.bankCount).toBe(3);
+      expect(seAgain.questionCount).toBe(728);
+      expect(seAgain.bankCount).toBe(4);
       v3Bundle.ctx.close();
     } finally {
       fs.rmSync(legacyDir, { recursive: true, force: true });
