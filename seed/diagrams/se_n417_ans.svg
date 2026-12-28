@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 311" width="780" height="311" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="dn417-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#334E68"/>
+    </marker>
+    <marker id="dn417-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#DC2626"/>
+    </marker>
+    <marker id="dn417-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="dn417-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#334E68" stroke-width="1.6"/>
+    </marker>
+    <marker id="dn417-open-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+    </marker>
+    <marker id="dn417-tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1.5 L 13 7 L 1 12.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.5"/>
+    </marker>
+    <marker id="dn417-dia-open" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+    <marker id="dn417-dia-fill" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#334E68" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="780" height="311" rx="12" fill="#FFFFFF"/>
+  <text x="16" y="24" font-size="14" font-weight="700" fill="#334E68">参考答案图示 · 储户存折取款系统核心类图（含主要属性与操作）</text>
+  <g transform="translate(0, 36)">
+    <rect x="8" y="4" width="764" height="263" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    
+    <g>
+    <rect x="28" y="36" width="178" height="144" rx="4" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/>
+    <rect x="28" y="36" width="178" height="28" rx="4" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="28" y1="64" x2="206" y2="64" stroke="#334E68" stroke-width="1.3"/>
+    <line x1="28" y1="122" x2="206" y2="122" stroke="#334E68" stroke-width="1.3"/>
+    <text x="117" y="50" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="700" fill="#1E293B">储户</text><text x="36" y="76" font-size="11" fill="#1E293B">- 账号: String</text><text x="36" y="92" font-size="11" fill="#1E293B">- 用户名: String</text><text x="36" y="108" font-size="11" fill="#1E293B">- 密码: String(6-18位)</text><text x="36" y="134" font-size="11" fill="#64748B">+ 填写取款单()</text><text x="36" y="150" font-size="11" fill="#64748B">+ 查询存款()</text><text x="36" y="166" font-size="11" fill="#64748B">+ 领取现金()</text></g>
+    <g>
+    <rect x="286" y="36" width="184" height="144" rx="4" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/>
+    <rect x="286" y="36" width="184" height="28" rx="4" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="286" y1="64" x2="470" y2="64" stroke="#334E68" stroke-width="1.3"/>
+    <line x1="286" y1="138" x2="470" y2="138" stroke="#334E68" stroke-width="1.3"/>
+    <text x="378" y="50" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="700" fill="#1E293B">取款单</text><text x="294" y="76" font-size="11" fill="#1E293B">- 单号: String</text><text x="294" y="92" font-size="11" fill="#1E293B">- 账号: String</text><text x="294" y="108" font-size="11" fill="#1E293B">- 取款金额: Decimal</text><text x="294" y="124" font-size="11" fill="#1E293B">- 日期: Date</text><text x="294" y="150" font-size="11" fill="#64748B">+ 核对信息()</text><text x="294" y="166" font-size="11" fill="#64748B">+ 生成付款通知()</text></g>
+    <g>
+    <rect x="548" y="36" width="204" height="176" rx="4" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/>
+    <rect x="548" y="36" width="204" height="28" rx="4" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="548" y1="64" x2="752" y2="64" stroke="#334E68" stroke-width="1.3"/>
+    <line x1="548" y1="138" x2="752" y2="138" stroke="#334E68" stroke-width="1.3"/>
+    <text x="650" y="50" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="700" fill="#1E293B">账卡</text><text x="556" y="76" font-size="11" fill="#1E293B">- 账号: String</text><text x="556" y="92" font-size="11" fill="#1E293B">- 用户名: String</text><text x="556" y="108" font-size="11" fill="#1E293B">- 密码: String(6-18位)</text><text x="556" y="124" font-size="11" fill="#1E293B">- 当前余额: Decimal</text><text x="556" y="150" font-size="11" fill="#64748B">+ 验证账号()</text><text x="556" y="166" font-size="11" fill="#64748B">+ 验证密码()</text><text x="556" y="182" font-size="11" fill="#64748B">+ 校验取款单与存折()</text><text x="556" y="198" font-size="11" fill="#64748B">+ 更新账卡()</text></g>
+
+    <line x1="206" y1="118" x2="286" y2="118" stroke="#334E68" stroke-width="1.5"/>
+    <g><rect x="208.12" y="93" width="75.76" height="18" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="246" y="102" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500" fill="#1E293B">填写 1:0..*</text></g>
+    <line x1="470" y1="118" x2="548" y2="118" stroke="#334E68" stroke-width="1.5"/>
+    <g><rect x="471.12" y="93" width="75.76" height="18" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="509" y="102" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500" fill="#1E293B">核验 0..*:1</text></g>
+
+    <text x="390" y="248" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#64748B">其他候选类：存折（账号/余额明细）、储户存款数据库（持久化账户记录）、出纳/付款处理（执行现金付款）</text>
+    
+  </g>
+</svg>

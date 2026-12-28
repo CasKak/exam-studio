@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 411" width="780" height="411" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="d083a-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#334E68"/>
+    </marker>
+    <marker id="d083a-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#DC2626"/>
+    </marker>
+    <marker id="d083a-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="d083a-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#334E68" stroke-width="1.6"/>
+    </marker>
+    <marker id="d083a-open-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+    </marker>
+    <marker id="d083a-tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1.5 L 13 7 L 1 12.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.5"/>
+    </marker>
+    <marker id="d083a-dia-open" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+    <marker id="d083a-dia-fill" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#334E68" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="780" height="411" rx="12" fill="#FFFFFF"/>
+  <text x="16" y="24" font-size="14" font-weight="700" fill="#334E68">参考答案图示 · 展馆线上活动登记 UML 顺序图（正常路径与满员分支）</text>
+  <g transform="translate(0, 36)">
+    <rect x="8" y="4" width="764" height="363" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    
+    <!-- Lifelines -->
+    <rect x="44" y="20" width="100" height="34" rx="4" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="94" y="37" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">观众</text>
+    <rect x="232" y="20" width="112" height="34" rx="4" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="288" y="37" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">登记页面</text>
+    <rect x="428" y="20" width="112" height="34" rx="4" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="484" y="37" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">登记服务</text>
+    <rect x="616" y="20" width="128" height="34" rx="4" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="680" y="37" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">场次名额对象</text>
+
+    <line x1="94" y1="54" x2="94" y2="352" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <line x1="288" y1="54" x2="288" y2="352" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <line x1="484" y1="54" x2="484" y2="352" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <line x1="680" y1="54" x2="680" y2="352" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+    <!-- Common path -->
+    <g><path d="M 94 82 L 286 82" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(286.0,82.0) rotate(0.0)"/></g>
+    <g><rect x="153.11" y="60.75" width="73.77999999999999" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="190" y="70" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">1. 提交场次</text></g>
+    <g><path d="M 288 108 L 482 108" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(482.0,108.0) rotate(0.0)"/></g>
+    <g><rect x="348.11" y="86.75" width="73.77999999999999" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="385" y="96" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">2. 申请登记</text></g>
+    <g><path d="M 484 134 L 678 134" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(678.0,134.0) rotate(0.0)"/></g>
+    <g><rect x="499.95" y="112.75" width="162.10000000000002" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="581" y="122" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">3. 检查并尝试扣减 1 个名额</text></g>
+
+    <!-- Alt frame -->
+    <rect x="34" y="152" width="712" height="190" rx="6" fill="none" stroke="#0F766E" stroke-width="1.4"/>
+    <rect x="34" y="152" width="54" height="22" rx="3" fill="#ECFEFF" stroke="#0F766E" stroke-width="1.2"/>
+    <text x="61" y="163" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#0F766E">alt</text>
+    <text x="178" y="164" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#047857">[尚有名额：扣减成功]</text>
+
+    <g><path d="M 680 186 L 486 186" fill="none" stroke="#059669" stroke-width="1.5" stroke-dasharray="5,3"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#0F766E" transform="translate(486.0,186.0) rotate(180.0)"/></g>
+    <g><rect x="511.78" y="166" width="140.44" height="18" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="582" y="175" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500" fill="#047857">4a. 扣减成功（名额 -1）</text></g>
+    <g><path d="M 484 202 L 538 202 L 538 218 L 486 218" fill="none" stroke="#059669" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#0F766E" transform="translate(486.0,218.0) rotate(180.0)"/></g>
+    <g><rect x="546.46" y="201" width="99.08" height="18" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="596" y="210" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500" fill="#047857">5a. 保存登记记录</text></g>
+    <g><path d="M 484 232 L 290 232" fill="none" stroke="#059669" stroke-width="1.5" stroke-dasharray="5,3"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#0F766E" transform="translate(290.0,232.0) rotate(180.0)"/></g>
+    <g><rect x="347.24" y="213" width="77.52" height="18" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="386" y="222" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500" fill="#047857">6a. 登记成功</text></g>
+    <g><path d="M 288 248 L 96 248" fill="none" stroke="#059669" stroke-width="1.5" stroke-dasharray="5,3"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#0F766E" transform="translate(96.0,248.0) rotate(180.0)"/></g>
+    <g><rect x="151.24" y="229" width="77.52" height="18" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="190" y="238" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500" fill="#047857">7a. 显示成功</text></g>
+
+    <!-- Divider -->
+    <line x1="34" y1="264" x2="746" y2="264" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="6,4"/>
+    <text x="168" y="278" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#B91C1C">[无名额：满员分支]</text>
+
+    <g><path d="M 680 296 L 486 296" fill="none" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="5,3"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#DC2626" transform="translate(486.0,296.0) rotate(180.0)"/></g>
+    <g><rect x="515.08" y="277" width="133.83999999999997" height="18" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="582" y="286" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500" fill="#B91C1C">4b. 满员（名额仍为 0）</text></g>
+    <g><path d="M 484 316 L 290 316" fill="none" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="5,3"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#DC2626" transform="translate(290.0,316.0) rotate(180.0)"/></g>
+    <g><rect x="347.24" y="297" width="77.52" height="18" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="386" y="306" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500" fill="#B91C1C">5b. 登记失败</text></g>
+    <g><path d="M 288 334 L 96 334" fill="none" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="5,3"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#DC2626" transform="translate(96.0,334.0) rotate(180.0)"/></g>
+    <g><rect x="113.51" y="315" width="152.98" height="18" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="190" y="324" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500" fill="#B91C1C">6b. 显示满员（无新增记录）</text></g>
+    
+  </g>
+</svg>

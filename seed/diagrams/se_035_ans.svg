@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 291" width="780" height="291" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="d035a-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#334E68"/>
+    </marker>
+    <marker id="d035a-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#DC2626"/>
+    </marker>
+    <marker id="d035a-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="d035a-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#334E68" stroke-width="1.6"/>
+    </marker>
+    <marker id="d035a-open-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+    </marker>
+    <marker id="d035a-tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1.5 L 13 7 L 1 12.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.5"/>
+    </marker>
+    <marker id="d035a-dia-open" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+    <marker id="d035a-dia-fill" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#334E68" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="780" height="291" rx="12" fill="#FFFFFF"/>
+  <text x="16" y="24" font-size="14" font-weight="700" fill="#334E68">参考答案图示 · 打印任务状态转换图（事件 / 动作）</text>
+  <g transform="translate(0, 36)">
+    <rect x="8" y="4" width="764" height="243" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    
+    <circle cx="42" cy="92" r="7" fill="#334E68"/>
+    <g><path d="M 49 92 L 104 92" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(104.0,92.0) rotate(0.0)"/></g>
+    <g><rect x="50.44" y="67" width="51.120000000000005" height="18" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="76" y="76" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500" fill="#1E293B">创建任务</text></g>
+
+    <rect x="106" y="68" width="114" height="48" rx="12" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="163" y="92" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">等待打印</text>
+    <rect x="356" y="68" width="114" height="48" rx="12" fill="#ECFEFF" stroke="#0F766E" stroke-width="1.6"/><text x="413" y="92" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">打印中</text>
+    <rect x="594" y="68" width="102" height="48" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/><text x="645" y="92" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">已完成</text>
+    <rect x="106" y="184" width="114" height="46" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/><text x="163" y="207" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">已取消</text>
+    <rect x="356" y="184" width="114" height="46" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="413" y="207" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">等待补纸</text>
+
+    <g><circle cx="740" cy="92" r="9.5" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><circle cx="740" cy="92" r="5.5" fill="#334E68"/></g>
+    <g><circle cx="278" cy="207" r="9.5" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><circle cx="278" cy="207" r="5.5" fill="#334E68"/></g>
+
+    <!-- 等待打印 -> 打印中 -->
+    <g><path d="M 220 92 L 354 92" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(354.0,92.0) rotate(0.0)"/></g>
+    <g><rect x="260.46" y="66.75" width="53.08" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="287" y="76" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">开始打印</text></g>
+
+    <!-- 等待打印 -> 已取消 -> 终态 -->
+    <g><path d="M 163 116 L 163 182" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(163.0,182.0) rotate(90.0)"/></g>
+    <g><rect x="169.46" y="138.75" width="53.08" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="196" y="148" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">取消任务</text></g>
+    <g><path d="M 220 207 L 266 207" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(266.0,207.0) rotate(0.0)"/></g>
+
+    <!-- 打印中 -> 已完成 -> 终态 -->
+    <g><path d="M 470 92 L 592 92" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(592.0,92.0) rotate(0.0)"/></g>
+    <g><rect x="504.46" y="66.75" width="53.08" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="531" y="76" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">打印成功</text></g>
+    <g><path d="M 696 92 L 728 92" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(728.0,92.0) rotate(0.0)"/></g>
+
+    <!-- 打印中 <-> 等待补纸 -->
+    <g><path d="M 390 116 L 390 182" fill="none" stroke="#D97706" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#D97706" transform="translate(390.0,182.0) rotate(90.0)"/></g>
+    <g><rect x="281.84000000000003" y="139.75" width="96.31999999999998" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="330" y="149" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#B45309">缺纸 / 提示补纸</text></g>
+    <g><path d="M 436 184 L 436 118" fill="none" stroke="#0F766E" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#0F766E" transform="translate(436.0,118.0) rotate(-90.0)"/></g>
+    <g><rect x="459.825" y="139.75" width="64.35" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="492" y="149" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#0F766E">补纸后恢复</text></g>
+    
+  </g>
+</svg>

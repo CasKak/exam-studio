@@ -138,8 +138,12 @@ function isNumericOrExpression(raw: string): boolean {
   return false;
 }
 
+export function stripMarkdownImages(input: string): string {
+  return (input || '').replace(/!\[[^\]]*\]\(\/assets\/diagrams\/[^)]+\)/gi, ' ');
+}
+
 export function normalizeBasic(input: string): string {
-  return toHalfWidth(input || '')
+  return toHalfWidth(stripMarkdownImages(input))
     .toLowerCase()
     .replace(/≤/g, '<=')
     .replace(/≥/g, '>=')
@@ -149,7 +153,7 @@ export function normalizeBasic(input: string): string {
 }
 
 export function normalizeWithSynonyms(input: string): string {
-  let s = toHalfWidth(input || '').toLowerCase();
+  let s = toHalfWidth(stripMarkdownImages(input)).toLowerCase();
   // Normalize range syntax like "5 至 10" -> "5..10", "0 或 1" -> "0..1"
   s = s
     .replace(/(\d+)\s*(?:至|到|~|～|—)\s*(\d+)/g, '$1..$2')

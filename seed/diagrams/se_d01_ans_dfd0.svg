@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 291" width="740" height="291" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="dd01a0-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#334E68"/>
+    </marker>
+    <marker id="dd01a0-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#DC2626"/>
+    </marker>
+    <marker id="dd01a0-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="dd01a0-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#334E68" stroke-width="1.6"/>
+    </marker>
+    <marker id="dd01a0-open-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+    </marker>
+    <marker id="dd01a0-tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1.5 L 13 7 L 1 12.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.5"/>
+    </marker>
+    <marker id="dd01a0-dia-open" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+    <marker id="dd01a0-dia-fill" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#334E68" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="740" height="291" rx="12" fill="#FFFFFF"/>
+  <text x="16" y="24" font-size="14" font-weight="700" fill="#334E68">参考答案图示（1） · 补全后的 0 层数据流图（红字为补全内容）</text>
+  <g transform="translate(0, 36)">
+    <rect x="8" y="4" width="724" height="243" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    
+    <rect x="56" y="26" width="114" height="46" rx="2" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/><text x="113" y="49" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#B91C1C">病人</text>
+    <rect x="56" y="104" width="114" height="46" rx="2" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="113" y="127" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">时钟</text>
+    <rect x="56" y="182" width="114" height="46" rx="2" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="113" y="205" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">护士</text>
+
+    <circle cx="370" cy="127" r="54" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="370" y="119.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">ICU 监护</text><text x="370" y="134.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">系统</text>
+
+    <rect x="570" y="104" width="114" height="46" rx="2" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/><text x="627" y="127" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#B91C1C">护士</text>
+
+    <g><path d="M 170 49 L 320 105" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(320.0,105.0) rotate(20.5)"/></g>
+    <g><rect x="219.46" y="52.75" width="53.08" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="246" y="62" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">生理信号</text></g>
+    <g><path d="M 170 127 L 314 127" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(314.0,127.0) rotate(0.0)"/></g>
+    <g><rect x="209.825" y="104.75" width="64.35" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="242" y="114" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">日期、时间</text></g>
+    <g><path d="M 170 205 L 320 149" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(320.0,149.0) rotate(-20.5)"/></g>
+    <g><rect x="231.46" y="188.75" width="53.08" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="258" y="198" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">要求报告</text></g>
+
+    <g><path d="M 424 127 L 568 127" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(568.0,127.0) rotate(0.0)"/></g>
+    <g><rect x="469.46" y="98.75" width="53.08" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="496" y="108" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">警告信息</text></g>
+    <g><rect x="469.46" y="134.75" width="53.08" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="496" y="144" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">病情报告</text></g>
+    
+  </g>
+</svg>

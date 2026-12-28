@@ -12,7 +12,8 @@ data/
 docs/最终交付/
 docs/目录/
 docs/12.27/
-scripts/__pycache__/
+**/__pycache__/
+*.pyc
 
 # Environment & logs
 .env

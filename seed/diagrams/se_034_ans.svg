@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 326" width="780" height="326" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="d034a-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#334E68"/>
+    </marker>
+    <marker id="d034a-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#DC2626"/>
+    </marker>
+    <marker id="d034a-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="d034a-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#334E68" stroke-width="1.6"/>
+    </marker>
+    <marker id="d034a-open-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+    </marker>
+    <marker id="d034a-tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1.5 L 13 7 L 1 12.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.5"/>
+    </marker>
+    <marker id="d034a-dia-open" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+    <marker id="d034a-dia-fill" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#334E68" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="780" height="326" rx="12" fill="#FFFFFF"/>
+  <text x="16" y="24" font-size="14" font-weight="700" fill="#334E68">参考答案图示 · 院系—课程—学生 E-R 图（下划线为主键）</text>
+  <g transform="translate(0, 36)">
+    <rect x="8" y="4" width="764" height="278" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    
+    <!-- Entities -->
+    <rect x="48" y="132" width="108" height="46" rx="2" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="102" y="155" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">院系</text>
+    <rect x="336" y="132" width="108" height="46" rx="2" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="390" y="155" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">课程</text>
+    <rect x="624" y="132" width="108" height="46" rx="2" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="678" y="155" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">学生</text>
+
+    <!-- Relationships -->
+    <polygon points="246,127 290,155 246,183 202,155" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="246" y="155" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">开设</text>
+    <polygon points="534,127 578,155 534,183 490,155" fill="#ECFEFF" stroke="#0F766E" stroke-width="1.6"/><text x="534" y="155" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">选课</text>
+
+    <!-- Links with cardinalities -->
+    <line x1="156" y1="155" x2="202" y2="155" stroke="#334E68" stroke-width="1.5"/>
+    <g><rect x="166" y="125" width="24" height="18" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="178" y="134" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="700" fill="#0F766E">1</text></g>
+    <line x1="290" y1="155" x2="336" y2="155" stroke="#334E68" stroke-width="1.5"/>
+    <g><rect x="280.8" y="119.25" width="58.39999999999999" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="310" y="128" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="700" fill="#0F766E">N (0..*)</text></g>
+
+    <line x1="444" y1="155" x2="490" y2="155" stroke="#334E68" stroke-width="1.5"/>
+    <g><rect x="439.8" y="119.25" width="58.39999999999999" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="469" y="128" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="700" fill="#0F766E">N (0..*)</text></g>
+    <line x1="578" y1="155" x2="624" y2="155" stroke="#334E68" stroke-width="1.5"/>
+    <g><rect x="568.8" y="119.25" width="58.39999999999999" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="598" y="128" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="700" fill="#0F766E">M (0..*)</text></g>
+
+    <!-- Attributes for 院系 -->
+    <line x1="84" y1="132" x2="66" y2="78" stroke="#334E68" stroke-width="1.5"/>
+    <ellipse cx="66" cy="62" rx="42" ry="19" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/><text x="66" y="62" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#1E293B" text-decoration="underline">院系号</text>
+    <line x1="122" y1="132" x2="148" y2="78" stroke="#334E68" stroke-width="1.5"/>
+    <ellipse cx="148" cy="62" rx="38" ry="19" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/><text x="148" y="62" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">名称</text>
+
+    <!-- Attributes for 课程 -->
+    <line x1="368" y1="132" x2="344" y2="78" stroke="#334E68" stroke-width="1.5"/>
+    <ellipse cx="344" cy="62" rx="42" ry="19" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/><text x="344" y="62" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#1E293B" text-decoration="underline">课程号</text>
+    <line x1="412" y1="132" x2="434" y2="78" stroke="#334E68" stroke-width="1.5"/>
+    <ellipse cx="434" cy="62" rx="38" ry="19" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/><text x="434" y="62" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">名称</text>
+
+    <!-- Attributes for 学生 -->
+    <line x1="656" y1="132" x2="634" y2="78" stroke="#334E68" stroke-width="1.5"/>
+    <ellipse cx="634" cy="62" rx="38" ry="19" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/><text x="634" y="62" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#1E293B" text-decoration="underline">学号</text>
+    <line x1="700" y1="132" x2="720" y2="78" stroke="#334E68" stroke-width="1.5"/>
+    <ellipse cx="720" cy="62" rx="38" ry="19" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/><text x="720" y="62" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">姓名</text>
+
+    <!-- Relationship attribute: 最终成绩 -->
+    <line x1="534" y1="183" x2="534" y2="224" stroke="#334E68" stroke-width="1.5"/>
+    <ellipse cx="534" cy="242" rx="54" ry="21" fill="#ECFEFF" stroke="#0F766E" stroke-width="1.4"/><text x="534" y="242" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#0F766E">最终成绩</text>
+    <text x="56" y="236" text-anchor="start" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#64748B">注：同一学生对同一门课程至多选一次；</text><text x="56" y="252" text-anchor="start" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#64748B">若将「选课」转为关联实体，联合主键为 (学号, 课程号)。</text>
+    
+  </g>
+</svg>

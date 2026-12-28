@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 331" width="740" height="331" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="dd12s-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#334E68"/>
+    </marker>
+    <marker id="dd12s-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#DC2626"/>
+    </marker>
+    <marker id="dd12s-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="dd12s-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#334E68" stroke-width="1.6"/>
+    </marker>
+    <marker id="dd12s-open-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+    </marker>
+    <marker id="dd12s-tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1.5 L 13 7 L 1 12.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.5"/>
+    </marker>
+    <marker id="dd12s-dia-open" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+    <marker id="dd12s-dia-fill" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#334E68" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="740" height="331" rx="12" fill="#FFFFFF"/>
+  <text x="16" y="24" font-size="14" font-weight="700" fill="#334E68">题干附图 · 请识别下列 UML 用例图中的所有行为者（参与者 / Actor）</text>
+  <g transform="translate(0, 36)">
+    <rect x="8" y="4" width="724" height="283" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    
+    <rect x="208" y="22" width="324" height="250" rx="6" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/>
+    <text x="370" y="40" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="700" fill="#64748B">商场 POS 销售系统</text>
+
+    <!-- 4 Actors -->
+    <g>
+    <circle cx="96" cy="54" r="8" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="96" y1="62" x2="96" y2="82" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="83" y1="70" x2="109" y2="70" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="96" y1="82" x2="86" y2="98" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="96" y1="82" x2="106" y2="98" stroke="#334E68" stroke-width="1.6"/>
+    <text x="96" y="112" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">Bank network</text>
+  </g>
+    <g>
+    <circle cx="96" cy="184" r="8" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="96" y1="192" x2="96" y2="212" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="83" y1="200" x2="109" y2="200" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="96" y1="212" x2="86" y2="228" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="96" y1="212" x2="106" y2="228" stroke="#334E68" stroke-width="1.6"/>
+    <text x="96" y="242" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">Manager</text>
+  </g>
+    <g>
+    <circle cx="644" cy="54" r="8" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="644" y1="62" x2="644" y2="82" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="631" y1="70" x2="657" y2="70" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="644" y1="82" x2="634" y2="98" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="644" y1="82" x2="654" y2="98" stroke="#334E68" stroke-width="1.6"/>
+    <text x="644" y="112" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">Clerk</text>
+  </g>
+    <g>
+    <circle cx="644" cy="184" r="8" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="644" y1="192" x2="644" y2="212" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="631" y1="200" x2="657" y2="200" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="644" y1="212" x2="634" y2="228" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="644" y1="212" x2="654" y2="228" stroke="#334E68" stroke-width="1.6"/>
+    <text x="644" y="242" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">Customer</text>
+  </g>
+
+    <!-- 5 Use cases -->
+    <ellipse cx="296" cy="86" rx="62" ry="24" fill="#ECF4FA" stroke="#334E68" stroke-width="1.4"/><text x="296" y="79" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">Authorize</text><text x="296" y="93" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">purchase</text>
+    <ellipse cx="444" cy="72" rx="66" ry="22" fill="#ECF4FA" stroke="#334E68" stroke-width="1.4"/><text x="444" y="65" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">Log onto</text><text x="444" y="79" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">register</text>
+    <ellipse cx="444" cy="146" rx="66" ry="22" fill="#ECF4FA" stroke="#334E68" stroke-width="1.4"/><text x="444" y="146" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">Sell goods</text>
+    <ellipse cx="296" cy="222" rx="62" ry="22" fill="#ECF4FA" stroke="#334E68" stroke-width="1.4"/><text x="296" y="222" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">Open store</text>
+    <ellipse cx="444" cy="222" rx="66" ry="22" fill="#ECF4FA" stroke="#334E68" stroke-width="1.4"/><text x="444" y="215" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">Restock</text><text x="444" y="229" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">inventory</text>
+
+    <!-- Links -->
+    <line x1="116" y1="76" x2="234" y2="84" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="116" y1="212" x2="234" y2="222" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="624" y1="74" x2="510" y2="72" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="624" y1="84" x2="506" y2="140" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="624" y1="92" x2="506" y2="216" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="624" y1="200" x2="506" y2="154" stroke="#334E68" stroke-width="1.5"/>
+    
+  </g>
+</svg>

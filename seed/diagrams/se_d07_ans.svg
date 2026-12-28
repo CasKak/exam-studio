@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 311" width="790" height="311" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="dd07-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#334E68"/>
+    </marker>
+    <marker id="dd07-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#DC2626"/>
+    </marker>
+    <marker id="dd07-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="dd07-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#334E68" stroke-width="1.6"/>
+    </marker>
+    <marker id="dd07-open-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+    </marker>
+    <marker id="dd07-tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1.5 L 13 7 L 1 12.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.5"/>
+    </marker>
+    <marker id="dd07-dia-open" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+    <marker id="dd07-dia-fill" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#334E68" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="790" height="311" rx="12" fill="#FFFFFF"/>
+  <text x="16" y="24" font-size="14" font-weight="700" fill="#334E68">参考答案图示 · 工资计算子系统数据流图（DFD）</text>
+  <g transform="translate(0, 36)">
+    <rect x="8" y="4" width="774" height="263" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    
+    <rect x="24" y="52" width="108" height="44" rx="2" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="78" y="66" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#1E293B">水电费、缺勤</text><text x="78" y="82" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#1E293B">与基本工资</text>
+    <rect x="24" y="174" width="108" height="44" rx="2" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="78" y="196" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#1E293B">职工出勤情况</text>
+
+    <circle cx="224" cy="74" r="34" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="224" y="66.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">1</text><text x="224" y="81.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">计算扣除</text>
+    <circle cx="224" cy="196" r="34" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="224" y="188.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">2</text><text x="224" y="203.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">计算奖金</text>
+    <circle cx="392" cy="136" r="38" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="392" y="121" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">3</text><text x="392" y="136" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">计算工资</text><text x="392" y="151" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">总额</text>
+    <circle cx="572" cy="74" r="34" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="572" y="66.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">4</text><text x="572" y="81.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">计算税金</text>
+    <circle cx="572" cy="196" r="36" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="572" y="188.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">5</text><text x="572" y="203.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">生成工资表</text>
+
+    <rect x="676" y="174" width="90" height="44" rx="2" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="721" y="196" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">职工 / 财务</text>
+
+    <g><path d="M 132 74 L 188 74" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(188.0,74.0) rotate(0.0)"/></g>
+    <g><path d="M 132 196 L 188 196" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(188.0,196.0) rotate(0.0)"/></g>
+    <g><path d="M 256 88 L 356 122" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(356.0,122.0) rotate(18.8)"/></g>
+    <g><rect x="285.83" y="81" width="40.34" height="18" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="306" y="90" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500" fill="#1E293B">扣除额</text></g>
+    <g><path d="M 256 182 L 356 150" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(356.0,150.0) rotate(-17.7)"/></g>
+    <g><rect x="291.22" y="173" width="29.560000000000002" height="18" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="306" y="182" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500" fill="#1E293B">奖金</text></g>
+
+    <g><path d="M 426 120 L 538 82" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(538.0,82.0) rotate(-18.7)"/></g>
+    <g><rect x="454.44" y="77" width="51.120000000000005" height="18" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="480" y="86" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500" fill="#1E293B">工资总额</text></g>
+    <g><path d="M 426 152 L 536 188" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(536.0,188.0) rotate(18.1)"/></g>
+    <g><rect x="437.13" y="177.25" width="69.74" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="472" y="186" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="500" fill="#1E293B">职工工资信息</text></g>
+    <g><path d="M 572 108 L 572 158" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(572.0,158.0) rotate(90.0)"/></g>
+    <g><rect x="587.22" y="125" width="29.560000000000002" height="18" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="602" y="134" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500" fill="#1E293B">税金</text></g>
+    <g><path d="M 608 196 L 674 196" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(674.0,196.0) rotate(0.0)"/></g>
+    <g><rect x="620.83" y="171" width="40.34" height="18" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="641" y="180" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="700" fill="#0F766E">工资表</text></g>
+    
+  </g>
+</svg>

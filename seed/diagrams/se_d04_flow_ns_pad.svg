@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 351" width="840" height="351" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="dd04-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#334E68"/>
+    </marker>
+    <marker id="dd04-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#DC2626"/>
+    </marker>
+    <marker id="dd04-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="dd04-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#334E68" stroke-width="1.6"/>
+    </marker>
+    <marker id="dd04-open-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+    </marker>
+    <marker id="dd04-tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1.5 L 13 7 L 1 12.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.5"/>
+    </marker>
+    <marker id="dd04-dia-open" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+    <marker id="dd04-dia-fill" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#334E68" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="840" height="351" rx="12" fill="#FFFFFF"/>
+  <text x="16" y="24" font-size="14" font-weight="700" fill="#334E68">参考答案图示 · 程序流程图（左）、N-S 盒图（中）与 PAD 图（右）</text>
+  <g transform="translate(0, 36)">
+    <rect x="8" y="4" width="824" height="303" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    
+    <!-- Left: Flowchart -->
+    <text x="142" y="22" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="700" fill="#0F766E">① 程序流程图</text>
+    <rect x="98" y="36" width="72" height="24" rx="12" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="134" y="48" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#1E293B">START</text>
+    <polygon points="134,78 170,96 134,114 98,96" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="134" y="96" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">p</text>
+    <polygon points="76,134 110,152 76,170 42,152" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="76" y="152" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">q</text>
+    <rect x="50" y="198" width="52" height="26" rx="0" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="76" y="211" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">f</text>
+    <rect x="196" y="126" width="52" height="26" rx="0" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="222" y="139" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">g</text>
+    <rect x="196" y="176" width="52" height="26" rx="0" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="222" y="189" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">n</text>
+    <rect x="98" y="260" width="72" height="24" rx="12" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="134" y="272" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#1E293B">STOP</text>
+
+    <g><path d="M 134 60 L 134 77" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(134.0,77.0) rotate(90.0)"/></g>
+    <g><path d="M 98 96 L 76 96 L 76 133" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(76.0,133.0) rotate(90.0)"/></g>
+    <g><rect x="68" y="77.25" width="24" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="80" y="86" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="700" fill="#0F766E">T</text></g>
+    <g><path d="M 170 96 L 222 96 L 222 124" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(222.0,124.0) rotate(90.0)"/></g>
+    <g><rect x="184" y="77.25" width="24" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="196" y="86" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="700" fill="#B91C1C">F</text></g>
+
+    <g><path d="M 76 170 L 76 196" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(76.0,196.0) rotate(90.0)"/></g>
+    <g><rect x="76" y="173.25" width="24" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="88" y="182" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="700" fill="#0F766E">T</text></g>
+    <g><path d="M 50 211 L 26 211 L 26 122 L 74 122" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(74.0,122.0) rotate(0.0)"/></g>
+    <g><path d="M 110 152 L 134 152 L 134 258" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(134.0,258.0) rotate(90.0)"/></g>
+    <g><rect x="112" y="133.25" width="24" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="124" y="142" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="700" fill="#B91C1C">F</text></g>
+
+    <g><path d="M 222 152 L 222 174" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(222.0,174.0) rotate(90.0)"/></g>
+    <g><path d="M 222 202 L 222 246 L 136 246" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(136.0,246.0) rotate(180.0)"/></g>
+
+    <line x1="282" y1="16" x2="282" y2="294" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+    <!-- Middle: N-S Box Diagram -->
+    <text x="426" y="22" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="700" fill="#0F766E">② N-S 盒图（无控制流箭头）</text>
+    <g transform="translate(308, 62)">
+      <rect x="0" y="0" width="236" height="192" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/>
+      <!-- IF p triangle header -->
+      <line x1="0" y1="54" x2="236" y2="54" stroke="#334E68" stroke-width="1.4"/>
+      <line x1="0" y1="0" x2="118" y2="54" stroke="#334E68" stroke-width="1.3"/>
+      <line x1="236" y1="0" x2="118" y2="54" stroke="#334E68" stroke-width="1.3"/>
+      <text x="118" y="20" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#1E293B">p</text>
+      <text x="24" y="40" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="700" fill="#0F766E">T</text>
+      <text x="212" y="40" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="700" fill="#B91C1C">F</text>
+      <!-- Middle vertical split -->
+      <line x1="118" y1="54" x2="118" y2="192" stroke="#334E68" stroke-width="1.4"/>
+      <!-- Left: WHILE q DO f (L-shaped loop box) -->
+      <rect x="0" y="54" width="118" height="138" fill="#FFFBEB" stroke="none" opacity="0.45"/>
+      <text x="59" y="74" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="700" fill="#1E293B">WHILE q</text>
+      <rect x="26" y="92" width="92" height="100" fill="#ECF4FA" stroke="#334E68" stroke-width="1.3"/>
+      <text x="72" y="142" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1E293B">f</text>
+      <!-- Right: g then n -->
+      <line x1="118" y1="123" x2="236" y2="123" stroke="#334E68" stroke-width="1.3"/>
+      <text x="177" y="88" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1E293B">g</text>
+      <text x="177" y="158" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1E293B">n</text>
+    </g>
+
+    <line x1="572" y1="16" x2="572" y2="294" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+    <!-- Right: PAD Diagram -->
+    <text x="704" y="22" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="700" fill="#0F766E">③ PAD 图（二维树状）</text>
+    <g transform="translate(592, 58)">
+      <!-- Main vertical trunk -->
+      <line x1="12" y1="10" x2="12" y2="224" stroke="#334E68" stroke-width="1.8"/>
+      <!-- IF p notched box -->
+      <polygon points="12,56 76,56 62,86 76,116 12,116" fill="#FFFBEB" stroke="#334E68" stroke-width="1.5"/>
+      <text x="38" y="86" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#1E293B">p</text>
+      <!-- T branch to WHILE q -->
+      <line x1="76" y1="56" x2="106" y2="56" stroke="#334E68" stroke-width="1.5"/>
+      <text x="90" y="44" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="700" fill="#0F766E">T</text>
+      <!-- WHILE q double-right-line box -->
+      <rect x="106" y="38" width="66" height="36" fill="#ECF4FA" stroke="#334E68" stroke-width="1.5"/>
+      <line x1="164" y1="38" x2="164" y2="74" stroke="#334E68" stroke-width="1.3"/>
+      <text x="135" y="56" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#1E293B">while q</text>
+      <!-- while body f -->
+      <line x1="172" y1="56" x2="192" y2="56" stroke="#334E68" stroke-width="1.5"/>
+      <line x1="192" y1="26" x2="192" y2="86" stroke="#334E68" stroke-width="1.6"/>
+      <rect x="192" y="40" width="38" height="32" rx="0" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="211" y="56" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">f</text>
+
+      <!-- F branch to g then n -->
+      <line x1="76" y1="116" x2="110" y2="116" stroke="#334E68" stroke-width="1.5"/>
+      <text x="90" y="130" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="700" fill="#B91C1C">F</text>
+      <line x1="110" y1="106" x2="110" y2="214" stroke="#334E68" stroke-width="1.6"/>
+      <rect x="110" y="114" width="58" height="34" rx="0" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="139" y="131" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">g</text>
+      <rect x="110" y="168" width="58" height="34" rx="0" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="139" y="185" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">n</text>
+    </g>
+    
+  </g>
+</svg>

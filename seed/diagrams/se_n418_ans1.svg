@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 496" width="760" height="496" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="dn418a-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#334E68"/>
+    </marker>
+    <marker id="dn418a-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#DC2626"/>
+    </marker>
+    <marker id="dn418a-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="dn418a-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#334E68" stroke-width="1.6"/>
+    </marker>
+    <marker id="dn418a-open-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+    </marker>
+    <marker id="dn418a-tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1.5 L 13 7 L 1 12.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.5"/>
+    </marker>
+    <marker id="dn418a-dia-open" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+    <marker id="dn418a-dia-fill" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#334E68" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="496" rx="12" fill="#FFFFFF"/>
+  <text x="16" y="24" font-size="14" font-weight="700" fill="#334E68">参考答案图示（1） · 关键字匹配伪码程序流程图（标出 GOTO OUTPUT 双入口）</text>
+  <g transform="translate(0, 36)">
+    <rect x="8" y="4" width="744" height="448" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    
+    <rect x="194" y="10" width="92" height="28" rx="14" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="240" y="24" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">开始</text>
+    <polygon points="158,56 334,56 322,84 146,84" fill="#FFFFFF" stroke="#334E68" stroke-width="1.5"/><text x="240" y="70" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">INPUT N, KEYWORD(S)</text>
+    <rect x="170" y="110" width="140" height="32" rx="0" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="240" y="126" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">I = 0 ; MATCH = 0</text>
+    <polygon points="240,152 312,174 240,196 168,174" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="240" y="174" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">I &lt;= T</text>
+    <rect x="192" y="218" width="96" height="26" rx="0" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="240" y="231" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">I = I + 1</text>
+    <polygon points="240,252 328,274 240,296 152,274" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="240" y="274" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#1E293B">WORD = KEYWORD</text>
+    <rect x="156" y="318" width="168" height="36" rx="0" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="240" y="328" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#1E293B">MATCH = MATCH + 1</text><text x="240" y="344" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#1E293B">STORE IN BUFFER</text>
+    <polygon points="240,370 312,392 240,414 168,392" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="240" y="392" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">MATCH = N</text>
+
+    <!-- Right side: IF N=0 ELSE OUTPUT -->
+    <polygon points="572,152 634,174 572,196 510,174" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="572" y="174" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">N = 0</text>
+    <rect x="634" y="246" width="110" height="36" rx="0" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="689" y="256" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#1E293B">PRINT</text><text x="689" y="272" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#1E293B">&quot;NO MATCH&quot;</text>
+    <rect x="456" y="246" width="146" height="40" rx="0" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/><text x="529" y="258" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#B91C1C">OUTPUT: 打印缓冲区</text><text x="529" y="274" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#B91C1C">（存在两个入口！）</text>
+    <rect x="524" y="330" width="96" height="28" rx="14" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="572" y="344" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">结束</text>
+
+    <!-- Arrows -->
+    <g><path d="M 240 38 L 240 55" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(240.0,55.0) rotate(90.0)"/></g>
+    <g><path d="M 240 84 L 240 108" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(240.0,108.0) rotate(90.0)"/></g>
+    <g><path d="M 240 142 L 240 151" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(240.0,151.0) rotate(90.0)"/></g>
+    <g><path d="M 240 196 L 240 216" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(240.0,216.0) rotate(90.0)"/></g>
+    <g><rect x="242" y="195.25" width="24" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="254" y="204" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="700" fill="#0F766E">T</text></g>
+    <g><path d="M 240 244 L 240 251" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(240.0,251.0) rotate(90.0)"/></g>
+    <g><path d="M 240 296 L 240 316" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(240.0,316.0) rotate(90.0)"/></g>
+    <g><rect x="242" y="295.25" width="24" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="254" y="304" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="700" fill="#0F766E">T</text></g>
+    <g><path d="M 240 354 L 240 369" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(240.0,369.0) rotate(90.0)"/></g>
+    <g><path d="M 328 274 L 368 274 L 368 362 L 240 362 L 240 369" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(240.0,369.0) rotate(90.0)"/></g>
+    <g><rect x="342" y="255.25" width="24" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="354" y="264" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="500" fill="#1E293B">F</text></g>
+
+    <!-- Loop back -->
+    <g><path d="M 168 392 L 74 392 L 74 150 L 238 150" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(238.0,150.0) rotate(0.0)"/></g>
+    <g><rect x="78.82" y="371.25" width="74.36" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="116" y="380" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="500" fill="#1E293B">F (继续循环)</text></g>
+
+    <!-- GOTO OUTPUT (red!) -->
+    <g><path d="M 312 392 L 424 392 L 424 266 L 454 266" fill="none" stroke="#DC2626" stroke-width="1.9"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#DC2626" transform="translate(454.0,266.0) rotate(0.0)"/></g>
+    <g><rect x="322.75" y="397.25" width="102.49999999999997" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="374" y="406" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="700" fill="#B91C1C">T (GOTO OUTPUT)</text></g>
+
+    <!-- I<=T False -> N=0 -->
+    <g><path d="M 312 174 L 508 174" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(508.0,174.0) rotate(0.0)"/></g>
+    <g><rect x="368.82" y="153.25" width="74.36" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="406" y="162" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="500" fill="#1E293B">F (退出循环)</text></g>
+    <g><path d="M 634 174 L 689 174 L 689 244" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(689.0,244.0) rotate(90.0)"/></g>
+    <g><rect x="662" y="153.25" width="24" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="674" y="162" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="700" fill="#0F766E">T</text></g>
+    <g><path d="M 572 196 L 572 224 L 529 224 L 529 244" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(529.0,244.0) rotate(90.0)"/></g>
+    <g><rect x="544" y="201.25" width="24" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="556" y="210" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="500" fill="#1E293B">F</text></g>
+    <g><path d="M 529 286 L 529 312 L 572 312 L 572 328" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(572.0,328.0) rotate(90.0)"/></g>
+    <g><path d="M 689 282 L 689 312 L 572 312 L 572 328" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(572.0,328.0) rotate(90.0)"/></g>
+    
+  </g>
+</svg>

@@ -31,6 +31,7 @@ import { api } from '../../api/client';
 import { useApp } from '../../context/AppContext';
 import { useToast } from '../Toast';
 import { Badge, DifficultyBadge, QuestionTypeBadge } from '../Badge';
+import { extractInlineDiagramUrls } from '../MarkdownContent';
 import { QuestionEditorialCard } from './QuestionEditorialCard';
 import { QuestionDirectoryPanel } from './QuestionDirectoryPanel';
 import { QuestionNavigatorRail } from './QuestionNavigatorRail';
@@ -1365,7 +1366,15 @@ export const BankReaderView: React.FC<BankReaderViewProps> = ({
                         </div>
                         <div className="text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
                           {q.defaultScore} 分
-                          {q.explanationImages.length > 0 ? ` · ${q.explanationImages.length} 图` : ''}
+                          {(() => {
+                            const cnt = new Set([
+                              ...extractInlineDiagramUrls(q.stem),
+                              ...extractInlineDiagramUrls(q.answer),
+                              ...extractInlineDiagramUrls(q.explanation),
+                              ...(q.explanationImages || []),
+                            ]).size;
+                            return cnt > 0 ? ` · ${cnt} 图` : '';
+                          })()}
                           {isQuestionWrongMarked(q) ? (
                             <span className="ml-1 font-semibold" style={{ color: 'var(--editorial-gold)' }}>
                               · 错题
@@ -1375,7 +1384,7 @@ export const BankReaderView: React.FC<BankReaderViewProps> = ({
                       </td>
                       <td className="min-w-0">
                         <div className="line-clamp-2 text-[13.5px] font-medium break-words" style={{ color: 'var(--text-primary)' }}>
-                          {q.stem}
+                          {q.stem.replace(/!\[([^\]]*)\]\(\/assets\/diagrams\/[^)]+\)/g, (_, alt) => (alt ? ` [图：${alt}] ` : ' [附图] '))}
                         </div>
                         {q.sourceRef && (
                           <div className="mt-1 truncate text-[11px]" style={{ color: 'var(--text-muted)' }} title={q.sourceRef}>

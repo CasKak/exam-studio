@@ -1,7 +1,7 @@
-import React, { useEffect, useId, useMemo, useState } from 'react';
-import { createPortal } from 'react-dom';
-import { ArrowsOutSimple, Image as ImageIcon, X } from '@phosphor-icons/react';
+import React, { useId, useMemo, useState } from 'react';
+import { ArrowsOutSimple, Image as ImageIcon } from '@phosphor-icons/react';
 import type { MindMapDiagram } from '@shared/types';
+import { InteractiveLightboxModal } from '../ImageLightbox';
 
 function scopeSvgIds(svg: string, scope: string): string {
   const safeScope = scope.replace(/[^a-zA-Z0-9_-]/g, '');
@@ -36,72 +36,25 @@ export const MindMapDiagramBlock: React.FC<MindMapDiagramBlockProps> = ({
     [lightboxDiagram, baseId],
   );
 
-  useEffect(() => {
-    if (!lightboxDiagram) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setLightboxDiagram(null);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [lightboxDiagram]);
-
   if (!diagrams || diagrams.length === 0) return null;
 
-  const lightboxNode =
-    lightboxDiagram && typeof document !== 'undefined'
-      ? createPortal(
-          <div
-            role="dialog"
-            aria-modal="true"
-            onPointerDown={(e) => e.stopPropagation()}
-            onClick={(e) => {
-              e.stopPropagation();
-              setLightboxDiagram(null);
-            }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 sm:p-6 backdrop-blur-[2px]"
-          >
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border bg-white shadow-2xl"
-              style={{ borderColor: '#CBD5E1' }}
-            >
-              <div
-                className="flex items-center justify-between gap-3 border-b px-4 py-3"
-                style={{ backgroundColor: '#F8FAFC', borderColor: '#E2E8F0' }}
-              >
-                <div className="min-w-0">
-                  <div className="truncate text-sm font-bold" style={{ color: '#0F172A' }}>
-                    {lightboxDiagram.title}
-                  </div>
-                  {lightboxDiagram.caption && (
-                    <div className="mt-0.5 text-xs" style={{ color: '#475569' }}>
-                      {lightboxDiagram.caption}
-                    </div>
-                  )}
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setLightboxDiagram(null)}
-                  className="rounded-md border p-1.5 hover:bg-slate-100 cursor-pointer"
-                  style={{ borderColor: '#CBD5E1', color: '#334155' }}
-                  aria-label="关闭大图预览"
-                >
-                  <X size={16} />
-                </button>
-              </div>
-              <div className="flex-1 overflow-auto bg-white p-4 sm:p-6 flex items-center justify-center">
-                <div
-                  className="w-full flex justify-center [&_svg]:w-full [&_svg]:max-w-[880px] [&_svg]:h-auto"
-                  dangerouslySetInnerHTML={{ __html: lightboxSvg }}
-                />
-              </div>
-            </div>
-          </div>,
-          document.body,
-        )
-      : null;
+  const lightboxNode = (
+    <InteractiveLightboxModal
+      open={Boolean(lightboxDiagram)}
+      resetKey={lightboxDiagram?.id ?? null}
+      title={lightboxDiagram?.title}
+      subtitle={lightboxDiagram?.caption}
+      ariaLabel={lightboxDiagram ? `${lightboxDiagram.title} 放大预览` : '思维导图配图灯箱'}
+      onClose={() => setLightboxDiagram(null)}
+    >
+      {lightboxDiagram && (
+        <div
+          className="flex justify-center [&_svg]:max-h-[calc(90vh-120px)] [&_svg]:w-[min(880px,82vw)] [&_svg]:max-w-[calc(94vw-72px)] [&_svg]:h-auto"
+          dangerouslySetInnerHTML={{ __html: lightboxSvg }}
+        />
+      )}
+    </InteractiveLightboxModal>
+  );
 
   return (
     <>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 351" width="820" height="351" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="d025a-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#334E68"/>
+    </marker>
+    <marker id="d025a-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#DC2626"/>
+    </marker>
+    <marker id="d025a-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="d025a-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#334E68" stroke-width="1.6"/>
+    </marker>
+    <marker id="d025a-open-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+    </marker>
+    <marker id="d025a-tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1.5 L 13 7 L 1 12.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.5"/>
+    </marker>
+    <marker id="d025a-dia-open" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+    <marker id="d025a-dia-fill" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#334E68" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="351" rx="12" fill="#FFFFFF"/>
+  <text x="16" y="24" font-size="14" font-weight="700" fill="#334E68">参考答案图示 · 顶层上下文图（上）与补齐后的平衡子图（下）</text>
+  <g transform="translate(0, 36)">
+    <rect x="8" y="4" width="804" height="303" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    
+    <!-- Top: Context Diagram -->
+    <text x="104" y="24" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="700" fill="#0F766E">① 顶层 DFD（四条边界流）</text>
+    <rect x="64" y="44" width="96" height="42" rx="2" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="112" y="65" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">社团</text>
+    <rect x="310" y="40" width="194" height="50" rx="12" fill="#ECFEFF" stroke="#0F766E" stroke-width="1.6"/><text x="407" y="65" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">0 场地预约系统</text>
+    <rect x="644" y="44" width="114" height="42" rx="2" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="701" y="65" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">场地管理员</text>
+
+    <g><path d="M 160 56 L 308 56" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(308.0,56.0) rotate(0.0)"/></g>
+    <g><rect x="207.46" y="34.75" width="53.08" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="234" y="44" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">预约申请</text></g>
+    <g><path d="M 310 74 L 162 74" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(162.0,74.0) rotate(180.0)"/></g>
+    <g><rect x="207.46" y="78.75" width="53.08" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="234" y="88" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">预约结果</text></g>
+    <g><path d="M 504 56 L 642 56" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(642.0,56.0) rotate(0.0)"/></g>
+    <g><rect x="540.825" y="34.75" width="64.35" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="573" y="44" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">待审核申请</text></g>
+    <g><path d="M 644 74 L 506 74" fill="none" stroke="#DC2626" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#DC2626" transform="translate(506.0,74.0) rotate(180.0)"/></g>
+    <g><rect x="546.46" y="78.75" width="53.08" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="573" y="88" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#B91C1C">审核意见</text></g>
+
+    <line x1="28" y1="112" x2="792" y2="112" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6,4"/>
+
+    <!-- Bottom: Balanced Child DFD -->
+    <text x="142" y="132" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="700" fill="#0F766E">② 一级子图（补齐红色边界流「审核意见」）</text>
+    <rect x="38" y="198" width="86" height="44" rx="2" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="81" y="220" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">社团</text>
+    <rect x="206" y="152" width="148" height="46" rx="12" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="280" y="175" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">1.1 登记申请</text>
+    <rect x="206" y="244" width="162" height="46" rx="12" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="287" y="267" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">1.2 记录审核并反馈</text>
+    <g>
+    <rect x="440" y="198" width="134" height="38" fill="#FFFFFF" stroke="none"/>
+    <line x1="440" y1="198" x2="574" y2="198" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="440" y1="236" x2="574" y2="236" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="440" y1="198" x2="440" y2="236" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="474" y1="198" x2="474" y2="236" stroke="#334E68" stroke-width="1.3"/><text x="457" y="217" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="700" fill="#1E293B">D1</text>
+    <text x="524" y="217" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">预约记录</text>
+  </g>
+    <rect x="652" y="198" width="112" height="44" rx="2" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="708" y="220" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">场地管理员</text>
+
+    <g><path d="M 81 198 L 81 175 L 204 175" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(204.0,175.0) rotate(0.0)"/></g>
+    <g><rect x="115.46000000000001" y="150.75" width="53.08" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="142" y="160" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">预约申请</text></g>
+    <g><path d="M 354 175 L 708 175 L 708 196" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(708.0,196.0) rotate(90.0)"/></g>
+    <g><rect x="487.825" y="150.75" width="64.35" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="520" y="160" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">待审核申请</text></g>
+    <g><path d="M 708 242 L 708 267 L 370 267" fill="none" stroke="#DC2626" stroke-width="2"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#DC2626" transform="translate(370.0,267.0) rotate(180.0)"/></g>
+    <g><rect x="451.475" y="272.75" width="177.05" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="540" y="282" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#B91C1C">补：审核意见（恢复父子图平衡）</text></g>
+    <g><path d="M 206 267 L 81 267 L 81 244" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(81.0,244.0) rotate(-90.0)"/></g>
+    <g><rect x="115.46000000000001" y="272.75" width="53.08" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="142" y="282" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">预约结果</text></g>
+    <g><path d="M 354 186 L 404 186 L 404 210 L 438 210" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(438.0,210.0) rotate(0.0)"/></g>
+    <g><path d="M 438 226 L 404 226 L 404 256 L 370 256" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(370.0,256.0) rotate(180.0)"/></g>
+    <text x="506" y="250" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="600" fill="#64748B">D1 为内部存储，顶层省略</text>
+    
+  </g>
+</svg>

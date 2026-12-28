@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 366" width="780" height="366" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="dd11-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#334E68"/>
+    </marker>
+    <marker id="dd11-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#DC2626"/>
+    </marker>
+    <marker id="dd11-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="dd11-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#334E68" stroke-width="1.6"/>
+    </marker>
+    <marker id="dd11-open-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+    </marker>
+    <marker id="dd11-tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1.5 L 13 7 L 1 12.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.5"/>
+    </marker>
+    <marker id="dd11-dia-open" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+    <marker id="dd11-dia-fill" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#334E68" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="780" height="366" rx="12" fill="#FFFFFF"/>
+  <text x="16" y="24" font-size="14" font-weight="700" fill="#334E68">参考答案图示 · 医院病房监护系统 UML 用例图</text>
+  <g transform="translate(0, 36)">
+    <rect x="8" y="4" width="764" height="318" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    
+    <rect x="176" y="22" width="428" height="286" rx="8" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/>
+    <text x="390" y="42" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#334E68">医院病房监护系统</text>
+
+    <!-- Left Actors -->
+    <g>
+    <circle cx="84" cy="74" r="8" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="84" y1="82" x2="84" y2="102" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="71" y1="90" x2="97" y2="90" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="84" y1="102" x2="74" y2="118" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="84" y1="102" x2="94" y2="118" stroke="#334E68" stroke-width="1.6"/>
+    <text x="84" y="132" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">值班护士</text>
+  </g>
+    <g>
+    <circle cx="84" cy="216" r="8" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="84" y1="224" x2="84" y2="244" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="71" y1="232" x2="97" y2="232" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="84" y1="244" x2="74" y2="260" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="84" y1="244" x2="94" y2="260" stroke="#334E68" stroke-width="1.6"/>
+    <text x="84" y="274" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">值班医生</text>
+  </g>
+    <!-- Right Actors -->
+    <g>
+    <circle cx="696" cy="74" r="8" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="696" y1="82" x2="696" y2="102" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="683" y1="90" x2="709" y2="90" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="696" y1="102" x2="686" y2="118" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="696" y1="102" x2="706" y2="118" stroke="#334E68" stroke-width="1.6"/>
+    <text x="696" y="131.5" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#1E293B">病人 /</text><text x="696" y="146.5" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#1E293B">病症监视器</text>
+  </g>
+    <g>
+    <circle cx="696" cy="216" r="8" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="696" y1="224" x2="696" y2="244" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="683" y1="232" x2="709" y2="232" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="696" y1="244" x2="686" y2="260" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="696" y1="244" x2="706" y2="260" stroke="#334E68" stroke-width="1.6"/>
+    <text x="696" y="273.5" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#1E293B">标准病症</text><text x="696" y="288.5" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#1E293B">信号库</text>
+  </g>
+
+    <!-- Use cases -->
+    <ellipse cx="282" cy="92" rx="66" ry="24" fill="#ECF4FA" stroke="#334E68" stroke-width="1.4"/><text x="282" y="92" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">中央监护</text>
+    <ellipse cx="494" cy="92" rx="68" ry="24" fill="#ECF4FA" stroke="#334E68" stroke-width="1.4"/><text x="494" y="92" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">病症信号监护</text>
+    <ellipse cx="282" cy="182" rx="66" ry="24" fill="#ECF4FA" stroke="#334E68" stroke-width="1.4"/><text x="282" y="182" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">打印病情报告</text>
+    <ellipse cx="494" cy="182" rx="68" ry="24" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4"/><text x="494" y="182" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#B91C1C">异常报警处理</text>
+    <ellipse cx="282" cy="266" rx="66" ry="24" fill="#ECF4FA" stroke="#334E68" stroke-width="1.4"/><text x="282" y="266" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">病历管理更新</text>
+    <ellipse cx="494" cy="266" rx="68" ry="24" fill="#ECFEFF" stroke="#0F766E" stroke-width="1.4"/><text x="494" y="266" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">提供安全标准</text>
+
+    <!-- Actor links -->
+    <line x1="102" y1="94" x2="216" y2="92" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="102" y1="106" x2="224" y2="174" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="102" y1="236" x2="222" y2="192" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="102" y1="246" x2="216" y2="266" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="678" y1="94" x2="562" y2="92" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="678" y1="240" x2="562" y2="266" stroke="#334E68" stroke-width="1.5"/>
+
+    <!-- <<include>> / <<extend>> relations -->
+    <g><path d="M 348 92 L 424 92" fill="none" stroke="#334E68" stroke-width="1.5" stroke-dasharray="5,3"/><path d="M -8 -4.5 L 0 0 L -8 4.5" fill="none" stroke="#334E68" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(424.0,92.0) rotate(0.0)"/></g>
+    <g><rect x="349.66" y="67.25" width="72.67999999999998" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="386" y="76" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="500" fill="#0F766E">«include»</text></g>
+
+    <g><path d="M 494 158 L 494 118" fill="none" stroke="#334E68" stroke-width="1.5" stroke-dasharray="5,3"/><path d="M -8 -4.5 L 0 0 L -8 4.5" fill="none" stroke="#334E68" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(494.0,118.0) rotate(-90.0)"/></g>
+    <g><rect x="504.81" y="129.25" width="66.38" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="538" y="138" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="500" fill="#B91C1C">«extend»</text></g>
+
+    <g><path d="M 282 206 L 282 240" fill="none" stroke="#334E68" stroke-width="1.5" stroke-dasharray="5,3"/><path d="M -8 -4.5 L 0 0 L -8 4.5" fill="none" stroke="#334E68" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(282.0,240.0) rotate(90.0)"/></g>
+    <g><rect x="205.66000000000003" y="215.25" width="72.67999999999998" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="242" y="224" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="500" fill="#0F766E">«include»</text></g>
+
+    <g><path d="M 494 206 L 494 240" fill="none" stroke="#334E68" stroke-width="1.5" stroke-dasharray="5,3"/><path d="M -8 -4.5 L 0 0 L -8 4.5" fill="none" stroke="#334E68" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(494.0,240.0) rotate(90.0)"/></g>
+    <g><rect x="501.66" y="215.25" width="72.67999999999998" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="538" y="224" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="500" fill="#0F766E">«include»</text></g>
+
+    <g><path d="M 426 182 L 350 182" fill="none" stroke="#334E68" stroke-width="1.5" stroke-dasharray="5,3"/><path d="M -8 -4.5 L 0 0 L -8 4.5" fill="none" stroke="#334E68" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(350.0,182.0) rotate(180.0)"/></g>
+    <g><rect x="351.66" y="159.25" width="72.67999999999998" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="388" y="168" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="500" fill="#0F766E">«include»</text></g>
+    
+  </g>
+</svg>

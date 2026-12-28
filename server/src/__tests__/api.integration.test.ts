@@ -22,18 +22,27 @@ describe('ExamStudio End-to-End API Integration', () => {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
 
-  it('auto-seeds 808 Software Engineering questions across 6 banks + 10 diagrams on first boot', async () => {
+  it('auto-seeds 858 Software Engineering questions across 7 banks + 66 diagrams on first boot', async () => {
     const coursesRes = await request(bundle.app).get('/api/courses').expect(200);
     expect(coursesRes.body.courses.length).toBe(1);
     const se = coursesRes.body.courses[0];
     expect(se.name).toBe('软件工程');
-    expect(se.questionCount).toBe(808);
-    expect(se.bankCount).toBe(6);
+    expect(se.questionCount).toBe(858);
+    expect(se.bankCount).toBe(7);
 
-    // Weighted mock exam blueprints exposed and runnable end-to-end
+    // Weighted mock exam blueprints (Sets 1-6 + dynamic) exposed and runnable end-to-end
     const bpRes = await request(bundle.app).get('/api/sessions/blueprints').expect(200);
-    expect(bpRes.body.blueprints.some((b: { id: string }) => b.id === 'se_weighted_set1')).toBe(true);
-    expect(bpRes.body.blueprints.some((b: { id: string }) => b.id === 'se_weighted_dynamic')).toBe(true);
+    for (const id of [
+      'se_weighted_set1',
+      'se_weighted_set2',
+      'se_weighted_set3',
+      'se_weighted_set4',
+      'se_weighted_set5',
+      'se_weighted_set6',
+      'se_weighted_dynamic',
+    ]) {
+      expect(bpRes.body.blueprints.some((b: { id: string }) => b.id === id)).toBe(true);
+    }
 
     const previewRes = await request(bundle.app)
       .post('/api/sessions/preview')
@@ -83,10 +92,27 @@ describe('ExamStudio End-to-End API Integration', () => {
     const chaptersRes = await request(bundle.app).get(`/api/courses/${se.id}/chapters`).expect(200);
     expect(chaptersRes.body.chapters.length).toBeGreaterThanOrEqual(14);
 
-    // Reference diagram served from isolated dataDir
+    // Reference PNG & vector SVG diagrams served from isolated dataDir
     const imgRes = await request(bundle.app).get('/assets/diagrams/se_a14_1.png').expect(200);
     expect(imgRes.headers['content-type']).toContain('image/png');
     expect(imgRes.body.length).toBeGreaterThan(5000);
+
+    const svgRes = await request(bundle.app).get('/assets/diagrams/se_024_stem.svg').expect(200);
+    expect(svgRes.headers['content-type']).toContain('image/svg+xml');
+    expect(Buffer.from(svgRes.body).toString('utf8')).toContain('<svg');
+
+    // All 296 memory/mastery questions (short_answer + term_definition + fill_blank + multiple_choice + comprehensive) carry 【记忆口诀】
+    const hookCheck = bundle.ctx.db
+      .prepare(
+        `SELECT COUNT(*) AS total,
+                SUM(CASE WHEN explanation LIKE '%【记忆口诀】%' THEN 1 ELSE 0 END) AS with_hook
+         FROM questions
+         WHERE deleted_at IS NULL
+           AND type IN ('short_answer', 'term_definition', 'fill_blank', 'multiple_choice', 'comprehensive')`,
+      )
+      .get() as { total: number; with_hook: number };
+    expect(hookCheck.total).toBe(296);
+    expect(hookCheck.with_hook).toBe(296);
   });
 
   it('supports full lifecycle: create course -> import -> exam -> auto-grade -> wrong-book mastery -> backup', async () => {
@@ -223,6 +249,6 @@ D. 网络接口层
     const backupRes = await request(bundle.app).get('/api/settings/backup').expect(200);
     const backup = JSON.parse(backupRes.text);
     expect(backup.courses.length).toBe(2);
-    expect(backup.questions.length).toBe(811);
+    expect(backup.questions.length).toBe(861);
   });
 });

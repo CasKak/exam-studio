@@ -25,15 +25,22 @@ describe('Question Bank Reader API (Facets, Natural Sorting & Filters)', () => {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
 
-  it('returns accurate bank-scoped facets matching Class Quiz (150), Final Bank (117), Integrated Bank (421), 2403 Bank (40), Term Defs (50), and Memo Short (30)', async () => {
+  it('returns accurate bank-scoped facets across all 7 built-in banks (total 858 questions, 48 with diagrams)', async () => {
     const allRes = await request(bundle.app)
       .get('/api/questions/facets')
       .query({ courseId: seCourseId })
       .expect(200);
-    expect(allRes.body.facets.total).toBe(808);
-    expect(allRes.body.facets.withImagesCount).toBe(7);
+    expect(allRes.body.facets.total).toBe(858);
+    expect(allRes.body.facets.withImagesCount).toBe(48);
     expect(allRes.body.facets.wrongCount).toBe(0);
     expect(allRes.body.facets.byType.multiple_choice).toBe(23);
+
+    const suppRes = await request(bundle.app)
+      .get('/api/questions/facets')
+      .query({ courseId: seCourseId, bankId: 'bank-se-supplement_02_bank' })
+      .expect(200);
+    expect(suppRes.body.facets.total).toBe(50);
+    expect(suppRes.body.facets.withImagesCount).toBe(19);
 
     const bank2403Res = await request(bundle.app)
       .get('/api/questions/facets')
@@ -67,7 +74,7 @@ describe('Question Bank Reader API (Facets, Natural Sorting & Filters)', () => {
       .query({ courseId: seCourseId, bankId: 'bank-se-final_bank' })
       .expect(200);
     expect(finalRes.body.facets.total).toBe(117);
-    expect(finalRes.body.facets.withImagesCount).toBe(7);
+    expect(finalRes.body.facets.withImagesCount).toBe(22);
     expect(finalRes.body.facets.chapters[0].chapter).toContain('第 1 章');
     expect(finalRes.body.facets.chapters[finalRes.body.facets.chapters.length - 1].chapter).toContain('往年');
   });
@@ -153,9 +160,9 @@ describe('Question Bank Reader API (Facets, Natural Sorting & Filters)', () => {
 
     const imgRes = await request(bundle.app)
       .get('/api/questions')
-      .query({ courseId: seCourseId, hasImages: 'true', sortBy: 'external_no', pageSize: 50 })
+      .query({ courseId: seCourseId, hasImages: 'true', sortBy: 'external_no', pageSize: 100 })
       .expect(200);
-    expect(imgRes.body.total).toBe(7);
+    expect(imgRes.body.total).toBe(48);
 
     const tagRes = await request(bundle.app)
       .get('/api/questions')

@@ -23,7 +23,7 @@ import { api } from '../api/client';
 import { useApp } from '../context/AppContext';
 import { useToast } from '../components/Toast';
 import { Badge } from '../components/Badge';
-import { MarkdownContent } from '../components/MarkdownContent';
+import { MarkdownContent, filterExtraExplanationImages } from '../components/MarkdownContent';
 import { ReferenceImageGallery } from '../components/ImageLightbox';
 import {
   formatEditorialAnswer,
@@ -456,7 +456,9 @@ export const WrongBookPage: React.FC = () => {
                             <div className="mt-1 text-sm leading-7" style={{ color: 'var(--text-secondary)' }}>
                               <MarkdownContent text={q.explanation || '暂无解析。'} />
                             </div>
-                            <ReferenceImageGallery images={q.explanationImages} />
+                            <ReferenceImageGallery
+                              images={filterExtraExplanationImages(q.explanationImages, q.stem, ansText, q.explanation)}
+                            />
                           </div>
                         </div>
                       )}

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 366" width="740" height="366" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="dd05s-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#334E68"/>
+    </marker>
+    <marker id="dd05s-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#DC2626"/>
+    </marker>
+    <marker id="dd05s-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="dd05s-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#334E68" stroke-width="1.6"/>
+    </marker>
+    <marker id="dd05s-open-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+    </marker>
+    <marker id="dd05s-tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1.5 L 13 7 L 1 12.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.5"/>
+    </marker>
+    <marker id="dd05s-dia-open" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+    <marker id="dd05s-dia-fill" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#334E68" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="740" height="366" rx="12" fill="#FFFFFF"/>
+  <text x="16" y="24" font-size="14" font-weight="700" fill="#334E68">题干附图 · 白盒逻辑覆盖程序流程图（含结点编号 1～7 与路径段标号 s, a, b, c, d, e）</text>
+  <g transform="translate(0, 36)">
+    <rect x="8" y="4" width="724" height="318" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    
+    <rect x="233" y="12" width="94" height="28" rx="14" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="280" y="26" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">入口 (1)</text>
+    <polygon points="280,76 384,104 280,132 176,104" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="280" y="97" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">A &gt; 1 AND B = 0</text><text x="280" y="111" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">(结点 2 / a)</text>
+    <rect x="476" y="86" width="112" height="36" rx="0" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="532" y="96" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">X = X / A</text><text x="532" y="112" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">(结点 4)</text>
+
+    <polygon points="280,180 384,208 280,236 176,208" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="280" y="201" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">A = 2 OR X &gt; 1</text><text x="280" y="215" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">(结点 5 / b)</text>
+    <rect x="476" y="190" width="112" height="36" rx="0" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="532" y="200" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">X = X + 1</text><text x="532" y="216" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">(结点 6)</text>
+
+    <rect x="233" y="282" width="94" height="28" rx="14" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="280" y="296" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">返回 (7)</text>
+
+    <!-- Arrows & path edge labels -->
+    <g><path d="M 280 40 L 280 75" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(280.0,75.0) rotate(90.0)"/></g>
+    <g><rect x="284" y="46.5" width="24" height="19" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="296" y="56" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="700" fill="#0F766E">s</text></g>
+
+    <!-- 2 -> 4 (T, c) -> 5 -->
+    <g><path d="M 384 104 L 474 104" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(474.0,104.0) rotate(0.0)"/></g>
+    <g><rect x="406.75" y="80.75" width="42.49999999999999" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="428" y="90" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#0F766E">T (c)</text></g>
+    <g><path d="M 532 122 L 532 154 L 281 154" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(281.0,154.0) rotate(180.0)"/></g>
+
+    <!-- 2 -> 5 (F, b) -->
+    <g><path d="M 280 132 L 280 179" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(280.0,179.0) rotate(90.0)"/></g>
+    <g><rect x="248" y="142.75" width="24" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="260" y="152" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#B91C1C">F</text></g>
+
+    <!-- 5 -> 6 (T, e) -> 7 -->
+    <g><path d="M 384 208 L 474 208" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(474.0,208.0) rotate(0.0)"/></g>
+    <g><rect x="406.75" y="184.75" width="42.49999999999999" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="428" y="194" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#0F766E">T (e)</text></g>
+    <g><path d="M 532 226 L 532 260 L 281 260" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(281.0,260.0) rotate(180.0)"/></g>
+
+    <!-- 5 -> 7 (F, d) -->
+    <g><path d="M 280 236 L 280 281" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(280.0,281.0) rotate(90.0)"/></g>
+    <g><rect x="236.75" y="246.75" width="42.49999999999999" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="258" y="256" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#B91C1C">F (d)</text></g>
+
+    <!-- Side path legend -->
+    <rect x="26" y="78" width="134" height="152" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+    <text x="38" y="102" text-anchor="start" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#334E68">4 条可执行路径：</text>
+    <text x="38" y="125" text-anchor="start" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#64748B">• sacbed (T, T)</text><text x="38" y="147" text-anchor="start" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#64748B">• sacbd  (T, F)</text><text x="38" y="169" text-anchor="start" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#64748B">• sabed  (F, T)</text><text x="38" y="191" text-anchor="start" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#64748B">• sabd   (F, F)</text>
+    
+  </g>
+</svg>

@@ -518,16 +518,27 @@ function syncBuiltinSeedUpdates(db: DatabaseSync, seedDir: string): void {
     const existingBankIdSet = new Set(existingBankRowsInTx.map((r) => r.id));
     const existingBankByName = new Map(existingBankRowsInTx.map((r) => [r.name, r.id]));
 
-    // Collect both content_hash and (bank_id + external_no) across active & soft-deleted rows to avoid duplicates
+    // Collect existing rows (active & soft-deleted) to both update built-in questions in-place
+    // (preserving id, wrong_book, exam_items) and insert brand-new questions without duplicates.
     const existingRows = db
-      .prepare('SELECT bank_id, external_no, content_hash FROM questions WHERE course_id = ?')
-      .all(courseId) as Array<{ bank_id: string; external_no: string; content_hash: string }>;
+      .prepare('SELECT id, bank_id, external_no, content_hash, deleted_at FROM questions WHERE course_id = ?')
+      .all(courseId) as Array<{
+      id: string;
+      bank_id: string;
+      external_no: string;
+      content_hash: string;
+      deleted_at: string | null;
+    }>;
     const existingHashes = new Set(existingRows.map((r) => r.content_hash));
-    const existingBankNos = new Set(existingRows.map((r) => `${r.bank_id}::${r.external_no}`));
+    const existingByBankNo = new Map(existingRows.map((r) => [`${r.bank_id}::${r.external_no}`, r]));
 
     const insertBank = db.prepare(`
       INSERT OR IGNORE INTO question_banks (id, course_id, name, description, source_type, created_at)
       VALUES (?, ?, ?, ?, ?, ?)
+    `);
+    const updateBank = db.prepare(`
+      UPDATE question_banks SET name = ?, description = ?
+      WHERE id = ? AND course_id = ?
     `);
     const bankMetaMap = new Map(payload.banks.map((b) => [b.key, b]));
     const bankIdMap = new Map<string, string>();
@@ -535,9 +546,12 @@ function syncBuiltinSeedUpdates(db: DatabaseSync, seedDir: string): void {
       const canonicalId = `bank-se-${bank.key}`;
       if (existingBankIdSet.has(canonicalId)) {
         bankIdMap.set(bank.key, canonicalId);
+        updateBank.run(bank.name, bank.description, canonicalId, courseId);
       } else if (existingBankByName.has(bank.name)) {
         // Legacy bank already exists under an earlier ID (e.g. bank-se-quiz_1215)
-        bankIdMap.set(bank.key, existingBankByName.get(bank.name)!);
+        const legacyId = existingBankByName.get(bank.name)!;
+        bankIdMap.set(bank.key, legacyId);
+        updateBank.run(bank.name, bank.description, legacyId, courseId);
       } else {
         bankIdMap.set(bank.key, canonicalId);
       }
@@ -552,10 +566,45 @@ function syncBuiltinSeedUpdates(db: DatabaseSync, seedDir: string): void {
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `);
 
+    const updateQuestion = db.prepare(`
+      UPDATE questions
+      SET chapter = ?, type = ?, sub_type = ?, difficulty = ?, default_score = ?,
+          stem = ?, options_json = ?, answer_json = ?, accepted_aliases_json = ?,
+          scoring_points_json = ?, explanation = ?, explanation_images_json = ?,
+          source_ref = ?, tags_json = ?, content_hash = ?, updated_at = ?
+      WHERE id = ? AND deleted_at IS NULL
+    `);
+
     for (const q of payload.questions) {
       const bankId = bankIdMap.get(q.bankKey) || Array.from(bankIdMap.values())[0];
       const bankNoKey = `${bankId}::${q.externalNo}`;
-      if (existingHashes.has(q.contentHash) || existingBankNos.has(bankNoKey)) {
+      const existingMatch = existingByBankNo.get(bankNoKey);
+      if (existingMatch) {
+        if (existingMatch.deleted_at === null) {
+          updateQuestion.run(
+            q.chapter,
+            q.type,
+            q.subType ?? null,
+            q.difficulty,
+            q.defaultScore,
+            q.stem,
+            JSON.stringify(q.options ?? []),
+            JSON.stringify(q.answer),
+            JSON.stringify(q.acceptedAliases ?? []),
+            JSON.stringify(q.scoringPoints ?? []),
+            q.explanation ?? '',
+            JSON.stringify(q.explanationImages ?? []),
+            q.sourceRef ?? '',
+            JSON.stringify(q.tags ?? []),
+            q.contentHash,
+            now,
+            existingMatch.id,
+          );
+          existingHashes.add(q.contentHash);
+        }
+        continue;
+      }
+      if (existingHashes.has(q.contentHash)) {
         continue;
       }
       if (!existingBankIdSet.has(bankId)) {
@@ -590,7 +639,13 @@ function syncBuiltinSeedUpdates(db: DatabaseSync, seedDir: string): void {
         now,
       );
       existingHashes.add(q.contentHash);
-      existingBankNos.add(bankNoKey);
+      existingByBankNo.set(bankNoKey, {
+        id: qId,
+        bank_id: bankId,
+        external_no: q.externalNo,
+        content_hash: q.contentHash,
+        deleted_at: null,
+      });
     }
 
     db.prepare(`
@@ -600,16 +655,24 @@ function syncBuiltinSeedUpdates(db: DatabaseSync, seedDir: string): void {
   });
 }
 
+const DIAGRAM_EXT_RE = /\.(?:png|svg|jpg|jpeg|webp)$/i;
+
 function copySeedDiagrams(seedDir: string, targetDiagramsDir: string): void {
   const srcDir = path.join(seedDir, 'diagrams');
   if (!fs.existsSync(srcDir)) return;
   fs.mkdirSync(targetDiagramsDir, { recursive: true });
   for (const entry of fs.readdirSync(srcDir)) {
-    if (!entry.endsWith('.png')) continue;
+    if (!DIAGRAM_EXT_RE.test(entry)) continue;
     const srcPath = path.join(srcDir, entry);
     const dstPath = path.join(targetDiagramsDir, entry);
     if (!fs.existsSync(dstPath)) {
       fs.copyFileSync(srcPath, dstPath);
+    } else {
+      const srcStat = fs.statSync(srcPath);
+      const dstStat = fs.statSync(dstPath);
+      if (srcStat.size !== dstStat.size || srcStat.mtimeMs > dstStat.mtimeMs + 1000) {
+        fs.copyFileSync(srcPath, dstPath);
+      }
     }
   }
 }

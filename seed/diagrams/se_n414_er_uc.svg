@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 351" width="820" height="351" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="dn414a-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#334E68"/>
+    </marker>
+    <marker id="dn414a-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#DC2626"/>
+    </marker>
+    <marker id="dn414a-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="dn414a-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#334E68" stroke-width="1.6"/>
+    </marker>
+    <marker id="dn414a-open-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+    </marker>
+    <marker id="dn414a-tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1.5 L 13 7 L 1 12.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.5"/>
+    </marker>
+    <marker id="dn414a-dia-open" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+    <marker id="dn414a-dia-fill" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#334E68" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="351" rx="12" fill="#FFFFFF"/>
+  <text x="16" y="24" font-size="14" font-weight="700" fill="#334E68">参考答案图示（1） · 超市销售管理系统 E-R 图（左）与 UML 用例图（右）</text>
+  <g transform="translate(0, 36)">
+    <rect x="8" y="4" width="804" height="303" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    
+    <text x="210" y="24" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#0F766E">一、实体-联系图（E-R 图）</text>
+    <line x1="420" y1="18" x2="420" y2="294" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <text x="620" y="24" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#0F766E">二、UML 用例图</text>
+
+    <!-- ER Diagram (Left) -->
+    <rect x="30" y="56" width="94" height="34" rx="2" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="77" y="73" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">销售经理</text>
+    <rect x="30" y="146" width="94" height="34" rx="2" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="77" y="163" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">售货员</text>
+    <rect x="30" y="236" width="102" height="34" rx="2" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="81" y="253" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">财务管理部门</text>
+
+    <polygon points="182,55 212,73 182,91 152,73" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="182" y="73" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">查询</text>
+    <polygon points="182,145 212,163 182,181 152,163" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="182" y="163" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">登记</text>
+    <polygon points="182,235 212,253 182,271 152,253" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="182" y="253" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">查询</text>
+
+    <rect x="262" y="142" width="92" height="42" rx="2" fill="#ECFEFF" stroke="#0F766E" stroke-width="1.6"/><text x="308" y="163" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">销售记录</text>
+    <polygon points="308,206 338,224 308,242 278,224" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="308" y="224" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">包含</text>
+    <rect x="262" y="262" width="92" height="32" rx="2" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="308" y="278" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">商品</text>
+
+    <line x1="124" y1="73" x2="152" y2="73" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="212" y1="73" x2="308" y2="73" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="308" y1="73" x2="308" y2="142" stroke="#334E68" stroke-width="1.5"/>
+    <g><rect x="218.25" y="54.25" width="39.5" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="238" y="63" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="500" fill="#1E293B">1 : N</text></g>
+
+    <line x1="124" y1="163" x2="152" y2="163" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="212" y1="163" x2="262" y2="163" stroke="#334E68" stroke-width="1.5"/>
+    <g><rect x="222.55" y="141.25" width="26.900000000000002" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="236" y="150" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="500" fill="#1E293B">1:N</text></g>
+
+    <line x1="132" y1="253" x2="152" y2="253" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="212" y1="253" x2="240" y2="253" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="240" y1="253" x2="240" y2="174" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="240" y1="174" x2="262" y2="174" stroke="#334E68" stroke-width="1.5"/>
+    <g><rect x="212.55" y="195.25" width="26.900000000000002" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="226" y="204" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="500" fill="#1E293B">1:N</text></g>
+
+    <line x1="308" y1="184" x2="308" y2="206" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="308" y1="242" x2="308" y2="262" stroke="#334E68" stroke-width="1.5"/>
+    <g><rect x="320.55" y="191.25" width="26.900000000000002" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="334" y="200" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="500" fill="#1E293B">M:N</text></g>
+
+    <!-- Use Case Diagram (Right) -->
+    <rect x="540" y="44" width="250" height="246" rx="6" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/>
+    <text x="665" y="62" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="700" fill="#334E68">超市销售管理系统</text>
+
+    <g>
+    <circle cx="472" cy="70" r="8" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="472" y1="78" x2="472" y2="98" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="459" y1="86" x2="485" y2="86" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="472" y1="98" x2="462" y2="114" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="472" y1="98" x2="482" y2="114" stroke="#334E68" stroke-width="1.6"/>
+    <text x="472" y="128" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">销售经理</text>
+  </g>
+    <g>
+    <circle cx="472" cy="150" r="8" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="472" y1="158" x2="472" y2="178" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="459" y1="166" x2="485" y2="166" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="472" y1="178" x2="462" y2="194" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="472" y1="178" x2="482" y2="194" stroke="#334E68" stroke-width="1.6"/>
+    <text x="472" y="208" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">售货员</text>
+  </g>
+    <g>
+    <circle cx="472" cy="230" r="8" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="472" y1="238" x2="472" y2="258" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="459" y1="246" x2="485" y2="246" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="472" y1="258" x2="462" y2="274" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="472" y1="258" x2="482" y2="274" stroke="#334E68" stroke-width="1.6"/>
+    <text x="472" y="288" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#1E293B">财务管理部门</text>
+  </g>
+
+    <ellipse cx="665" cy="102" rx="88" ry="24" fill="#ECF4FA" stroke="#334E68" stroke-width="1.4"/><text x="665" y="102" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">查询本店销售情况</text>
+    <ellipse cx="665" cy="176" rx="88" ry="24" fill="#ECF4FA" stroke="#334E68" stroke-width="1.4"/><text x="665" y="176" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">登记销售商品与价格</text>
+    <ellipse cx="665" cy="250" rx="88" ry="24" fill="#ECF4FA" stroke="#334E68" stroke-width="1.4"/><text x="665" y="250" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">查询年度业务报表</text>
+
+    <line x1="490" y1="96" x2="577" y2="102" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="490" y1="174" x2="577" y2="176" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="490" y1="252" x2="577" y2="250" stroke="#334E68" stroke-width="1.5"/>
+    
+  </g>
+</svg>

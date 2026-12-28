@@ -628,7 +628,9 @@ export function listQuestions(
     where.push(`(w.status = 'active' OR q.tags_json LIKE '%"历史错题"%')`);
   }
   if (filter.hasImages) {
-    where.push(`(q.explanation_images_json IS NOT NULL AND TRIM(q.explanation_images_json) NOT IN ('', '[]'))`);
+    where.push(
+      `((q.explanation_images_json IS NOT NULL AND TRIM(q.explanation_images_json) NOT IN ('', '[]')) OR q.stem LIKE '%/assets/diagrams/%' OR q.answer_json LIKE '%/assets/diagrams/%' OR q.explanation LIKE '%/assets/diagrams/%')`,
+    );
   }
   if (filter.search && filter.search.trim()) {
     const like = `%${filter.search.trim()}%`;
@@ -714,7 +716,8 @@ export function getQuestionFacets(
 
   const rows = db
     .prepare(`
-      SELECT q.type, q.sub_type, q.difficulty, q.chapter, q.tags_json, q.explanation_images_json, w.status AS wrong_book_status
+      SELECT q.type, q.sub_type, q.difficulty, q.chapter, q.tags_json, q.explanation_images_json,
+             q.stem, q.answer_json, q.explanation, w.status AS wrong_book_status
       FROM questions q
       LEFT JOIN wrong_book w ON w.question_id = q.id AND w.course_id = q.course_id
       WHERE ${where.join(' AND ')}
@@ -726,6 +729,9 @@ export function getQuestionFacets(
     chapter: string;
     tags_json: string;
     explanation_images_json: string;
+    stem: string;
+    answer_json: string;
+    explanation: string;
     wrong_book_status: WrongBookStatus | null;
   }>;
 
@@ -745,7 +751,11 @@ export function getQuestionFacets(
 
     const tags = safeJsonParse<string[]>(r.tags_json, []);
     const imgs = safeJsonParse<string[]>(r.explanation_images_json, []);
-    if (imgs.length > 0) withImagesCount++;
+    const hasInlineImg =
+      r.stem.includes('/assets/diagrams/') ||
+      r.answer_json.includes('/assets/diagrams/') ||
+      r.explanation.includes('/assets/diagrams/');
+    if (imgs.length > 0 || hasInlineImg) withImagesCount++;
     if (r.wrong_book_status === 'active' || tags.includes('历史错题')) {
       wrongCount++;
     }

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 261" width="760" height="261" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="d052s-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#334E68"/>
+    </marker>
+    <marker id="d052s-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#DC2626"/>
+    </marker>
+    <marker id="d052s-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="d052s-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#334E68" stroke-width="1.6"/>
+    </marker>
+    <marker id="d052s-open-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+    </marker>
+    <marker id="d052s-tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1.5 L 13 7 L 1 12.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.5"/>
+    </marker>
+    <marker id="d052s-dia-open" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+    <marker id="d052s-dia-fill" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#334E68" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="261" rx="12" fill="#FFFFFF"/>
+  <text x="16" y="24" font-size="14" font-weight="700" fill="#334E68">题干附图 · 程序控制流图（结点 1～8，入口 1、出口 8，判定结点 2 与 5）</text>
+  <g transform="translate(0, 36)">
+    <rect x="8" y="4" width="744" height="213" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    
+    <circle cx="72" cy="92" r="20" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/><text x="72" y="92" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">1</text>
+    <circle cx="172" cy="92" r="20" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="172" y="92" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">2</text>
+    <circle cx="278" cy="44" r="20" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="278" y="44" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">3</text>
+    <circle cx="278" cy="140" r="20" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="278" y="140" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">4</text>
+    <circle cx="388" cy="92" r="20" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="388" y="92" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">5</text>
+    <circle cx="476" cy="174" r="20" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="476" y="174" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">6</text>
+    <circle cx="584" cy="174" r="20" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="584" y="174" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">7</text>
+    <circle cx="668" cy="92" r="20" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/><text x="668" y="92" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">8</text>
+
+    <g><path d="M 92 92 L 152 92" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(152.0,92.0) rotate(0.0)"/></g>
+    <g><path d="M 190 82 L 260 52" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(260.0,52.0) rotate(-23.2)"/></g>
+    <g><path d="M 190 102 L 260 132" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(260.0,132.0) rotate(23.2)"/></g>
+    <g><path d="M 296 52 L 370 82" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(370.0,82.0) rotate(22.1)"/></g>
+    <g><path d="M 296 132 L 370 102" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(370.0,102.0) rotate(-22.1)"/></g>
+    <g><path d="M 402 106 L 460 160" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(460.0,160.0) rotate(43.0)"/></g>
+    <g><path d="M 496 174 L 564 174" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(564.0,174.0) rotate(0.0)"/></g>
+    <g><path d="M 570 158 Q 496 112 406 98" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(406.0,98.0) rotate(-171.2)"/></g>
+    <g><path d="M 408 92 L 648 92" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(648.0,92.0) rotate(0.0)"/></g>
+
+    <text x="72" y="126" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#047857">入口</text>
+    <text x="668" y="126" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#B91C1C">出口</text>
+    <text x="172" y="128" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#B45309">判定</text>
+    <text x="388" y="56" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#B45309">判定</text>
+    <text x="380" y="208" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#64748B">边集合：1→2, 2→3, 2→4, 3→5, 4→5, 5→6, 6→7, 7→5, 5→8（共 9 条边，8 个结点）</text>
+    
+  </g>
+</svg>

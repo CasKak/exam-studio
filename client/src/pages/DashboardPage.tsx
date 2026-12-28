@@ -330,7 +330,7 @@ export const DashboardPage: React.FC = () => {
             <div>
               <h2 className="m-0 text-base font-bold">考纲 16 章分值精准模拟卷（100 分）</h2>
               <p className="m-0 text-xs" style={{ color: 'var(--text-muted)' }}>
-                严格按第 13 章 25 分 · 第 6 章 15 分 · 第 5 章 11 分 · 第 7 章 9 分 · 第 3 章 8 分等权重编排（跳过第 11 章），三套精编卷主观题零重复
+                严格按第 13 章 25 分 · 第 6 章 15 分 · 第 5 章 11 分 · 第 7 章 9 分 · 第 3 章 8 分等权重编排（跳过第 11 章），六套精编卷主观题零重复（含新库卷四～六图示大题卷）
               </p>
             </div>
             <div className="flex items-center gap-3">
@@ -373,10 +373,28 @@ export const DashboardPage: React.FC = () => {
                 desc: '需求规格化 · 耗水日报顺序图 · OO 启发规则 · 桩/驱动集成 · COCOMO',
               },
               {
+                id: 'se_weighted_set4',
+                tag: '新库卷四',
+                title: 'DFD/变换分析与看图白盒覆盖卷',
+                desc: 'ICU 患者监护 DFD+结构图 · 病房用例图 · 流程/N-S/PAD · 看图五种逻辑覆盖',
+              },
+              {
+                id: 'se_weighted_set5',
+                tag: '新库卷五',
+                title: 'UML 全栈建模与伪码结构化卷',
+                desc: '银行储蓄用例 · 报刊类图 · 选课顺序图 · 作用域图 · 死分支诊断与 OO 集成',
+              },
+              {
+                id: 'se_weighted_set6',
+                tag: '新库卷六',
+                title: '新库大题冲刺与高频必背综合卷',
+                desc: '教材征订/实验室预约 DFD+E-R · 交替求和 N-S · 内聚/4+1/健壮七点/FP',
+              },
+              {
                 id: 'se_weighted_dynamic',
                 tag: '动态随机卷',
                 title: '16 章考纲分值随机换题卷',
-                desc: '每次重抽新题，严格锁死每章目标分值（含 2403 原版选项库）',
+                desc: '每次重抽新题，严格锁死每章目标分值（覆盖全部 858 题新题库）',
               },
             ].map((paper) => (
               <button
@@ -384,7 +402,9 @@ export const DashboardPage: React.FC = () => {
                 type="button"
                 disabled={busy}
                 onClick={() => handleQuickMockExam(paper.id)}
-                className="surface-card group flex flex-col justify-between gap-2.5 p-4 text-left transition-all hover:border-[var(--accent)] hover:shadow-sm"
+                className={`surface-card group flex flex-col justify-between gap-2.5 p-4 text-left transition-all hover:border-[var(--accent)] hover:shadow-sm ${
+                  paper.id === 'se_weighted_dynamic' ? 'sm:col-span-2' : ''
+                }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">

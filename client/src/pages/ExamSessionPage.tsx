@@ -26,7 +26,7 @@ import { api } from '../api/client';
 import { useApp } from '../context/AppContext';
 import { useToast } from '../components/Toast';
 import { Badge, DifficultyBadge, QuestionTypeBadge } from '../components/Badge';
-import { MarkdownContent } from '../components/MarkdownContent';
+import { MarkdownContent, filterExtraExplanationImages } from '../components/MarkdownContent';
 import { ReferenceImageGallery } from '../components/ImageLightbox';
 import { Modal } from '../components/Modal';
 
@@ -1539,7 +1539,9 @@ const GradedFeedbackPanel: React.FC<{
           text={q.explanation || '暂无补充解析。'}
           className="text-sm text-[var(--text-secondary)]"
         />
-        <ReferenceImageGallery images={q.explanationImages} />
+        <ReferenceImageGallery
+          images={filterExtraExplanationImages(q.explanationImages, q.stem, refText, q.explanation)}
+        />
         {q.sourceRef && (
           <div className="pt-1.5 text-[11px]" style={{ color: 'var(--text-muted)' }}>
             题目出处：{q.sourceRef}

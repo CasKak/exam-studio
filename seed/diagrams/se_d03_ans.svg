@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 331" width="740" height="331" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="dd03-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#334E68"/>
+    </marker>
+    <marker id="dd03-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#DC2626"/>
+    </marker>
+    <marker id="dd03-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="dd03-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#334E68" stroke-width="1.6"/>
+    </marker>
+    <marker id="dd03-open-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+    </marker>
+    <marker id="dd03-tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1.5 L 13 7 L 1 12.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.5"/>
+    </marker>
+    <marker id="dd03-dia-open" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+    <marker id="dd03-dia-fill" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#334E68" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="740" height="331" rx="12" fill="#FFFFFF"/>
+  <text x="16" y="24" font-size="14" font-weight="700" fill="#334E68">参考答案图示 · 教材征订系统第一层数据流图（DFD）</text>
+  <g transform="translate(0, 36)">
+    <rect x="8" y="4" width="724" height="283" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    
+    <rect x="38" y="60" width="102" height="44" rx="2" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="89" y="82" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">学生</text>
+    <rect x="598" y="60" width="102" height="44" rx="2" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="649" y="82" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">书店</text>
+
+    <circle cx="368" cy="82" r="42" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="368" y="74.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">P1</text><text x="368" y="89.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">教材科</text>
+    <g>
+    <rect x="292" y="154" width="152" height="32" fill="#FFFFFF" stroke="none"/>
+    <line x1="292" y1="154" x2="444" y2="154" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="292" y1="186" x2="444" y2="186" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="292" y1="154" x2="292" y2="186" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="326" y1="154" x2="326" y2="186" stroke="#334E68" stroke-width="1.3"/><text x="309" y="170" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="700" fill="#1E293B">F1</text>
+    <text x="385" y="170" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">教材库存</text>
+  </g>
+    <circle cx="368" cy="244" r="38" fill="#ECFEFF" stroke="#0F766E" stroke-width="1.6"/><text x="368" y="236.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">P2</text><text x="368" y="251.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">会计科</text>
+
+    <!-- 学生 <-> 教材科 -->
+    <g><path d="M 140 72 L 324 72" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(324.0,72.0) rotate(0.0)"/></g>
+    <g><rect x="211.095" y="48.75" width="41.81" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="232" y="58" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">订书单</text></g>
+    <g><path d="M 326 94 L 142 94" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(142.0,94.0) rotate(180.0)"/></g>
+    <g><rect x="194.19" y="98.75" width="75.61999999999999" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="232" y="108" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">发书（教材）</text></g>
+
+    <!-- 教材科 <-> 书店 -->
+    <g><path d="M 410 72 L 596 72" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(596.0,72.0) rotate(0.0)"/></g>
+    <g><rect x="475.46" y="48.75" width="53.08" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="502" y="58" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">购书订单</text></g>
+    <g><path d="M 598 94 L 412 94" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(412.0,94.0) rotate(180.0)"/></g>
+    <g><rect x="464.19" y="98.75" width="75.61999999999999" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="502" y="108" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">发书（教材）</text></g>
+
+    <!-- 教材科 <-> F1 教材库存 -->
+    <g><path d="M 354 124 L 354 152" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(354.0,152.0) rotate(90.0)"/></g>
+    <g><path d="M 382 154 L 382 126" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(382.0,126.0) rotate(-90.0)"/></g>
+    <g><rect x="413.125" y="129.25" width="65.75" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="446" y="138" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="500" fill="#64748B">查/更新库存</text></g>
+
+    <!-- 教材科 -> 会计科 -->
+    <g><path d="M 330 104 L 222 174 L 330 232" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(330.0,232.0) rotate(28.2)"/></g>
+    <g><rect x="177.12" y="158.5" width="61.75999999999999" height="31" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="208" y="167.25" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="500" fill="#1E293B">收款通知 /</text><text x="208" y="180.75" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="500" fill="#1E293B">付款申请</text></g>
+
+    <!-- 学生 <-> 会计科 & 会计科 <-> 书店 -->
+    <g><path d="M 89 104 Q 108 244 328 244" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(328.0,244.0) rotate(0.0)"/></g>
+    <g><rect x="113.15" y="223" width="81.7" height="18" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="154" y="232" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500" fill="#1E293B">购书款 / 收据</text></g>
+    <g><path d="M 406 244 Q 626 244 649 106" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(649.0,106.0) rotate(-80.5)"/></g>
+    <g><rect x="522.98" y="223" width="114.03999999999999" height="18" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="580" y="232" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500" fill="#1E293B">应付款通知 / 购书款</text></g>
+    
+  </g>
+</svg>

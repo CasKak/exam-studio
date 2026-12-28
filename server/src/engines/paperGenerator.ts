@@ -252,6 +252,184 @@ const WEIGHTED_SET3_ITEMS: BlueprintFixedItem[] = [
   { externalNo: '101', score: 5, chapter: '第 16 章 软件项目管理' },
 ];
 
+const WEIGHTED_SET4_ITEMS: BlueprintFixedItem[] = [
+  // 第 1 章 (1 分)
+  { externalNo: '001', score: 1, chapter: '第 1 章 从程序到软件' },
+  // 第 2 章 (2 分)
+  { externalNo: 'N003', score: 1, chapter: '第 2 章 软件工程概述' },
+  { externalNo: 'N377', score: 1, chapter: '第 2 章 软件工程概述' },
+  // 第 3 章 (8 分)
+  { externalNo: 'D41', score: 1, chapter: '第 3 章 软件过程模型和开发方法' },
+  { externalNo: 'Q078', score: 1, chapter: '第 3 章 软件过程模型和开发方法' },
+  { externalNo: 'S03', score: 6, chapter: '第 3 章 软件过程模型和开发方法' },
+  // 第 4 章 (2 分)
+  { externalNo: '004', score: 1, chapter: '第 4 章 软件需求工程基础' },
+  { externalNo: '031', score: 1, chapter: '第 4 章 软件需求工程基础' },
+  // 第 5 章 (11 分)
+  { externalNo: 'D32', score: 1, chapter: '第 5 章 获取软件需求' },
+  { externalNo: 'D12', score: 4, chapter: '第 5 章 获取软件需求' },
+  { externalNo: 'D11', score: 6, chapter: '第 5 章 获取软件需求' },
+  // 第 6 章 (15 分)
+  { externalNo: 'D33', score: 1, chapter: '第 6 章 分析软件需求' },
+  { externalNo: '027', score: 1, chapter: '第 6 章 分析软件需求' },
+  { externalNo: 'D21', score: 4, chapter: '第 6 章 分析软件需求' },
+  { externalNo: 'D01', score: 9, chapter: '第 6 章 分析软件需求' },
+  // 第 7 章 (9 分)
+  { externalNo: 'D38', score: 1, chapter: '第 7 章 软件设计基础' },
+  { externalNo: 'D46', score: 1, chapter: '第 7 章 软件设计基础' },
+  { externalNo: 'D47', score: 1, chapter: '第 7 章 软件设计基础' },
+  { externalNo: 'D23', score: 6, chapter: '第 7 章 软件设计基础' },
+  // 第 8 章 (7 分)
+  { externalNo: 'N261', score: 1, chapter: '第 8 章 软件体系结构设计' },
+  { externalNo: 'N111', score: 1, chapter: '第 8 章 软件体系结构设计' },
+  { externalNo: 'D15', score: 5, chapter: '第 8 章 软件体系结构设计' },
+  // 第 9 章 (2 分)
+  { externalNo: 'N278', score: 1, chapter: '第 9 章 用户界面设计' },
+  { externalNo: 'N279', score: 1, chapter: '第 9 章 用户界面设计' },
+  // 第 10 章 (4 分)
+  { externalNo: 'D04', score: 4, chapter: '第 10 章 软件详细设计' },
+  // 第 12 章 (2 分)
+  { externalNo: 'N298', score: 1, chapter: '第 12 章 编写代码' },
+  { externalNo: 'N126', score: 1, chapter: '第 12 章 编写代码' },
+  // 第 13 章 (25 分)
+  { externalNo: 'D35', score: 1, chapter: '第 13 章 软件测试' },
+  { externalNo: 'D36', score: 1, chapter: '第 13 章 软件测试' },
+  { externalNo: 'D48', score: 1, chapter: '第 13 章 软件测试' },
+  { externalNo: 'D19', score: 2, chapter: '第 13 章 软件测试' },
+  { externalNo: 'S20', score: 5, chapter: '第 13 章 软件测试' },
+  { externalNo: 'S21', score: 5, chapter: '第 13 章 软件测试' },
+  { externalNo: 'D05', score: 10, chapter: '第 13 章 软件测试' },
+  // 第 14 章 (1 分)
+  { externalNo: 'Q119', score: 1, chapter: '第 14 章 软件部署' },
+  // 第 15 章 (4 分)
+  { externalNo: 'D37', score: 1, chapter: '第 15 章 软件维护和演化' },
+  { externalNo: 'D42', score: 1, chapter: '第 15 章 软件维护和演化' },
+  { externalNo: 'Q093', score: 1, chapter: '第 15 章 软件维护和演化' },
+  { externalNo: 'D44', score: 1, chapter: '第 15 章 软件维护和演化' },
+  // 第 16 章 (7 分)
+  { externalNo: 'D39', score: 1, chapter: '第 16 章 软件项目管理' },
+  { externalNo: '095', score: 1, chapter: '第 16 章 软件项目管理' },
+  { externalNo: 'S27', score: 5, chapter: '第 16 章 软件项目管理' },
+];
+
+const WEIGHTED_SET5_ITEMS: BlueprintFixedItem[] = [
+  // 第 1 章 (1 分)
+  { externalNo: 'N001', score: 1, chapter: '第 1 章 从程序到软件' },
+  // 第 2 章 (2 分)
+  { externalNo: 'N004', score: 1, chapter: '第 2 章 软件工程概述' },
+  { externalNo: 'N379', score: 1, chapter: '第 2 章 软件工程概述' },
+  // 第 3 章 (8 分)
+  { externalNo: 'D43', score: 1, chapter: '第 3 章 软件过程模型和开发方法' },
+  { externalNo: 'Q098', score: 1, chapter: '第 3 章 软件过程模型和开发方法' },
+  { externalNo: 'D27', score: 6, chapter: '第 3 章 软件过程模型和开发方法' },
+  // 第 4 章 (2 分)
+  { externalNo: '026', score: 1, chapter: '第 4 章 软件需求工程基础' },
+  { externalNo: 'N216', score: 1, chapter: '第 4 章 软件需求工程基础' },
+  // 第 5 章 (11 分)
+  { externalNo: '016', score: 1, chapter: '第 5 章 获取软件需求' },
+  { externalNo: 'D50', score: 2, chapter: '第 5 章 获取软件需求' },
+  { externalNo: 'D13', score: 8, chapter: '第 5 章 获取软件需求' },
+  // 第 6 章 (15 分)
+  { externalNo: 'D45', score: 3, chapter: '第 6 章 分析软件需求' },
+  { externalNo: 'D10', score: 6, chapter: '第 6 章 分析软件需求' },
+  { externalNo: 'D14', score: 6, chapter: '第 6 章 分析软件需求' },
+  // 第 7 章 (9 分)
+  { externalNo: '043', score: 1, chapter: '第 7 章 软件设计基础' },
+  { externalNo: 'Q087', score: 1, chapter: '第 7 章 软件设计基础' },
+  { externalNo: '046', score: 4, chapter: '第 7 章 软件设计基础' },
+  { externalNo: 'T15', score: 3, chapter: '第 7 章 软件设计基础' },
+  // 第 8 章 (7 分)
+  { externalNo: 'N262', score: 1, chapter: '第 8 章 软件体系结构设计' },
+  { externalNo: '085', score: 1, chapter: '第 8 章 软件体系结构设计' },
+  { externalNo: 'S15', score: 5, chapter: '第 8 章 软件体系结构设计' },
+  // 第 9 章 (2 分)
+  { externalNo: 'N283', score: 1, chapter: '第 9 章 用户界面设计' },
+  { externalNo: 'Q043', score: 1, chapter: '第 9 章 用户界面设计' },
+  // 第 10 章 (4 分)
+  { externalNo: 'D16', score: 4, chapter: '第 10 章 软件详细设计' },
+  // 第 12 章 (2 分)
+  { externalNo: 'N300', score: 1, chapter: '第 12 章 编写代码' },
+  { externalNo: 'N301', score: 1, chapter: '第 12 章 编写代码' },
+  // 第 13 章 (25 分)
+  { externalNo: 'Q073', score: 1, chapter: '第 13 章 软件测试' },
+  { externalNo: 'Q074', score: 1, chapter: '第 13 章 软件测试' },
+  { externalNo: 'Q080', score: 1, chapter: '第 13 章 软件测试' },
+  { externalNo: '056', score: 1, chapter: '第 13 章 软件测试' },
+  { externalNo: 'N320', score: 1, chapter: '第 13 章 软件测试' },
+  { externalNo: 'D25', score: 4, chapter: '第 13 章 软件测试' },
+  { externalNo: 'S22', score: 4, chapter: '第 13 章 软件测试' },
+  { externalNo: 'D06', score: 6, chapter: '第 13 章 软件测试' },
+  { externalNo: '094', score: 6, chapter: '第 13 章 软件测试' },
+  // 第 14 章 (1 分)
+  { externalNo: 'Q119', score: 1, chapter: '第 14 章 软件部署' },
+  // 第 15 章 (4 分)
+  { externalNo: 'D26', score: 4, chapter: '第 15 章 软件维护和演化' },
+  // 第 16 章 (7 分)
+  { externalNo: 'Q083', score: 1, chapter: '第 16 章 软件项目管理' },
+  { externalNo: '096', score: 1, chapter: '第 16 章 软件项目管理' },
+  { externalNo: 'S28', score: 5, chapter: '第 16 章 软件项目管理' },
+];
+
+const WEIGHTED_SET6_ITEMS: BlueprintFixedItem[] = [
+  // 第 1 章 (1 分)
+  { externalNo: '009', score: 1, chapter: '第 1 章 从程序到软件' },
+  // 第 2 章 (2 分)
+  { externalNo: 'N006', score: 1, chapter: '第 2 章 软件工程概述' },
+  { externalNo: 'N382', score: 1, chapter: '第 2 章 软件工程概述' },
+  // 第 3 章 (8 分)
+  { externalNo: '002', score: 1, chapter: '第 3 章 软件过程模型和开发方法' },
+  { externalNo: 'Q107', score: 1, chapter: '第 3 章 软件过程模型和开发方法' },
+  { externalNo: 'S04', score: 6, chapter: '第 3 章 软件过程模型和开发方法' },
+  // 第 4 章 (2 分)
+  { externalNo: 'C034', score: 1, chapter: '第 4 章 软件需求工程基础' },
+  { externalNo: 'N217', score: 1, chapter: '第 4 章 软件需求工程基础' },
+  // 第 5 章 (11 分)
+  { externalNo: '017', score: 1, chapter: '第 5 章 获取软件需求' },
+  { externalNo: 'Q071', score: 1, chapter: '第 5 章 获取软件需求' },
+  { externalNo: 'Q088', score: 1, chapter: '第 5 章 获取软件需求' },
+  { externalNo: 'S07', score: 5, chapter: '第 5 章 获取软件需求' },
+  { externalNo: 'T09', score: 3, chapter: '第 5 章 获取软件需求' },
+  // 第 6 章 (15 分)
+  { externalNo: '028', score: 1, chapter: '第 6 章 分析软件需求' },
+  { externalNo: 'Q081', score: 1, chapter: '第 6 章 分析软件需求' },
+  { externalNo: 'D03', score: 6, chapter: '第 6 章 分析软件需求' },
+  { externalNo: 'D17', score: 7, chapter: '第 6 章 分析软件需求' },
+  // 第 7 章 (9 分)
+  { externalNo: '044', score: 1, chapter: '第 7 章 软件设计基础' },
+  { externalNo: '047', score: 3, chapter: '第 7 章 软件设计基础' },
+  { externalNo: 'S11', score: 5, chapter: '第 7 章 软件设计基础' },
+  // 第 8 章 (7 分)
+  { externalNo: 'N112', score: 1, chapter: '第 8 章 软件体系结构设计' },
+  { externalNo: 'N263', score: 1, chapter: '第 8 章 软件体系结构设计' },
+  { externalNo: 'S16', score: 5, chapter: '第 8 章 软件体系结构设计' },
+  // 第 9 章 (2 分)
+  { externalNo: 'N279', score: 1, chapter: '第 9 章 用户界面设计' },
+  { externalNo: '051', score: 1, chapter: '第 9 章 用户界面设计' },
+  // 第 10 章 (4 分)
+  { externalNo: 'D18', score: 4, chapter: '第 10 章 软件详细设计' },
+  // 第 12 章 (2 分)
+  { externalNo: 'N302', score: 1, chapter: '第 12 章 编写代码' },
+  { externalNo: 'N303', score: 1, chapter: '第 12 章 编写代码' },
+  // 第 13 章 (25 分)
+  { externalNo: '059', score: 1, chapter: '第 13 章 软件测试' },
+  { externalNo: 'Q082', score: 1, chapter: '第 13 章 软件测试' },
+  { externalNo: 'Q089', score: 1, chapter: '第 13 章 软件测试' },
+  { externalNo: 'Q096', score: 1, chapter: '第 13 章 软件测试' },
+  { externalNo: 'N321', score: 1, chapter: '第 13 章 软件测试' },
+  { externalNo: 'T24', score: 3, chapter: '第 13 章 软件测试' },
+  { externalNo: 'T29', score: 3, chapter: '第 13 章 软件测试' },
+  { externalNo: 'S23', score: 7, chapter: '第 13 章 软件测试' },
+  { externalNo: 'S24', score: 7, chapter: '第 13 章 软件测试' },
+  // 第 14 章 (1 分)
+  { externalNo: 'Q119', score: 1, chapter: '第 14 章 软件部署' },
+  // 第 15 章 (4 分)
+  { externalNo: 'S26', score: 4, chapter: '第 15 章 软件维护和演化' },
+  // 第 16 章 (7 分)
+  { externalNo: 'Q084', score: 1, chapter: '第 16 章 软件项目管理' },
+  { externalNo: 'C007', score: 1, chapter: '第 16 章 软件项目管理' },
+  { externalNo: '100', score: 5, chapter: '第 16 章 软件项目管理' },
+];
+
 const WEIGHTED_DYNAMIC_SLOTS: BlueprintChapterSlot[] = [
   // 第 1 章 (1 分)
   { chapter: '第 1 章 从程序到软件', type: 'true_false', count: 1, scoreEach: 1 },
@@ -410,10 +588,72 @@ const INTERNAL_BLUEPRINTS: InternalExamBlueprint[] = [
     fixedItems: WEIGHTED_SET3_ITEMS,
   },
   {
+    id: 'se_weighted_set4',
+    name: '期末考纲分值精准模拟卷四（新库图示 · DFD/变换分析与白盒覆盖卷）',
+    description:
+      '基于 02_题库大全全新补全题库按 16 章考纲 100 分精编，与卷一～三主观题零重复，内含 7 道高清矢量图大题与识图题：覆盖 ICU 患者监护 DFD 补全+变换分析、医院监护用例图、商场用例图识图、流程图/N-S/PAD 三图、看图白盒五种逻辑覆盖、M1-M8 集成排序与 SCM 变更流程。',
+    durationMinutes: 120,
+    totalScore: 100,
+    courseCode: 'SE-2026',
+    badge: '新库 100 分精编 · 卷四',
+    isCuratedSet: true,
+    chapterWeights: SE_2026_CHAPTER_WEIGHTS,
+    sections: [
+      { type: 'true_false', count: 13, scoreEach: 1, totalScore: 13, label: '一、判断题' },
+      { type: 'single_choice', count: 10, scoreEach: 1, totalScore: 10, label: '二、单选题' },
+      { type: 'fill_blank', count: 7, scoreEach: 1.1, totalScore: 8, label: '三、填空题' },
+      { type: 'short_answer', count: 7, scoreEach: 5, totalScore: 35, label: '四、简答题' },
+      { type: 'comprehensive', count: 5, scoreEach: 6.8, totalScore: 34, label: '五、综合应用与作图题' },
+    ],
+    fixedItems: WEIGHTED_SET4_ITEMS,
+  },
+  {
+    id: 'se_weighted_set5',
+    name: '期末考纲分值精准模拟卷五（新库 UML 全栈建模与伪码结构化卷）',
+    description:
+      '基于 02_题库大全全新补全题库按 16 章考纲 100 分精编，与卷一～四主观题零重复，内含 6 道高清矢量图题：覆盖银行储蓄用例图（include/extend）、报刊征订类图、学生选课顺序图、作用域与控制域结构图、DO WHILE Z>0 流程图/控制流图/死分支诊断、PROCEDURE EX 白盒覆盖与 OO 类簇集成。',
+    durationMinutes: 120,
+    totalScore: 100,
+    courseCode: 'SE-2026',
+    badge: '新库 100 分精编 · 卷五',
+    isCuratedSet: true,
+    chapterWeights: SE_2026_CHAPTER_WEIGHTS,
+    sections: [
+      { type: 'true_false', count: 7, scoreEach: 1, totalScore: 7, label: '一、判断题' },
+      { type: 'single_choice', count: 10, scoreEach: 1, totalScore: 10, label: '二、单选题' },
+      { type: 'fill_blank', count: 9, scoreEach: 1.3, totalScore: 12, label: '三、填空题' },
+      { type: 'term_definition', count: 1, scoreEach: 3, totalScore: 3, label: '四、名词解释' },
+      { type: 'short_answer', count: 7, scoreEach: 4.6, totalScore: 32, label: '五、简答题' },
+      { type: 'comprehensive', count: 6, scoreEach: 6, totalScore: 36, label: '六、综合应用与作图题' },
+    ],
+    fixedItems: WEIGHTED_SET5_ITEMS,
+  },
+  {
+    id: 'se_weighted_set6',
+    name: '期末考纲分值精准模拟卷六（新库大题冲刺与高频必背综合卷）',
+    description:
+      '基于新补全大题库与必背记忆专项库按 16 章考纲 100 分精编，与卷一～五主观题零重复：覆盖教材征订 DFD、实验室预约 DFD+E-R、交替加减求和流程图与 N-S 图、看结构图求深度宽度扇出入、敏捷宣言、七种内聚、4+1 视图、等价类与健壮七点、OO 四层测试、维护五因素与功能点 FP 估算。',
+    durationMinutes: 120,
+    totalScore: 100,
+    courseCode: 'SE-2026',
+    badge: '新库 100 分精编 · 卷六',
+    isCuratedSet: true,
+    chapterWeights: SE_2026_CHAPTER_WEIGHTS,
+    sections: [
+      { type: 'true_false', count: 9, scoreEach: 1, totalScore: 9, label: '一、判断题' },
+      { type: 'single_choice', count: 8, scoreEach: 1, totalScore: 8, label: '二、单选题' },
+      { type: 'fill_blank', count: 10, scoreEach: 1, totalScore: 10, label: '三、填空题' },
+      { type: 'term_definition', count: 3, scoreEach: 3, totalScore: 9, label: '四、名词解释' },
+      { type: 'short_answer', count: 8, scoreEach: 5.2, totalScore: 42, label: '五、简答题' },
+      { type: 'comprehensive', count: 4, scoreEach: 5.5, totalScore: 22, label: '六、综合应用与作图题' },
+    ],
+    fixedItems: WEIGHTED_SET6_ITEMS,
+  },
+  {
     id: 'se_weighted_dynamic',
     name: '考纲 16 章分值权重随机模拟卷（动态换题版）',
     description:
-      '每次生成均按 16 章考纲 100 分权重（第 13 章 25 分、第 6 章 15 分、第 5 章 11 分、第 7 章 9 分等，跳过第 11 章）从全部 728 题中动态抽题，支持未做新题优先与错题优先策略，适合反复刷整卷。',
+      '每次生成均按 16 章考纲 100 分权重（第 13 章 25 分、第 6 章 15 分、第 5 章 11 分、第 7 章 9 分等，跳过第 11 章）从全部 858 题中动态抽题，支持未做新题优先与错题优先策略，适合反复刷整卷。',
     durationMinutes: 120,
     totalScore: 100,
     courseCode: 'SE-2026',

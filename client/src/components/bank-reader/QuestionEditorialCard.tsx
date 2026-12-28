@@ -18,7 +18,11 @@ import {
   SUBJECTIVE_TYPES,
   type Question,
 } from '@shared/types';
-import { MarkdownContent } from '../MarkdownContent';
+import {
+  MarkdownContent,
+  extractInlineDiagramUrls,
+  filterExtraExplanationImages,
+} from '../MarkdownContent';
 import { ReferenceImageGallery } from '../ImageLightbox';
 import {
   formatEditorialAnswer,
@@ -66,6 +70,18 @@ export const QuestionEditorialCard: React.FC<QuestionEditorialCardProps> = React
     const isSubjective = SUBJECTIVE_TYPES.includes(q.type);
     const isWrong = isQuestionWrongMarked(q);
     const answerDisplay = formatEditorialAnswer(q);
+    const extraExplanationImages = filterExtraExplanationImages(
+      q.explanationImages,
+      q.stem,
+      answerDisplay,
+      q.explanation,
+    );
+    const totalDiagramCount = new Set([
+      ...extractInlineDiagramUrls(q.stem),
+      ...extractInlineDiagramUrls(answerDisplay),
+      ...extractInlineDiagramUrls(q.explanation),
+      ...(q.explanationImages || []),
+    ]).size;
 
     const correctKeys = Array.isArray(q.answer)
       ? q.answer.map((k) => String(k).trim().toUpperCase())
@@ -147,15 +163,15 @@ export const QuestionEditorialCard: React.FC<QuestionEditorialCardProps> = React
         </div>
 
         {/* Row 2: Explanation & Diagrams */}
-        {(q.explanation || q.explanationImages.length > 0) && (
+        {(q.explanation || extraExplanationImages.length > 0) && (
           <div className="editorial-kv-row">
             <div className="text-[13px] font-bold leading-6" style={{ color: 'var(--accent)' }}>
               解析
             </div>
             <div className="min-w-0 text-[14px] leading-7" style={{ color: 'var(--text-secondary)' }}>
               {q.explanation && <MarkdownContent text={q.explanation} />}
-              {q.explanationImages.length > 0 && (
-                <ReferenceImageGallery images={q.explanationImages} title="参考图示" />
+              {extraExplanationImages.length > 0 && (
+                <ReferenceImageGallery images={extraExplanationImages} title="参考图示" />
               )}
             </div>
           </div>
@@ -228,13 +244,13 @@ export const QuestionEditorialCard: React.FC<QuestionEditorialCardProps> = React
                   （{q.chapter}
                   {q.defaultScore > 1 ? ` · ${q.defaultScore} 分` : ''}）
                 </span>
-                {q.explanationImages.length > 0 && (
+                {totalDiagramCount > 0 && (
                   <span
                     className="inline-flex items-center gap-0.5 text-[11px] font-medium"
                     style={{ color: 'var(--accent)' }}
                   >
                     <ImageIcon size={12} weight="bold" />
-                    {q.explanationImages.length} 图
+                    {totalDiagramCount} 图
                   </span>
                 )}
               </div>

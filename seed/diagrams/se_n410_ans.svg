@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 286" width="800" height="286" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="dn410-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#334E68"/>
+    </marker>
+    <marker id="dn410-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#DC2626"/>
+    </marker>
+    <marker id="dn410-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="dn410-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#334E68" stroke-width="1.6"/>
+    </marker>
+    <marker id="dn410-open-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+    </marker>
+    <marker id="dn410-tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1.5 L 13 7 L 1 12.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.5"/>
+    </marker>
+    <marker id="dn410-dia-open" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+    <marker id="dn410-dia-fill" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#334E68" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="800" height="286" rx="12" fill="#FFFFFF"/>
+  <text x="16" y="24" font-size="14" font-weight="700" fill="#334E68">参考答案图示 · 结构化程序设计三种基本控制结构（单入口、单出口）</text>
+  <g transform="translate(0, 36)">
+    <rect x="8" y="4" width="784" height="238" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    
+    <!-- (a) Sequence -->
+    <text x="105" y="24" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#0F766E">(a) 顺序结构</text>
+    <g><path d="M 105 42 L 105 66" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(105.0,66.0) rotate(90.0)"/></g>
+    <rect x="65" y="68" width="80" height="34" rx="0" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="105" y="85" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">A</text>
+    <g><path d="M 105 102 L 105 128" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(105.0,128.0) rotate(90.0)"/></g>
+    <rect x="65" y="130" width="80" height="34" rx="0" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="105" y="147" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">B</text>
+    <g><path d="M 105 164 L 105 198" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(105.0,198.0) rotate(90.0)"/></g>
+
+    <line x1="208" y1="20" x2="208" y2="224" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+    <!-- (b) Selection -->
+    <text x="340" y="24" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#0F766E">(b) 选择结构 (IF-THEN-ELSE)</text>
+    <g><path d="M 340 42 L 340 60" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(340.0,60.0) rotate(90.0)"/></g>
+    <polygon points="340,62 388,84 340,106 292,84" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="340" y="84" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">条件 P</text>
+    <g><path d="M 292 84 L 266 84 L 266 122" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(266.0,122.0) rotate(90.0)"/></g>
+    <g><rect x="256" y="65" width="24" height="18" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="268" y="74" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="700" fill="#0F766E">T</text></g>
+    <g><path d="M 388 84 L 414 84 L 414 122" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(414.0,122.0) rotate(90.0)"/></g>
+    <g><rect x="400" y="65" width="24" height="18" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="412" y="74" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="700" fill="#B91C1C">F</text></g>
+    <rect x="232" y="124" width="68" height="32" rx="0" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="266" y="140" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">A</text>
+    <rect x="380" y="124" width="68" height="32" rx="0" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="414" y="140" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">B</text>
+    <line x1="266" y1="156" x2="266" y2="178" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="414" y1="156" x2="414" y2="178" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="266" y1="178" x2="414" y2="178" stroke="#334E68" stroke-width="1.5"/>
+    <g><path d="M 340 178 L 340 206" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(340.0,206.0) rotate(90.0)"/></g>
+
+    <line x1="474" y1="20" x2="474" y2="224" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+    <!-- (c) Loop: WHILE-DO & DO-UNTIL -->
+    <text x="638" y="24" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#0F766E">(c) 循环结构（WHILE / DO-UNTIL）</text>
+    <!-- WHILE -->
+    <g><path d="M 556 42 L 556 60" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(556.0,60.0) rotate(90.0)"/></g>
+    <polygon points="556,64 598,84 556,104 514,84" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="556" y="84" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">条件 P</text>
+    <g><path d="M 556 104 L 556 128" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(556.0,128.0) rotate(90.0)"/></g>
+    <g><rect x="558" y="105.25" width="24" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="570" y="114" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="700" fill="#0F766E">T</text></g>
+    <rect x="522" y="130" width="68" height="30" rx="0" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="556" y="145" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">循环体 A</text>
+    <g><path d="M 556 160 L 556 176 L 496 176 L 496 52 L 554 52" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(554.0,52.0) rotate(0.0)"/></g>
+    <g><path d="M 598 84 L 616 84 L 616 206" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(616.0,206.0) rotate(90.0)"/></g>
+    <g><rect x="604" y="63.25" width="24" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="616" y="72" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="700" fill="#B91C1C">F</text></g>
+    <text x="556" y="218" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#64748B">当型 WHILE-DO</text>
+
+    <!-- DO-UNTIL -->
+    <g><path d="M 716 42 L 716 66" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(716.0,66.0) rotate(90.0)"/></g>
+    <rect x="682" y="68" width="68" height="30" rx="0" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="716" y="83" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">循环体 A</text>
+    <g><path d="M 716 98 L 716 122" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(716.0,122.0) rotate(90.0)"/></g>
+    <polygon points="716,124 758,144 716,164 674,144" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="716" y="144" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">条件 P</text>
+    <g><path d="M 674 144 L 656 144 L 656 54 L 714 54" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(714.0,54.0) rotate(0.0)"/></g>
+    <g><rect x="650" y="123.25" width="24" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="662" y="132" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="700" fill="#B91C1C">F</text></g>
+    <g><path d="M 716 164 L 716 202" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(716.0,202.0) rotate(90.0)"/></g>
+    <g><rect x="718" y="171.25" width="24" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="730" y="180" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="700" fill="#0F766E">T</text></g>
+    <text x="716" y="218" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#64748B">直到型 DO-UNTIL</text>
+    
+  </g>
+</svg>

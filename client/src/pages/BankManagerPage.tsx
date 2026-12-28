@@ -33,7 +33,7 @@ import { useApp } from '../context/AppContext';
 import { useToast } from '../components/Toast';
 import { Badge, DifficultyBadge, QuestionTypeBadge } from '../components/Badge';
 import { Modal } from '../components/Modal';
-import { MarkdownContent } from '../components/MarkdownContent';
+import { MarkdownContent, filterExtraExplanationImages } from '../components/MarkdownContent';
 import { ReferenceImageGallery } from '../components/ImageLightbox';
 import { BankReaderView } from '../components/bank-reader/BankReaderView';
 
@@ -888,7 +888,14 @@ export const BankManagerPage: React.FC = () => {
             <div className="surface-subtle p-3.5 text-sm space-y-1">
               <div className="text-xs font-bold" style={{ color: 'var(--accent)' }}>详细解析</div>
               <MarkdownContent text={previewQ.explanation || '暂无解析'} />
-              <ReferenceImageGallery images={previewQ.explanationImages} />
+              <ReferenceImageGallery
+                images={filterExtraExplanationImages(
+                  previewQ.explanationImages,
+                  previewQ.stem,
+                  previewQ.answer,
+                  previewQ.explanation,
+                )}
+              />
             </div>
           </div>
         )}

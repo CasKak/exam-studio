@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 331" width="820" height="331" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="dn415a-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#334E68"/>
+    </marker>
+    <marker id="dn415a-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#DC2626"/>
+    </marker>
+    <marker id="dn415a-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="dn415a-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#334E68" stroke-width="1.6"/>
+    </marker>
+    <marker id="dn415a-open-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+    </marker>
+    <marker id="dn415a-tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1.5 L 13 7 L 1 12.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.5"/>
+    </marker>
+    <marker id="dn415a-dia-open" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+    <marker id="dn415a-dia-fill" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#334E68" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="820" height="331" rx="12" fill="#FFFFFF"/>
+  <text x="16" y="24" font-size="14" font-weight="700" fill="#334E68">参考答案图示（1） · 图书管理系统 E-R 图（左）与 UML 用例图（右）</text>
+  <g transform="translate(0, 36)">
+    <rect x="8" y="4" width="804" height="283" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    
+    <text x="205" y="22" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#0F766E">一、实体-联系图（E-R 图）</text>
+    <line x1="415" y1="16" x2="415" y2="274" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <text x="618" y="22" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#0F766E">二、UML 用例图</text>
+
+    <!-- ER -->
+    <rect x="32" y="68" width="84" height="38" rx="2" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="74" y="87" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">学生</text>
+    <polygon points="174,67 206,87 174,107 142,87" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="174" y="87" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">借/预</text>
+    <rect x="268" y="68" width="96" height="38" rx="2" fill="#ECFEFF" stroke="#0F766E" stroke-width="1.6"/><text x="316" y="87" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">借阅记录</text>
+
+    <rect x="32" y="198" width="94" height="38" rx="2" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="79" y="217" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">图书管理员</text>
+    <polygon points="174,197 208,217 174,237 140,217" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="174" y="217" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#1E293B">登记/查</text>
+    <polygon points="316,132 348,152 316,172 284,152" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="316" y="152" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">对应</text>
+    <rect x="268" y="198" width="96" height="38" rx="2" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="316" y="217" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">图书</text>
+
+    <line x1="116" y1="87" x2="142" y2="87" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="206" y1="87" x2="268" y2="87" stroke="#334E68" stroke-width="1.5"/>
+    <g><rect x="216.25" y="65.25" width="39.5" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="236" y="74" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="500" fill="#1E293B">1 : N</text></g>
+
+    <line x1="126" y1="217" x2="140" y2="217" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="208" y1="217" x2="232" y2="217" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="232" y1="217" x2="232" y2="100" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="232" y1="100" x2="268" y2="100" stroke="#334E68" stroke-width="1.5"/>
+    <g><rect x="204.55" y="143.25" width="26.900000000000002" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="218" y="152" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="500" fill="#1E293B">1:N</text></g>
+
+    <line x1="316" y1="106" x2="316" y2="132" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="316" y1="172" x2="316" y2="198" stroke="#334E68" stroke-width="1.5"/>
+    <g><rect x="354.25" y="143.25" width="39.5" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="374" y="152" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="500" fill="#1E293B">N : 1</text></g>
+
+    <!-- Use Case -->
+    <rect x="534" y="42" width="256" height="234" rx="6" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/>
+    <text x="662" y="58" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="700" fill="#334E68">图书管理系统</text>
+
+    <g>
+    <circle cx="466" cy="82" r="8" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="466" y1="90" x2="466" y2="110" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="453" y1="98" x2="479" y2="98" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="466" y1="110" x2="456" y2="126" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="466" y1="110" x2="476" y2="126" stroke="#334E68" stroke-width="1.6"/>
+    <text x="466" y="140" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">学生</text>
+  </g>
+    <g>
+    <circle cx="466" cy="192" r="8" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="466" y1="200" x2="466" y2="220" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="453" y1="208" x2="479" y2="208" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="466" y1="220" x2="456" y2="236" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="466" y1="220" x2="476" y2="236" stroke="#334E68" stroke-width="1.6"/>
+    <text x="466" y="250" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">图书管理员</text>
+  </g>
+
+    <ellipse cx="662" cy="86" rx="86" ry="19" fill="#ECF4FA" stroke="#334E68" stroke-width="1.4"/><text x="662" y="86" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">查询个人借阅情况</text>
+    <ellipse cx="662" cy="128" rx="86" ry="19" fill="#ECF4FA" stroke="#334E68" stroke-width="1.4"/><text x="662" y="128" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">查询未出借图书</text>
+    <ellipse cx="662" cy="170" rx="86" ry="19" fill="#ECF4FA" stroke="#334E68" stroke-width="1.4"/><text x="662" y="170" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">预约借书</text>
+    <ellipse cx="662" cy="212" rx="86" ry="19" fill="#ECFEFF" stroke="#0F766E" stroke-width="1.4"/><text x="662" y="212" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">登记学生借书</text>
+    <ellipse cx="662" cy="254" rx="86" ry="19" fill="#ECFEFF" stroke="#0F766E" stroke-width="1.4"/><text x="662" y="254" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">查询所有借书情况</text>
+
+    <line x1="484" y1="100" x2="576" y2="86" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="484" y1="108" x2="576" y2="128" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="484" y1="116" x2="576" y2="170" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="484" y1="214" x2="576" y2="212" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="484" y1="222" x2="576" y2="254" stroke="#334E68" stroke-width="1.5"/>
+    
+  </g>
+</svg>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 511" width="800" height="511" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="dn413b-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#334E68"/>
+    </marker>
+    <marker id="dn413b-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#DC2626"/>
+    </marker>
+    <marker id="dn413b-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="dn413b-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#334E68" stroke-width="1.6"/>
+    </marker>
+    <marker id="dn413b-open-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+    </marker>
+    <marker id="dn413b-tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1.5 L 13 7 L 1 12.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.5"/>
+    </marker>
+    <marker id="dn413b-dia-open" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+    <marker id="dn413b-dia-fill" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#334E68" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="800" height="511" rx="12" fill="#FFFFFF"/>
+  <text x="16" y="24" font-size="14" font-weight="700" fill="#334E68">参考答案图示（2） · 改造后的结构化折半查找流程图（引入 FLAG，消除全部 GOTO）</text>
+  <g transform="translate(0, 36)">
+    <rect x="8" y="4" width="784" height="463" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    
+    <!-- Left column: Structured DO-WHILE loop -->
+    <rect x="168" y="12" width="96" height="28" rx="14" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="216" y="26" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">开始</text>
+    <rect x="160" y="58" width="112" height="26" rx="0" fill="#ECFEFF" stroke="#0F766E" stroke-width="1.6"/><text x="216" y="71" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">FLAG ← 0</text>
+    <rect x="116" y="100" width="200" height="26" rx="0" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="216" y="113" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">I ← (START + FINISH) / 2</text>
+    <polygon points="216,136 292,158 216,180 140,158" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="216" y="158" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">TABLE(I) = ITEM</text>
+
+    <!-- T branch (left): FLAG <- 1 -->
+    <rect x="50" y="210" width="86" height="28" rx="0" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/><text x="93" y="224" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">FLAG ← 1</text>
+
+    <!-- F branch (right): nested IF TABLE(I) < ITEM -->
+    <polygon points="304,204 372,224 304,244 236,224" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="304" y="224" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="600" fill="#1E293B">TABLE(I) &lt; ITEM</text>
+    <rect x="172" y="274" width="102" height="26" rx="0" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="223" y="287" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">START ← I + 1</text>
+    <rect x="324" y="274" width="104" height="26" rx="0" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="376" y="287" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">FINISH ← I - 1</text>
+
+    <polygon points="216,352 338,378 216,404 94,378" fill="#ECFEFF" stroke="#0F766E" stroke-width="1.6"/><text x="216" y="371" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#1E293B">FINISH-START &gt; 1</text><text x="216" y="385" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="#1E293B">AND FLAG = 0</text>
+
+    <!-- Connectors left -->
+    <g><path d="M 216 40 L 216 56" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(216.0,56.0) rotate(90.0)"/></g>
+    <g><path d="M 216 84 L 216 98" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(216.0,98.0) rotate(90.0)"/></g>
+    <g><path d="M 216 126 L 216 135" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(216.0,135.0) rotate(90.0)"/></g>
+
+    <!-- TABLE(I) = ITEM -> T (FLAG<-1) / F (TABLE(I)<ITEM) -->
+    <g><path d="M 140 158 L 93 158 L 93 208" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(93.0,208.0) rotate(90.0)"/></g>
+    <g><rect x="96" y="137.25" width="24" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="108" y="146" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="700" fill="#0F766E">T</text></g>
+    <g><path d="M 292 158 L 304 158 L 304 203" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(304.0,203.0) rotate(90.0)"/></g>
+    <g><rect x="302" y="137.25" width="24" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="314" y="146" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="500" fill="#1E293B">F</text></g>
+
+    <!-- TABLE(I) < ITEM -> T (START) / F (FINISH) -->
+    <g><path d="M 236 224 L 223 224 L 223 272" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(223.0,272.0) rotate(90.0)"/></g>
+    <g><rect x="208" y="203.25" width="24" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="220" y="212" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="700" fill="#0F766E">T</text></g>
+    <g><path d="M 372 224 L 376 224 L 376 272" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(376.0,272.0) rotate(90.0)"/></g>
+    <g><rect x="370" y="203.25" width="24" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="382" y="212" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="500" fill="#1E293B">F</text></g>
+
+    <!-- Inner IF merge & outer IF merge into loop condition -->
+    <line x1="223" y1="300" x2="223" y2="316" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="376" y1="300" x2="376" y2="316" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="223" y1="316" x2="376" y2="316" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="304" y1="316" x2="304" y2="332" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="93" y1="238" x2="93" y2="332" stroke="#334E68" stroke-width="1.5"/>
+    <line x1="93" y1="332" x2="304" y2="332" stroke="#334E68" stroke-width="1.5"/>
+    <g><path d="M 216 332 L 216 351" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(216.0,351.0) rotate(90.0)"/></g>
+
+    <!-- Structured loop-back -->
+    <g><path d="M 94 378 L 28 378 L 28 90 L 214 90" fill="none" stroke="#0F766E" stroke-width="1.7"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#0F766E" transform="translate(214.0,90.0) rotate(0.0)"/></g>
+    <g><rect x="24.82" y="353.25" width="74.36" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="62" y="362" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="700" fill="#0F766E">T (继续循环)</text></g>
+
+    <!-- Right column: Post-loop boundary check (when loop ends with FLAG=0) -->
+    <g><path d="M 338 378 L 444 378 L 444 86 L 594 86 L 594 110" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(594.0,110.0) rotate(90.0)"/></g>
+    <g><rect x="356.82" y="355.25" width="74.36" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="394" y="364" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="700" fill="#334E68">F (退出循环)</text></g>
+
+    <polygon points="594,112 700,134 594,156 488,134" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="594" y="134" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">TABLE(START) = ITEM</text>
+    <rect x="542" y="174" width="104" height="28" rx="0" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/><text x="594" y="188" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">FLAG ← 1</text>
+    <polygon points="594,224 704,246 594,268 484,246" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="594" y="246" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">TABLE(FINISH) = ITEM</text>
+    <rect x="542" y="288" width="104" height="28" rx="0" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/><text x="594" y="302" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">FLAG ← 1</text>
+    <rect x="541" y="351" width="106" height="30" rx="15" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="594" y="366" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">EXIT / 结束</text>
+
+    <g><path d="M 594 156 L 594 172" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(594.0,172.0) rotate(90.0)"/></g>
+    <g><rect x="596" y="154.25" width="24" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="608" y="163" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="700" fill="#0F766E">T</text></g>
+    <g><path d="M 700 134 L 746 134 L 746 214 L 594 214 L 594 223" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(594.0,223.0) rotate(90.0)"/></g>
+    <g><rect x="714" y="115.25" width="24" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="726" y="124" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="500" fill="#1E293B">F</text></g>
+    <g><path d="M 594 202 L 594 223" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(594.0,223.0) rotate(90.0)"/></g>
+
+    <g><path d="M 594 268 L 594 286" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(594.0,286.0) rotate(90.0)"/></g>
+    <g><rect x="596" y="267.25" width="24" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="608" y="276" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="700" fill="#0F766E">T</text></g>
+    <g><path d="M 704 246 L 746 246 L 746 334 L 594 334 L 594 350" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(594.0,350.0) rotate(90.0)"/></g>
+    <g><rect x="714" y="227.25" width="24" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="726" y="236" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="500" fill="#1E293B">F</text></g>
+    <g><path d="M 594 316 L 594 350" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(594.0,350.0) rotate(90.0)"/></g>
+
+    <text x="400" y="444" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#0F766E">特点：全程仅使用顺序、IF-THEN-ELSE 选择、DO-WHILE 循环三种结构，每个控制块严格单入口单出口。</text>
+    
+  </g>
+</svg>

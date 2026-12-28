@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 376" width="780" height="376" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="dd02-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#334E68"/>
+    </marker>
+    <marker id="dd02-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#DC2626"/>
+    </marker>
+    <marker id="dd02-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="dd02-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#334E68" stroke-width="1.6"/>
+    </marker>
+    <marker id="dd02-open-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+    </marker>
+    <marker id="dd02-tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1.5 L 13 7 L 1 12.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.5"/>
+    </marker>
+    <marker id="dd02-dia-open" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+    <marker id="dd02-dia-fill" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#334E68" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="780" height="376" rx="12" fill="#FFFFFF"/>
+  <text x="16" y="24" font-size="14" font-weight="700" fill="#334E68">参考答案图示 · 医院病房监护系统第一层数据流图（DFD）</text>
+  <g transform="translate(0, 36)">
+    <rect x="8" y="4" width="764" height="328" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    
+    <rect x="32" y="62" width="84" height="42" rx="2" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="74" y="83" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">病员</text>
+    <rect x="32" y="166" width="84" height="42" rx="2" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="74" y="187" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">护士</text>
+    <rect x="32" y="260" width="84" height="42" rx="2" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="74" y="281" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">护士</text>
+
+    <circle cx="330" cy="56" r="36" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="330" y="48.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">1</text><text x="330" y="63.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">局部监视</text>
+    <circle cx="442" cy="158" r="38" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="442" y="150.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">3</text><text x="442" y="165.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">中央监视</text>
+    <circle cx="320" cy="248" r="36" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="320" y="240.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">2</text><text x="320" y="255.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">生成报告</text>
+    <circle cx="654" cy="248" r="36" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="654" y="240.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">4</text><text x="654" y="255.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">更新日志</text>
+
+    <g>
+    <rect x="572" y="40" width="166" height="34" fill="#FFFFFF" stroke="none"/>
+    <line x1="572" y1="40" x2="738" y2="40" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="572" y1="74" x2="738" y2="74" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="572" y1="40" x2="572" y2="74" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="606" y1="40" x2="606" y2="74" stroke="#334E68" stroke-width="1.3"/><text x="589" y="57" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="700" fill="#1E293B">D1</text>
+    <text x="672" y="57" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">病员极限</text>
+  </g>
+    <g>
+    <rect x="420" y="294" width="164" height="32" fill="#FFFFFF" stroke="none"/>
+    <line x1="420" y1="294" x2="584" y2="294" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="420" y1="326" x2="584" y2="326" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="420" y1="294" x2="420" y2="326" stroke="#334E68" stroke-width="1.6"/>
+    <line x1="454" y1="294" x2="454" y2="326" stroke="#334E68" stroke-width="1.3"/><text x="437" y="310" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="700" fill="#1E293B">D2</text>
+    <text x="519" y="310" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#1E293B">病员日志</text>
+  </g>
+
+    <!-- 病员 -> 局部监视 -> 中央监视 -->
+    <g><path d="M 116 80 L 292 60" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(292.0,60.0) rotate(-6.5)"/></g>
+    <g><rect x="174.44" y="49" width="51.120000000000005" height="18" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="200" y="58" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500" fill="#1E293B">病症信号</text></g>
+    <g><path d="M 358 80 L 414 132" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(414.0,132.0) rotate(42.9)"/></g>
+    <g><rect x="336.44" y="105" width="51.120000000000005" height="18" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="362" y="114" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500" fill="#1E293B">病员数据</text></g>
+
+    <!-- 病员极限 -> 中央监视 -->
+    <g><path d="M 618 74 L 474 138" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(474.0,138.0) rotate(156.0)"/></g>
+    <g><rect x="550.27" y="103" width="83.46000000000001" height="18" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="592" y="112" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500" fill="#1E293B">生理信号极限值</text></g>
+
+    <!-- 中央监视 -> 护士 (报警) -->
+    <g><path d="M 404 162 L 118 182" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(118.0,182.0) rotate(176.0)"/></g>
+    <g><rect x="216.44" y="151" width="51.120000000000005" height="18" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="242" y="160" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="700" fill="#B91C1C">报警通知</text></g>
+
+    <!-- 中央监视 -> 生成报告 (紧急报告) -->
+    <g><path d="M 414 184 L 348 224" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(348.0,224.0) rotate(148.8)"/></g>
+    <g><rect x="381.42" y="205.25" width="49.16" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="406" y="214" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="500" fill="#1E293B">紧急报告</text></g>
+
+    <!-- 中央监视 -> 更新日志 (格式化病员数据) -->
+    <g><path d="M 474 176 L 622 232" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(622.0,232.0) rotate(20.7)"/></g>
+    <g><rect x="545.985" y="181.25" width="80.03" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="586" y="190" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="500" fill="#1E293B">格式化病员数据</text></g>
+
+    <!-- 护士(要求报告) -> 生成报告 -> 护士(病症报告) -->
+    <g><path d="M 116 280 L 284 256" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(284.0,256.0) rotate(-8.1)"/></g>
+    <g><rect x="170.44" y="273" width="51.120000000000005" height="18" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="196" y="282" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500" fill="#1E293B">要求报告</text></g>
+    <g><path d="M 288 232 L 118 194" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(118.0,194.0) rotate(-167.4)"/></g>
+    <g><rect x="178.44" y="215" width="51.120000000000005" height="18" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="204" y="224" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500" fill="#1E293B">病症报告</text></g>
+
+    <!-- 更新日志 -> D2 -> 生成报告 -->
+    <g><path d="M 628 274 L 586 306" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(586.0,306.0) rotate(142.7)"/></g>
+    <g><rect x="607.42" y="291.25" width="49.16" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="632" y="300" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="500" fill="#1E293B">日志数据</text></g>
+    <g><path d="M 420 306 L 350 272" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(350.0,272.0) rotate(-154.1)"/></g>
+    <g><rect x="341.42" y="293.25" width="49.16" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="366" y="302" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="500" fill="#1E293B">日志数据</text></g>
+    
+  </g>
+</svg>

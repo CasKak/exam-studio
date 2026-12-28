@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 351" width="740" height="351" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="dd06-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#334E68"/>
+    </marker>
+    <marker id="dd06-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#DC2626"/>
+    </marker>
+    <marker id="dd06-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="dd06-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#334E68" stroke-width="1.6"/>
+    </marker>
+    <marker id="dd06-open-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+    </marker>
+    <marker id="dd06-tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1.5 L 13 7 L 1 12.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.5"/>
+    </marker>
+    <marker id="dd06-dia-open" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+    <marker id="dd06-dia-fill" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#334E68" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="740" height="351" rx="12" fill="#FFFFFF"/>
+  <text x="16" y="24" font-size="14" font-weight="700" fill="#334E68">参考答案图示 · PROCEDURE EX(A, B) 程序流程图（按题干伪码 X := A×B 与 X := A−3）</text>
+  <g transform="translate(0, 36)">
+    <rect x="8" y="4" width="724" height="303" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    
+    <rect x="207" y="13" width="86" height="26" rx="13" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="250" y="26" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">开始</text>
+    <polygon points="250,70 346,94 250,118 154,94" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="250" y="94" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">(A = 3) OR (B &gt; 1)</text>
+    <rect x="432" y="78" width="104" height="32" rx="0" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="484" y="94" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">X := A × B</text>
+
+    <polygon points="250,168 348,192 250,216 152,192" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="250" y="192" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">(A &gt; 2) AND (B = 0)</text>
+    <rect x="432" y="176" width="104" height="32" rx="0" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="484" y="192" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">X := A − 3</text>
+
+    <rect x="207" y="267" width="86" height="26" rx="13" fill="#FFFFFF" stroke="#334E68" stroke-width="1.6"/><text x="250" y="280" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">结束</text>
+
+    <g><path d="M 250 39 L 250 69" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(250.0,69.0) rotate(90.0)"/></g>
+    <g><path d="M 346 94 L 430 94" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(430.0,94.0) rotate(0.0)"/></g>
+    <g><rect x="376" y="72.75" width="24" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="388" y="82" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#0F766E">T</text></g>
+    <g><path d="M 484 110 L 484 142 L 252 142 L 252 166" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(252.0,166.0) rotate(90.0)"/></g>
+    <g><path d="M 250 118 L 250 166" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(250.0,166.0) rotate(90.0)"/></g>
+    <g><rect x="222" y="130.75" width="24" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="234" y="140" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#B91C1C">F</text></g>
+
+    <g><path d="M 348 192 L 430 192" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(430.0,192.0) rotate(0.0)"/></g>
+    <g><rect x="376" y="170.75" width="24" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="388" y="180" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#0F766E">T</text></g>
+    <g><path d="M 484 208 L 484 244 L 252 244 L 252 266" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(252.0,266.0) rotate(90.0)"/></g>
+    <g><path d="M 250 216 L 250 266" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(250.0,266.0) rotate(90.0)"/></g>
+    <g><rect x="222" y="230.75" width="24" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="234" y="240" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#B91C1C">F</text></g>
+
+    <rect x="564" y="56" width="152" height="198" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+    <text x="576" y="78" text-anchor="start" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#0F766E">4 条路径对照：</text>
+    <text x="576" y="97" text-anchor="start" dominant-baseline="central" font-size="11" font-weight="600" fill="#1E293B">• P1(T,T): A=3, B=0</text><text x="576" y="116" text-anchor="start" dominant-baseline="central" font-size="11" font-weight="600" fill="#1E293B">• P2(T,F): A=3, B=1</text><text x="576" y="135" text-anchor="start" dominant-baseline="central" font-size="11" font-weight="600" fill="#1E293B">• P3(F,T): A=4, B=0</text><text x="576" y="154" text-anchor="start" dominant-baseline="central" font-size="11" font-weight="600" fill="#1E293B">• P4(F,F): A=2, B=1</text><text x="576" y="173" text-anchor="start" dominant-baseline="central" font-size="11" font-weight="600" fill="#1E293B"></text><text x="576" y="192" text-anchor="start" dominant-baseline="central" font-size="11" font-weight="600" fill="#1E293B">语句覆盖: P1 即可</text><text x="576" y="211" text-anchor="start" dominant-baseline="central" font-size="11" font-weight="600" fill="#1E293B">判定/边覆盖: P1+P4</text>
+    
+  </g>
+</svg>

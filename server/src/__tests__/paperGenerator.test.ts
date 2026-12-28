@@ -106,12 +106,19 @@ describe('Paper Generator Engine', () => {
     expect(paper.items.every((it) => !practiced.has(it.question.id))).toBe(true);
   });
 
-  it('generates all 3 curated 16-chapter weighted mock sets with exact 100-point chapter distribution and zero subjective overlap', () => {
+  it('generates all 6 curated 16-chapter weighted mock sets with exact 100-point chapter distribution and zero subjective overlap', () => {
     const expectedWeights = new Map(
       SE_2026_CHAPTER_WEIGHTS.filter((w) => w.score > 0).map((w) => [w.chapter, w.score]),
     );
 
-    const setIds = ['se_weighted_set1', 'se_weighted_set2', 'se_weighted_set3'] as const;
+    const setIds = [
+      'se_weighted_set1',
+      'se_weighted_set2',
+      'se_weighted_set3',
+      'se_weighted_set4',
+      'se_weighted_set5',
+      'se_weighted_set6',
+    ] as const;
     const seenSubjective = new Set<string>();
 
     for (const id of setIds) {

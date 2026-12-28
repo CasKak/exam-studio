@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 311" width="780" height="311" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="dd17b-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#334E68"/>
+    </marker>
+    <marker id="dd17b-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#DC2626"/>
+    </marker>
+    <marker id="dd17b-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="dd17b-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#334E68" stroke-width="1.6"/>
+    </marker>
+    <marker id="dd17b-open-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+    </marker>
+    <marker id="dd17b-tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1.5 L 13 7 L 1 12.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.5"/>
+    </marker>
+    <marker id="dd17b-dia-open" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+    <marker id="dd17b-dia-fill" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#334E68" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="780" height="311" rx="12" fill="#FFFFFF"/>
+  <text x="16" y="24" font-size="14" font-weight="700" fill="#334E68">参考答案图示（2） · 实验室预约系统 E-R 图（含唯一有效预约约束）</text>
+  <g transform="translate(0, 36)">
+    <rect x="8" y="4" width="764" height="263" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    
+    <rect x="48" y="128" width="106" height="44" rx="2" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="101" y="150" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">学生</text>
+    <polygon points="238,124 280,150 238,176 196,150" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="238" y="150" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">发起</text>
+    <rect x="332" y="128" width="116" height="44" rx="2" fill="#ECFEFF" stroke="#0F766E" stroke-width="1.6"/><text x="390" y="150" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">预约记录</text>
+    <polygon points="538,124 580,150 538,176 496,150" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="538" y="150" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#1E293B">占用</text>
+    <rect x="628" y="128" width="108" height="44" rx="2" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="682" y="150" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">时段</text>
+
+    <line x1="154" y1="150" x2="196" y2="150" stroke="#334E68" stroke-width="1.5"/>
+    <g><rect x="162" y="124.75" width="24" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="174" y="134" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#1E293B">1</text></g>
+    <line x1="280" y1="150" x2="332" y2="150" stroke="#334E68" stroke-width="1.5"/>
+    <g><rect x="274.8" y="117.25" width="58.39999999999999" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="304" y="126" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="700" fill="#1E293B">N (0..*)</text></g>
+
+    <line x1="448" y1="150" x2="496" y2="150" stroke="#334E68" stroke-width="1.5"/>
+    <g><rect x="444.8" y="117.25" width="58.39999999999999" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="474" y="126" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="700" fill="#1E293B">N (0..*)</text></g>
+    <line x1="580" y1="150" x2="628" y2="150" stroke="#334E68" stroke-width="1.5"/>
+    <g><rect x="592" y="124.75" width="24" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="604" y="134" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#1E293B">1</text></g>
+
+    <!-- Attributes -->
+    <line x1="84" y1="128" x2="66" y2="76" stroke="#334E68" stroke-width="1.5"/>
+    <ellipse cx="66" cy="60" rx="36" ry="18" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/><text x="66" y="60" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#1E293B" text-decoration="underline">学号</text>
+    <line x1="122" y1="128" x2="146" y2="76" stroke="#334E68" stroke-width="1.5"/>
+    <ellipse cx="146" cy="60" rx="36" ry="18" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/><text x="146" y="60" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">姓名</text>
+
+    <line x1="356" y1="128" x2="306" y2="76" stroke="#334E68" stroke-width="1.5"/>
+    <ellipse cx="306" cy="60" rx="38" ry="18" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/><text x="306" y="60" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#1E293B" text-decoration="underline">预约号</text>
+    <line x1="390" y1="128" x2="390" y2="76" stroke="#334E68" stroke-width="1.5"/>
+    <ellipse cx="390" cy="60" rx="34" ry="18" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/><text x="390" y="60" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">状态</text>
+    <line x1="424" y1="128" x2="478" y2="76" stroke="#334E68" stroke-width="1.5"/>
+    <ellipse cx="478" cy="60" rx="42" ry="18" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/><text x="478" y="60" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">预约时间</text>
+
+    <line x1="656" y1="128" x2="636" y2="76" stroke="#334E68" stroke-width="1.5"/>
+    <ellipse cx="636" cy="60" rx="40" ry="18" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/><text x="636" y="60" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#1E293B" text-decoration="underline">时段号</text>
+    <line x1="704" y1="128" x2="720" y2="76" stroke="#334E68" stroke-width="1.5"/>
+    <ellipse cx="720" cy="60" rx="44" ry="18" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/><text x="720" y="60" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">开放状态</text>
+
+    <rect x="144" y="208" width="492" height="42" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="390" y="221" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#B45309">业务约束：因取消过的预约保留历史，时段与预约记录为 1:N；</text><text x="390" y="237" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="600" fill="#B45309">但须加唯一性约束——同一时段最多存在 1 条「状态 = 有效」的预约记录。</text>
+    
+  </g>
+</svg>

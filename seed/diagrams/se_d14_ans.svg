@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 366" width="780" height="366" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="dd14-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#334E68"/>
+    </marker>
+    <marker id="dd14-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#DC2626"/>
+    </marker>
+    <marker id="dd14-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="dd14-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#334E68" stroke-width="1.6"/>
+    </marker>
+    <marker id="dd14-open-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+    </marker>
+    <marker id="dd14-tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1.5 L 13 7 L 1 12.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.5"/>
+    </marker>
+    <marker id="dd14-dia-open" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#FFFFFF" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+    <marker id="dd14-dia-fill" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="12" markerHeight="9" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#334E68" stroke="#334E68" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="780" height="366" rx="12" fill="#FFFFFF"/>
+  <text x="16" y="24" font-size="14" font-weight="700" fill="#334E68">参考答案图示 · 学生成功注册后选课 UML 顺序图（动态模型）</text>
+  <g transform="translate(0, 36)">
+    <rect x="8" y="4" width="764" height="318" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    
+    <rect x="50" y="22" width="108" height="36" rx="4" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="104" y="40" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">:注册学生</text>
+    <rect x="242" y="22" width="114" height="36" rx="4" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="299" y="40" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">:选课系统</text>
+    <rect x="436" y="22" width="108" height="36" rx="4" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="490" y="40" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">:课程/班次</text>
+    <rect x="626" y="22" width="108" height="36" rx="4" fill="#ECF4FA" stroke="#334E68" stroke-width="1.6"/><text x="680" y="40" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#1E293B">:教师</text>
+
+    <line x1="104" y1="58" x2="104" y2="304" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <line x1="299" y1="58" x2="299" y2="304" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <line x1="490" y1="58" x2="490" y2="304" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <line x1="680" y1="58" x2="680" y2="304" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+    <!-- Activation bars -->
+    <rect x="294" y="84" width="10" height="196" fill="#ECFEFF" stroke="#0F766E" stroke-width="1.2"/>
+    <rect x="485" y="118" width="10" height="126" fill="#ECFEFF" stroke="#0F766E" stroke-width="1.2"/>
+    <rect x="675" y="150" width="10" height="54" fill="#ECFEFF" stroke="#0F766E" stroke-width="1.2"/>
+
+    <!-- Messages -->
+    <g><path d="M 104 92 L 292 92" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(292.0,92.0) rotate(0.0)"/></g>
+    <g><rect x="121.665" y="69.75" width="152.67" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="198" y="79" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="500" fill="#1E293B">1. 提交选课请求（选课名）</text></g>
+
+    <g><path d="M 304 126 L 483 126" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(483.0,126.0) rotate(0.0)"/></g>
+    <g><rect x="304.21000000000004" y="103.25" width="175.57999999999998" height="17.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="392" y="112" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="500" fill="#1E293B">2. 查询可选班次(时间/地点/余量)</text></g>
+
+    <g><path d="M 495 158 L 673 158" fill="none" stroke="#334E68" stroke-width="1.5"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#334E68" transform="translate(673.0,158.0) rotate(0.0)"/></g>
+    <g><rect x="526.98" y="136" width="114.04" height="18" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="584" y="145" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500" fill="#1E293B">3. 核查教师开课安排</text></g>
+
+    <g><path d="M 675 196 L 497 196" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="5,3"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#0F766E" transform="translate(497.0,196.0) rotate(180.0)"/></g>
+    <g><rect x="514.9" y="175" width="142.2" height="18" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="586" y="184" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500" fill="#0F766E">4. 返回教师开课时间/状态</text></g>
+
+    <g><path d="M 485 234 L 306 234" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="5,3"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#0F766E" transform="translate(306.0,234.0) rotate(180.0)"/></g>
+    <g><rect x="311.03" y="213" width="167.94" height="18" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="395" y="222" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="500" fill="#0F766E">5. 返回容量校验与选课是否可行</text></g>
+
+    <g><path d="M 294 272 L 106 272" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="5,3"/><polygon points="-8.5,-4 0,0 -8.5,4" fill="#0F766E" transform="translate(106.0,272.0) rotate(180.0)"/></g>
+    <g><rect x="125.85000000000001" y="250.75" width="148.29999999999998" height="18.5" rx="3" fill="#F8FAFC" opacity="0.92"/><text x="200" y="260" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#0F766E">6. 返回选课成功/满员结果</text></g>
+    
+  </g>
+</svg>
