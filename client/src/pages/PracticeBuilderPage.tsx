@@ -505,9 +505,11 @@ export const PracticeBuilderPage: React.FC = () => {
                                   color: 'var(--text-secondary)',
                                 }}
                               >
-                                {uniformScore
-                                  ? `${QUESTION_TYPE_LABELS[s.type]} ${s.count}×${s.scoreEach}分`
-                                  : `${QUESTION_TYPE_LABELS[s.type]} ${s.count}题·共${s.totalScore}分`}
+                                {s.label && s.label.includes('前3题')
+                                  ? s.label.replace(/^[一二三四五六]、/, '')
+                                  : uniformScore
+                                    ? `${QUESTION_TYPE_LABELS[s.type]} ${s.count}×${s.scoreEach}分`
+                                    : `${QUESTION_TYPE_LABELS[s.type]} ${s.count}题·共${s.totalScore}分`}
                               </span>
                             );
                           })}

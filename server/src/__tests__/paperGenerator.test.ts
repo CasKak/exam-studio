@@ -178,7 +178,13 @@ describe('Paper Generator Engine', () => {
       expect(typeScores.get('fill_blank')).toBe(10);
       expect(typeScores.get('true_false')).toBe(10);
       expect(typeScores.get('term_definition') || 0).toBe(0);
-      expect((typeScores.get('short_answer') || 0) + (typeScores.get('comprehensive') || 0)).toBe(60);
+      expect(typeScores.get('short_answer')).toBe(25);
+      expect(typeScores.get('comprehensive')).toBe(35);
+
+      const compScores = paper.items
+        .filter((it) => it.question.type === 'comprehensive')
+        .map((it) => it.maxScore);
+      expect(compScores).toEqual([5, 5, 5, 10, 10]);
 
       const actualMap = new Map(
         (paper.preview.chapterBreakdown || []).map((c) => [c.chapter, c.score]),
@@ -228,7 +234,13 @@ describe('Paper Generator Engine', () => {
       expect(typeScores.get('fill_blank')).toBe(10);
       expect(typeScores.get('true_false')).toBe(10);
       expect(typeScores.get('term_definition') || 0).toBe(0);
-      expect((typeScores.get('short_answer') || 0) + (typeScores.get('comprehensive') || 0)).toBe(60);
+      expect(typeScores.get('short_answer')).toBe(25);
+      expect(typeScores.get('comprehensive')).toBe(35);
+
+      const compScores = paper.items
+        .filter((it) => it.question.type === 'comprehensive')
+        .map((it) => it.maxScore);
+      expect(compScores).toEqual([5, 5, 5, 10, 10]);
 
       const actualMap = new Map(
         (paper.preview.chapterBreakdown || []).map((c) => [c.chapter, c.score]),
