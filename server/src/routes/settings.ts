@@ -18,11 +18,16 @@ import {
   launchDownloadedInstaller,
   startInAppUpdateDownload,
 } from '../services/updater';
+import {
+  resolveUninstallInfo,
+  triggerOneClickUninstall,
+} from '../services/uninstaller';
 import type { UpdateSourcePreference, UpdateStrategyMode } from '@shared/types';
 
 export interface SettingsRouterOptions {
   onBeforeInstallUpdate?: (installerPath: string) => void;
   onApplyHotUpdate?: (bundleDir: string, version: string) => void;
+  onBeforeUninstall?: () => void;
 }
 
 export function createSettingsRouter(
@@ -82,6 +87,26 @@ export function createSettingsRouter(
     const result = launchDownloadedInstaller({
       onBeforeQuit: options?.onBeforeInstallUpdate,
       onApplyHotUpdate: options?.onApplyHotUpdate,
+    });
+    res.status(result.ok ? 200 : 400).json(result);
+  });
+
+  router.get('/uninstall-info', (_req, res) => {
+    const info = resolveUninstallInfo({ dataDir: ctx.dataDir });
+    res.json(info);
+  });
+
+  router.post('/uninstall', (req, res) => {
+    const confirm = req.body?.confirm === true;
+    const deleteUserData = req.body?.deleteUserData !== false;
+    const quitCallback =
+      options?.onBeforeUninstall ??
+      (options?.onBeforeInstallUpdate ? () => options.onBeforeInstallUpdate?.('') : undefined);
+    const result = triggerOneClickUninstall({
+      confirm,
+      deleteUserData,
+      dataDir: ctx.dataDir,
+      onBeforeQuit: quitCallback,
     });
     res.status(result.ok ? 200 : 400).json(result);
   });

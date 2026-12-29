@@ -29,6 +29,7 @@ export interface CreateAppOptions {
   allowCwdFallback?: boolean;
   onBeforeInstallUpdate?: (installerPath: string) => void;
   onApplyHotUpdate?: (bundleDir: string, version: string) => void;
+  onBeforeUninstall?: () => void;
   updateFetchImpl?: typeof fetch;
   runtimeMeta?: UpdaterRuntimeMeta;
 }
@@ -159,6 +160,7 @@ export function createApp(options?: CreateAppOptions): AppBundle {
     createSettingsRouter(ctx, {
       onBeforeInstallUpdate: options?.onBeforeInstallUpdate,
       onApplyHotUpdate: options?.onApplyHotUpdate,
+      onBeforeUninstall: options?.onBeforeUninstall,
     }),
   );
 

@@ -457,6 +457,40 @@ export interface UpdateCheckResult {
   error?: string;
 }
 
+export type UninstallUnsupportedReason =
+  | 'not_windows'
+  | 'not_desktop_shell'
+  | 'dev_runtime'
+  | 'uninstaller_not_found';
+
+export interface UninstallCleanupTarget {
+  id: 'install_dir' | 'shortcuts_registry' | 'cache_dirs' | 'user_data';
+  label: string;
+  description: string;
+  paths: string[];
+  optional: boolean;
+}
+
+export interface UninstallInfo {
+  supported: boolean;
+  reason?: UninstallUnsupportedReason;
+  reasonMessage?: string;
+  installDir?: string;
+  uninstallerPath?: string;
+  userDataDir?: string;
+  dataDir: string;
+  cacheDirs: string[];
+  cleanupTargets: UninstallCleanupTarget[];
+}
+
+export interface UninstallTriggerResult {
+  ok: boolean;
+  willQuit?: boolean;
+  deleteUserData?: boolean;
+  uninstallerPath?: string;
+  error?: string;
+}
+
 export const QUESTION_TYPE_LABELS: Record<QuestionType, string> = {
   single_choice: '单选题',
   multiple_choice: '多选题',

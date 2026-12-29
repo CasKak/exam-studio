@@ -23,6 +23,8 @@ import type {
   QuestionType,
   RuntimeMode,
   SaveProgressResult,
+  UninstallInfo,
+  UninstallTriggerResult,
   UpdateCheckResult,
   UpdateDownloadStatus,
   UpdateSourcePreference,
@@ -327,6 +329,12 @@ export const api = {
       willRestart?: boolean;
       error?: string;
     }>('/api/settings/install-update', { method: 'POST' }),
+  getUninstallInfo: () => request<UninstallInfo>('/api/settings/uninstall-info'),
+  triggerUninstall: (body: { deleteUserData: boolean; confirm: true }) =>
+    request<UninstallTriggerResult>('/api/settings/uninstall', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
   updateSettings: (patch: Partial<AppSettings>) =>
     request<{ settings: AppSettings }>('/api/settings', {
       method: 'PATCH',

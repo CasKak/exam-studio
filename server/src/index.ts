@@ -14,6 +14,7 @@ export interface StartServerOptions {
   openBrowser?: boolean;
   onBeforeInstallUpdate?: (installerPath: string) => void;
   onApplyHotUpdate?: (bundleDir: string, version: string) => void;
+  onBeforeUninstall?: () => void;
   updateFetchImpl?: typeof fetch;
   runtimeMeta?: UpdaterRuntimeMeta;
 }
@@ -56,6 +57,7 @@ export async function startServer(options?: StartServerOptions): Promise<Running
     clientDistDir: options?.clientDistDir,
     onBeforeInstallUpdate: options?.onBeforeInstallUpdate,
     onApplyHotUpdate: options?.onApplyHotUpdate,
+    onBeforeUninstall: options?.onBeforeUninstall,
     updateFetchImpl: options?.updateFetchImpl,
     runtimeMeta: options?.runtimeMeta,
   });

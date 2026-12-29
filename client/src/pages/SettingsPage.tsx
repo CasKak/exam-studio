@@ -14,6 +14,7 @@ import {
   ShieldCheck,
   Sparkle,
   Sun,
+  Trash,
   UploadSimple,
   WarningCircle,
   X,
@@ -21,6 +22,7 @@ import {
 import type {
   AppSettings,
   HotUpdateIneligibleReason,
+  UninstallInfo,
   UpdateCheckResult,
   UpdateDownloadStatus,
   UpdateSource,
@@ -31,6 +33,7 @@ import { api } from '../api/client';
 import { useApp } from '../context/AppContext';
 import { useToast } from '../components/Toast';
 import { MarkdownContent } from '../components/MarkdownContent';
+import { Modal } from '../components/Modal';
 
 function formatBytes(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
@@ -89,6 +92,12 @@ export const SettingsPage: React.FC = () => {
   const [autoInstallAfterDownload, setAutoInstallAfterDownload] = useState(true);
   const [launchingInstall, setLaunchingInstall] = useState(false);
   const autoLaunchTriggeredRef = useRef(false);
+  const [uninstallInfo, setUninstallInfo] = useState<UninstallInfo | null>(null);
+  const [uninstallModalOpen, setUninstallModalOpen] = useState(false);
+  const [deleteUserDataOnUninstall, setDeleteUserDataOnUninstall] = useState(true);
+  const [uninstallConfirmed, setUninstallConfirmed] = useState(false);
+  const [uninstalling, setUninstalling] = useState(false);
+  const [uninstallStarted, setUninstallStarted] = useState(false);
 
   const isDownloadActive =
     downloadStatus?.stage === 'downloading' ||
@@ -135,6 +144,10 @@ export const SettingsPage: React.FC = () => {
           setDownloadStatus(res.status);
         }
       })
+      .catch(() => {});
+    api
+      .getUninstallInfo()
+      .then((info) => setUninstallInfo(info))
       .catch(() => {});
   }, []);
 
@@ -296,6 +309,39 @@ export const SettingsPage: React.FC = () => {
       notify(`恢复失败：${(err as Error).message}`, 'error');
     } finally {
       setRestoring(false);
+    }
+  };
+
+  const handleOpenUninstallModal = () => {
+    setDeleteUserDataOnUninstall(true);
+    setUninstallConfirmed(false);
+    setUninstallStarted(false);
+    setUninstallModalOpen(true);
+  };
+
+  const handleConfirmUninstall = async () => {
+    if (!uninstallConfirmed || uninstalling) return;
+    setUninstalling(true);
+    try {
+      const res = await api.triggerUninstall({
+        deleteUserData: deleteUserDataOnUninstall,
+        confirm: true,
+      });
+      if (res.ok) {
+        setUninstallStarted(true);
+        notify(
+          deleteUserDataOnUninstall
+            ? '正在安全退出并启动彻底卸载程序，清理完成后会弹出系统提示框...'
+            : '正在安全退出并启动卸载程序（已保留本地题库数据），完成后会弹出提示框...',
+          'info',
+        );
+      } else {
+        notify(res.error || '无法启动卸载程序', 'error');
+        setUninstalling(false);
+      }
+    } catch (err) {
+      notify(`启动卸载失败：${(err as Error).message}`, 'error');
+      setUninstalling(false);
     }
   };
 
@@ -1262,6 +1308,317 @@ export const SettingsPage: React.FC = () => {
           </div>
         )}
       </section>
+
+      {/* One-Click Clean Uninstall Section */}
+      <section
+        id="uninstall"
+        className="surface-card space-y-4 p-5"
+        style={{ borderColor: 'var(--danger-border)' }}
+      >
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-2.5">
+            <Trash
+              size={20}
+              weight="duotone"
+              style={{ color: 'var(--danger)', flexShrink: 0, marginTop: 2 }}
+            />
+            <div className="space-y-1">
+              <h2 className="m-0 text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
+                软件卸载与残留清理
+              </h2>
+              <p className="m-0 text-xs" style={{ color: 'var(--text-secondary)' }}>
+                无需手动寻找安装目录或 Windows 控制面板；一键调用软件自带卸载程序，并自动清理更新缓存与可选本地数据，告别卸载不干净的担忧。
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            disabled={!uninstallInfo?.supported || uninstalling}
+            onClick={handleOpenUninstallModal}
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md border px-3.5 py-2 text-xs font-semibold transition-colors disabled:opacity-50"
+            style={{
+              backgroundColor: 'var(--danger-soft)',
+              borderColor: 'var(--danger-border)',
+              color: 'var(--danger)',
+            }}
+          >
+            <Trash size={15} weight="bold" />
+            {uninstalling ? '正在启动卸载程序...' : '一键卸载 ExamStudio'}
+          </button>
+        </div>
+
+        {uninstallInfo && !uninstallInfo.supported && (
+          <div
+            className="flex items-start gap-2 rounded-lg border px-3.5 py-2.5 text-xs"
+            style={{
+              backgroundColor: 'var(--bg-subtle)',
+              borderColor: 'var(--border-default)',
+              color: 'var(--text-secondary)',
+            }}
+          >
+            <WarningCircle
+              size={16}
+              weight="fill"
+              style={{ color: 'var(--text-muted)', flexShrink: 0, marginTop: 1 }}
+            />
+            <span>{uninstallInfo.reasonMessage || '当前运行环境不支持一键卸载。'}</span>
+          </div>
+        )}
+
+        {uninstallInfo && uninstallInfo.cleanupTargets.length > 0 && (
+          <div className="space-y-2">
+            <div className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+              卸载透明清单（本软件在您电脑中涉及的全部位置）：
+            </div>
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              {uninstallInfo.cleanupTargets.map((item) => (
+                <div
+                  key={item.id}
+                  className="surface-subtle space-y-1 p-3 text-xs"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>
+                      {item.label}
+                    </span>
+                    <span
+                      className="rounded-full px-2 py-0.5 text-[10px] font-medium shrink-0"
+                      style={
+                        item.optional
+                          ? { backgroundColor: 'var(--warning-soft)', color: 'var(--warning)' }
+                          : { backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }
+                      }
+                    >
+                      {item.optional ? '卸载时可选清除' : '自动清理'}
+                    </span>
+                  </div>
+                  <div className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                    {item.description}
+                  </div>
+                  {item.paths.length > 0 && (
+                    <div className="space-y-0.5 pt-0.5">
+                      {item.paths.map((p) => (
+                        <div
+                          key={p}
+                          className="truncate font-mono text-[10px]"
+                          style={{ color: 'var(--text-muted)' }}
+                          title={p}
+                        >
+                          {p}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </section>
+
+      {/* Foolproof Uninstall Confirmation Modal */}
+      <Modal
+        open={uninstallModalOpen}
+        title="一键卸载 ExamStudio 智能题库"
+        subtitle="点击确认后软件将安全关闭并自动完成卸载，结束后会弹出中文清理回执。"
+        onClose={() => {
+          if (!uninstalling) setUninstallModalOpen(false);
+        }}
+        maxWidthClass="max-w-lg"
+        footer={
+          <>
+            <button
+              type="button"
+              disabled={uninstalling}
+              onClick={() => setUninstallModalOpen(false)}
+              className="btn-secondary text-xs"
+            >
+              取消
+            </button>
+            <button
+              type="button"
+              disabled={!uninstallConfirmed || uninstalling}
+              onClick={handleConfirmUninstall}
+              className="inline-flex items-center justify-center gap-1.5 rounded-md border border-transparent px-4 py-2 text-xs font-semibold text-white transition-opacity disabled:opacity-45"
+              style={{ backgroundColor: 'var(--danger)' }}
+            >
+              <Trash size={14} weight="bold" />
+              {uninstalling
+                ? '正在退出并启动卸载...'
+                : deleteUserDataOnUninstall
+                  ? '确认彻底卸载（无残留）'
+                  : '确认卸载程序（保留数据）'}
+            </button>
+          </>
+        }
+      >
+        <div className="space-y-4 text-xs">
+          {uninstallStarted && (
+            <div
+              className="flex items-start gap-2.5 rounded-lg border px-3.5 py-3"
+              style={{
+                backgroundColor: 'var(--accent-soft)',
+                borderColor: 'var(--accent)',
+                color: 'var(--text-primary)',
+              }}
+            >
+              <ShieldCheck
+                size={18}
+                weight="fill"
+                style={{ color: 'var(--accent)', flexShrink: 0, marginTop: 1 }}
+              />
+              <div className="space-y-0.5">
+                <div className="font-semibold">卸载程序已启动，软件即将自动关闭</div>
+                <div style={{ color: 'var(--text-secondary)' }}>
+                  请稍候几秒，系统将自动完成清理并在桌面弹出「ExamStudio 智能题库 已卸载完成」提示框。
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Optional pre-uninstall backup banner */}
+          <div
+            className="flex flex-col gap-2.5 rounded-lg border p-3 sm:flex-row sm:items-center sm:justify-between"
+            style={{
+              backgroundColor: 'var(--bg-subtle)',
+              borderColor: 'var(--border-default)',
+            }}
+          >
+            <div className="space-y-0.5">
+              <div className="font-semibold" style={{ color: 'var(--text-primary)' }}>
+                卸载前需要备份题库或错题记录吗？
+              </div>
+              <div className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                如有自建课程或做题记录，可先导出 JSON 备份文件妥善保存，不中断本次卸载流程。
+              </div>
+            </div>
+            <a
+              href="/api/settings/backup"
+              className="btn-secondary no-underline shrink-0 py-1.5 px-2.5 text-xs"
+            >
+              <DownloadSimple size={14} />
+              先导出备份
+            </a>
+          </div>
+
+          {/* Cleanup mode selection */}
+          <div className="space-y-2">
+            <div className="font-semibold" style={{ color: 'var(--text-primary)' }}>
+              请选择卸载方式：
+            </div>
+
+            <label
+              className="flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition-colors"
+              style={{
+                backgroundColor: deleteUserDataOnUninstall ? 'var(--danger-soft)' : 'var(--bg-surface)',
+                borderColor: deleteUserDataOnUninstall ? 'var(--danger)' : 'var(--border-default)',
+              }}
+            >
+              <input
+                type="radio"
+                name="uninstallMode"
+                checked={deleteUserDataOnUninstall}
+                disabled={uninstalling}
+                onChange={() => setDeleteUserDataOnUninstall(true)}
+                className="mt-0.5 h-4 w-4 accent-[var(--danger)]"
+              />
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>
+                    彻底卸载，完全无残留（推荐）
+                  </span>
+                  <span
+                    className="rounded-full px-2 py-0.5 text-[10px] font-semibold"
+                    style={{ backgroundColor: 'var(--danger)', color: '#FFFFFF' }}
+                  >
+                    零残留
+                  </span>
+                </div>
+                <div className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                  删除软件主程序、安装目录、桌面与开始菜单快捷方式、系统应用列表注册表项，并
+                  <strong>一并清空</strong>全部本地题库数据库、错题本、热更新包与临时下载缓存。
+                </div>
+              </div>
+            </label>
+
+            <label
+              className="flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition-colors"
+              style={{
+                backgroundColor: !deleteUserDataOnUninstall ? 'var(--accent-soft)' : 'var(--bg-surface)',
+                borderColor: !deleteUserDataOnUninstall ? 'var(--accent)' : 'var(--border-default)',
+              }}
+            >
+              <input
+                type="radio"
+                name="uninstallMode"
+                checked={!deleteUserDataOnUninstall}
+                disabled={uninstalling}
+                onChange={() => setDeleteUserDataOnUninstall(false)}
+                className="mt-0.5 h-4 w-4 accent-[var(--accent)]"
+              />
+              <div className="space-y-1">
+                <div className="font-semibold" style={{ color: 'var(--text-primary)' }}>
+                  仅卸载程序，保留本地题库与做题记录
+                </div>
+                <div className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                  卸载主程序、快捷方式、系统注册表与临时更新缓存；保留本地数据目录，日后若重新安装可自动恢复您的题库与错题本。
+                </div>
+              </div>
+            </label>
+          </div>
+
+          {/* Paths summary */}
+          {uninstallInfo && (
+            <div className="surface-subtle space-y-1 p-3 text-[11px]">
+              <div className="font-semibold" style={{ color: 'var(--text-primary)' }}>
+                本次将自动清理的本机目录：
+              </div>
+              {uninstallInfo.installDir && (
+                <div className="truncate font-mono" style={{ color: 'var(--text-muted)' }} title={uninstallInfo.installDir}>
+                  • 程序目录：{uninstallInfo.installDir}
+                </div>
+              )}
+              {uninstallInfo.cacheDirs.map((dir) => (
+                <div key={dir} className="truncate font-mono" style={{ color: 'var(--text-muted)' }} title={dir}>
+                  • 更新缓存：{dir}
+                </div>
+              ))}
+              {deleteUserDataOnUninstall && uninstallInfo.userDataDir && (
+                <div className="truncate font-mono" style={{ color: 'var(--danger)' }} title={uninstallInfo.userDataDir}>
+                  • 本地数据（清空）：{uninstallInfo.userDataDir}
+                </div>
+              )}
+              {!deleteUserDataOnUninstall && uninstallInfo.userDataDir && (
+                <div className="truncate font-mono" style={{ color: 'var(--accent)' }} title={uninstallInfo.userDataDir}>
+                  • 本地数据（保留）：{uninstallInfo.userDataDir}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Misclick guard checkbox */}
+          <label
+            className="flex cursor-pointer items-start gap-2.5 rounded-lg border px-3 py-2.5"
+            style={{
+              backgroundColor: 'var(--bg-surface)',
+              borderColor: uninstallConfirmed ? 'var(--danger)' : 'var(--border-default)',
+            }}
+          >
+            <input
+              type="checkbox"
+              checked={uninstallConfirmed}
+              disabled={uninstalling}
+              onChange={(e) => setUninstallConfirmed(e.target.checked)}
+              className="mt-0.5 h-4 w-4 accent-[var(--danger)]"
+            />
+            <span className="font-medium" style={{ color: 'var(--text-primary)' }}>
+              {deleteUserDataOnUninstall
+                ? '我已确认立即彻底卸载 ExamStudio，并知晓本地题库、错题本与做题记录将被一并清除且无法撤销。'
+                : '我已确认立即卸载 ExamStudio 智能题库（保留本地题库与做题记录）。'}
+            </span>
+          </label>
+        </div>
+      </Modal>
     </div>
   );
 };

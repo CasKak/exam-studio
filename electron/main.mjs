@@ -144,6 +144,15 @@ async function startEmbeddedServer() {
         await shutdownServer();
         app.quit();
       },
+      onBeforeUninstall: async () => {
+        await shutdownServer();
+        try {
+          app.releaseSingleInstanceLock();
+        } catch {
+          // ignore
+        }
+        app.quit();
+      },
       onApplyHotUpdate: async () => {
         await relaunchForHotUpdate();
       },
