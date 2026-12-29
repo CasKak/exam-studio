@@ -156,7 +156,49 @@ describe('Paper Generator Engine', () => {
     }
   });
 
-  it('generates dynamic 16-chapter weighted random mock papers hitting exact 100-point weights across repeated draws', () => {
+  it('generates 2026 real-exam-distribution sets (SC 20 / FB 10 / TF 10 / SA+COMP 60, 0 term_definition) with exact 16-chapter weights and zero subjective overlap', () => {
+    const expectedWeights = new Map(
+      SE_2026_CHAPTER_WEIGHTS.filter((w) => w.score > 0).map((w) => [w.chapter, w.score]),
+    );
+    const seenSubjective = new Set<string>();
+
+    for (const id of ['se_exam2026_set1', 'se_exam2026_set2'] as const) {
+      const paper = generatePaper(
+        seedQuestions,
+        { courseId: 'course-se-2026', mode: 'mock_exam', blueprintId: id },
+        emptyHistory,
+      );
+
+      expect(paper.preview.totalScore).toBe(100);
+      expect(paper.preview.warnings).toEqual([]);
+      expect(paper.durationMinutes).toBe(120);
+
+      const typeScores = new Map(paper.preview.sections.map((s) => [s.type, s.totalScore]));
+      expect(typeScores.get('single_choice')).toBe(20);
+      expect(typeScores.get('fill_blank')).toBe(10);
+      expect(typeScores.get('true_false')).toBe(10);
+      expect(typeScores.get('term_definition') || 0).toBe(0);
+      expect((typeScores.get('short_answer') || 0) + (typeScores.get('comprehensive') || 0)).toBe(60);
+
+      const actualMap = new Map(
+        (paper.preview.chapterBreakdown || []).map((c) => [c.chapter, c.score]),
+      );
+      expect(actualMap.has('第 11 章 软件实现基础')).toBe(false);
+      expect(actualMap.size).toBe(expectedWeights.size);
+      for (const [chapter, score] of expectedWeights.entries()) {
+        expect(actualMap.get(chapter)).toBe(score);
+      }
+
+      for (const it of paper.items) {
+        if (['term_definition', 'short_answer', 'comprehensive'].includes(it.question.type)) {
+          expect(seenSubjective.has(it.question.externalNo)).toBe(false);
+          seenSubjective.add(it.question.externalNo);
+        }
+      }
+    }
+  });
+
+  it('generates dynamic 16-chapter weighted random mock papers hitting exact 100-point weights and 2026 type distribution across repeated draws', () => {
     const expectedWeights = new Map(
       SE_2026_CHAPTER_WEIGHTS.filter((w) => w.score > 0).map((w) => [w.chapter, w.score]),
     );
@@ -181,6 +223,13 @@ describe('Paper Generator Engine', () => {
 
       expect(paper.preview.totalScore).toBe(100);
       expect(paper.preview.warnings).toEqual([]);
+      const typeScores = new Map(paper.preview.sections.map((s) => [s.type, s.totalScore]));
+      expect(typeScores.get('single_choice')).toBe(20);
+      expect(typeScores.get('fill_blank')).toBe(10);
+      expect(typeScores.get('true_false')).toBe(10);
+      expect(typeScores.get('term_definition') || 0).toBe(0);
+      expect((typeScores.get('short_answer') || 0) + (typeScores.get('comprehensive') || 0)).toBe(60);
+
       const actualMap = new Map(
         (paper.preview.chapterBreakdown || []).map((c) => [c.chapter, c.score]),
       );

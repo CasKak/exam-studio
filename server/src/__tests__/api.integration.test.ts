@@ -30,9 +30,11 @@ describe('ExamStudio End-to-End API Integration', () => {
     expect(se.questionCount).toBe(858);
     expect(se.bankCount).toBe(7);
 
-    // Weighted mock exam blueprints (Sets 1-6 + dynamic) exposed and runnable end-to-end
+    // Weighted mock exam blueprints (2026 real-distribution sets 1-2 + Sets 1-6 + dynamic) exposed and runnable end-to-end
     const bpRes = await request(bundle.app).get('/api/sessions/blueprints').expect(200);
     for (const id of [
+      'se_exam2026_set1',
+      'se_exam2026_set2',
       'se_weighted_set1',
       'se_weighted_set2',
       'se_weighted_set3',
@@ -43,6 +45,13 @@ describe('ExamStudio End-to-End API Integration', () => {
     ]) {
       expect(bpRes.body.blueprints.some((b: { id: string }) => b.id === id)).toBe(true);
     }
+
+    const preview2026 = await request(bundle.app)
+      .post('/api/sessions/preview')
+      .send({ courseId: se.id, mode: 'mock_exam', blueprintId: 'se_exam2026_set1' })
+      .expect(200);
+    expect(preview2026.body.preview.totalScore).toBe(100);
+    expect(preview2026.body.preview.chapterBreakdown.length).toBe(15);
 
     const previewRes = await request(bundle.app)
       .post('/api/sessions/preview')

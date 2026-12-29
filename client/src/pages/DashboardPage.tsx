@@ -95,7 +95,7 @@ export const DashboardPage: React.FC = () => {
     setBusy(true);
     try {
       const blueprintId =
-        blueprintIdOverride || (activeCourse.code === 'SE-2026' ? 'se_weighted_set1' : 'general_balanced');
+        blueprintIdOverride || (activeCourse.code === 'SE-2026' ? 'se_exam2026_set1' : 'general_balanced');
       const res = await api.createSession({
         courseId: activeCourse.id,
         mode: 'mock_exam',
@@ -352,8 +352,29 @@ export const DashboardPage: React.FC = () => {
               </button>
             </div>
           </div>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {[
+              {
+                id: 'se_exam2026_set1',
+                tag: '2026真题仿真 · 卷一',
+                title: '选20·填10·判10·简答25·大题35（核心卷一）',
+                desc: '敏捷对比 · 选课用例 · DFD/机票E-R · 七内聚 · 四架构 · 白盒短路+黑盒7点 · CPM',
+                featured: true,
+              },
+              {
+                id: 'se_exam2026_set2',
+                tag: '2026真题仿真 · 卷二',
+                title: '选20·填10·判10·简答25·大题35（核心卷二）',
+                desc: '过程模型 · 银行用例 · 类图五关系/仪器类图 · 事务SC · 4+1视图 · 看图白盒+Stub · SCM',
+                featured: true,
+              },
+              {
+                id: 'se_weighted_dynamic',
+                tag: '2026双精准 · 随机卷',
+                title: '选20·填10·判10·简答25·大题35（无限换题）',
+                desc: '同时锁死 2026 题型分值与 16 章考纲分值权重，每次重抽新题反复刷',
+                featured: true,
+              },
               {
                 id: 'se_weighted_set1',
                 tag: '精编卷一',
@@ -390,21 +411,14 @@ export const DashboardPage: React.FC = () => {
                 title: '新库大题冲刺与高频必背综合卷',
                 desc: '教材征订/实验室预约 DFD+E-R · 交替求和 N-S · 内聚/4+1/健壮七点/FP',
               },
-              {
-                id: 'se_weighted_dynamic',
-                tag: '动态随机卷',
-                title: '16 章考纲分值随机换题卷',
-                desc: '每次重抽新题，严格锁死每章目标分值（覆盖全部 858 题新题库）',
-              },
             ].map((paper) => (
               <button
                 key={paper.id}
                 type="button"
                 disabled={busy}
                 onClick={() => handleQuickMockExam(paper.id)}
-                className={`surface-card group flex flex-col justify-between gap-2.5 p-4 text-left transition-all hover:border-[var(--accent)] hover:shadow-sm ${
-                  paper.id === 'se_weighted_dynamic' ? 'sm:col-span-2' : ''
-                }`}
+                className="surface-card group flex flex-col justify-between gap-2.5 p-4 text-left transition-all hover:border-[var(--accent)] hover:shadow-sm"
+                style={paper.featured ? { borderColor: 'var(--accent)', backgroundColor: 'var(--accent-soft)' } : undefined}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">

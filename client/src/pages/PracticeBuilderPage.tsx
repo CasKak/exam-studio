@@ -120,18 +120,18 @@ export const PracticeBuilderPage: React.FC = () => {
   const [chapters, setChapters] = useState<ChapterStat[]>([]);
 
   // Mock exam state
-  const [selectedBlueprintId, setSelectedBlueprintId] = useState<string>('se_weighted_set1');
+  const [selectedBlueprintId, setSelectedBlueprintId] = useState<string>('se_exam2026_set1');
   const [useCustomBlueprint, setUseCustomBlueprint] = useState(false);
   const [customTitle, setCustomTitle] = useState('');
   const [durationMinutes, setDurationMinutes] = useState(120);
   const [customSections, setCustomSections] = useState<Record<QuestionType, { count: number; scoreEach: number }>>({
-    single_choice: { count: 10, scoreEach: 1 },
+    single_choice: { count: 20, scoreEach: 1 },
     multiple_choice: { count: 0, scoreEach: 2 },
     true_false: { count: 10, scoreEach: 1 },
-    fill_blank: { count: 5, scoreEach: 2 },
-    term_definition: { count: 3, scoreEach: 3 },
-    short_answer: { count: 3, scoreEach: 6 },
-    comprehensive: { count: 2, scoreEach: 7 },
+    fill_blank: { count: 10, scoreEach: 1 },
+    term_definition: { count: 0, scoreEach: 3 },
+    short_answer: { count: 5, scoreEach: 5 },
+    comprehensive: { count: 5, scoreEach: 7 },
   });
 
   // Chapter-score custom exam state
