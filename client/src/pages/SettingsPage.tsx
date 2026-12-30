@@ -94,7 +94,7 @@ export const SettingsPage: React.FC = () => {
   const autoLaunchTriggeredRef = useRef(false);
   const [uninstallInfo, setUninstallInfo] = useState<UninstallInfo | null>(null);
   const [uninstallModalOpen, setUninstallModalOpen] = useState(false);
-  const [deleteUserDataOnUninstall, setDeleteUserDataOnUninstall] = useState(true);
+  const [deleteUserDataOnUninstall, setDeleteUserDataOnUninstall] = useState(false);
   const [uninstallConfirmed, setUninstallConfirmed] = useState(false);
   const [uninstalling, setUninstalling] = useState(false);
   const [uninstallStarted, setUninstallStarted] = useState(false);
@@ -313,10 +313,15 @@ export const SettingsPage: React.FC = () => {
   };
 
   const handleOpenUninstallModal = () => {
-    setDeleteUserDataOnUninstall(true);
+    setDeleteUserDataOnUninstall(false);
     setUninstallConfirmed(false);
     setUninstallStarted(false);
     setUninstallModalOpen(true);
+  };
+
+  const handleUninstallModeChange = (deleteUserData: boolean) => {
+    setDeleteUserDataOnUninstall(deleteUserData);
+    setUninstallConfirmed(false);
   };
 
   const handleConfirmUninstall = async () => {
@@ -1519,13 +1524,13 @@ export const SettingsPage: React.FC = () => {
                 name="uninstallMode"
                 checked={deleteUserDataOnUninstall}
                 disabled={uninstalling}
-                onChange={() => setDeleteUserDataOnUninstall(true)}
+                onChange={() => handleUninstallModeChange(true)}
                 className="mt-0.5 h-4 w-4 accent-[var(--danger)]"
               />
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>
-                    彻底卸载，完全无残留（推荐）
+                    彻底卸载，完全无残留
                   </span>
                   <span
                     className="rounded-full px-2 py-0.5 text-[10px] font-semibold"
@@ -1553,12 +1558,12 @@ export const SettingsPage: React.FC = () => {
                 name="uninstallMode"
                 checked={!deleteUserDataOnUninstall}
                 disabled={uninstalling}
-                onChange={() => setDeleteUserDataOnUninstall(false)}
+                onChange={() => handleUninstallModeChange(false)}
                 className="mt-0.5 h-4 w-4 accent-[var(--accent)]"
               />
               <div className="space-y-1">
                 <div className="font-semibold" style={{ color: 'var(--text-primary)' }}>
-                  仅卸载程序，保留本地题库与做题记录
+                  仅卸载程序，保留本地题库与做题记录（推荐）
                 </div>
                 <div className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
                   卸载主程序、快捷方式、系统注册表与临时更新缓存；保留本地数据目录，日后若重新安装可自动恢复您的题库与错题本。

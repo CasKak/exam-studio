@@ -1,6 +1,6 @@
 {
   "name": "exam-studio",
-  "version": "1.1.10",
+  "version": "1.1.11",
   "examStudio": {
     "minShellVersion": "1.1.0"
   },
@@ -23,7 +23,8 @@
     "pack:hot": "npm run build && node scripts/pack-hot-bundle.mjs",
     "pack:release": "npm run pack:win && node scripts/pack-hot-bundle.mjs",
     "seed:extract": "python -X utf8 scripts/extract_seed_data.py",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:uninstall-ui": "node scripts/test-uninstall-confirmation.mjs"
   },
   "build": {
     "appId": "com.examstudio.desktop",
